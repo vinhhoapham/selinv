@@ -21,5 +21,19 @@ if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed | grep 
   need "the Rust target $target is missing; run: rustup target add $target"
 fi
 libs="-lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization -lkernel32"
+
+# Rust 1.101 and later use native thread-local storage, which GNU ld before 2.44 (Rtools45
+# has 2.43) links into a DLL that crashes. Use the LLD linker that comes with Rust then.
+if [ "${minor:-0}" -ge 101 ]; then
+  ld_minor=`ld --version 2>/dev/null | sed -n '1s/.* 2\.\([0-9]*\).*/\1/p'`
+  if [ "${ld_minor:-0}" -lt 44 ]; then
+    lld=`find "$(cygpath "$(rustc --print sysroot)")/lib/rustlib" -path "*/gcc-ld/ld.lld.exe" 2>/dev/null | head -1`
+    [ -n "$lld" ] || need "Rust 1.101 or later needs binutils 2.44 or later, or Rust's own LLD linker; neither was found. Rust 1.100 works."
+    # Short (8.3) form: the path must not contain spaces.
+    libs="-B`cygpath -ms "$(dirname "$lld")"` -fuse-ld=lld $libs"
+    echo "linking with $lld"
+  fi
+fi
+
 sed -e "s|@NATIVE_LIBS@|$libs|" -e "s|@FEATURES@||" -e "s|@TARGET@|$target|" \
     -e "s|@CARGO_BIN@|$cargo_bin|" src/Makevars.in > src/Makevars.win

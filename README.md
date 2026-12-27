@@ -44,9 +44,10 @@ let d = z.diag();
 
 **See [docs/PERFORMANCE.md](docs/PERFORMANCE.md)** for ten methods compared as n grows from 100 to
 1,000,000 and as the share of nonzeros grows, and [docs/METHODS.md](docs/METHODS.md) for a survey
-of the methods that exist. In short: at n = 1,000,000 with a few nonzeros per row selinv takes
-0.2 to 3.4 s, 1.7 to 3.6 times less than TMB, the closest competitor; for matrices with several
-percent nonzeros a dense inverse is better; for large 3D problems give it a better elimination order.
+of the methods that exist. In short: at n = 1,000,000 with a few nonzeros per row (chains, random
+effects, 2D problems) selinv takes 0.2 to 3.4 s, and TMB, the closest overall, 1.7 to 3.6 times as
+long. When the factor fills up, as for random patterns with a few percent nonzeros, a dense inverse
+is better. Large 3D problems benefit from a better elimination order than the built-in one.
 
 ![Time against n for five kinds of sparse matrix](docs/figures/scaling-n.png)
 

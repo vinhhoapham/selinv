@@ -37,7 +37,7 @@ cat("\n#### Rising density, random pattern\n"); table_for("density", unique(d$fa
 cat("\n#### Peak memory of the R process at the largest size, GB\n\n| Matrix | n |", paste(short, collapse = " | "), "|\n|", strrep("---|", 2 + length(short)), "\n", sep = "")
 pk <- aggregate(peak_gb ~ part + family + value + method, mem, min)
 for (g in fams) { v <- max(m$value[m$family == g & m$method == "selinv"])
-  x <- vapply(order_m, function(q) { y <- pk$peak_gb[pk$family == g & pk$value == v & pk$method == q]; if (length(y)) sprintf("%.1f", y) else "–" }, "")
+  x <- vapply(order_m, function(q) { y <- pk$peak_gb[pk$family == g & pk$value == v & pk$method == q]; if (length(y)) sprintf("%.1f%s", y, if (sum(mem$family == g & mem$value == v & mem$method == q) == 1) "‡" else "") else "–" }, "")
   cat("|", g, "|", format(m$n[m$family == g & m$value == v][1], big.mark = ","), "|", paste(x, collapse = " | "), "|\n") }
 cat("\n#### Growth: time multiplies by this factor when n grows tenfold (last step measured)\n\n| Matrix |", paste(short, collapse = " | "), "|\n|", strrep("---|", 1 + length(short)), "\n", sep = "")
 for (g in fams) { x <- vapply(order_m, function(q) { y <- m[m$part == "size" & m$family == g & m$method == q, ]; y <- y[order(y$n), ]; k <- nrow(y)
@@ -73,7 +73,7 @@ draw <- function(x, xvar, xs, title, subtitle, file, w, h, facet = TRUE) {
   ggsave(file.path(dir, file), p, width = w, height = h, dpi = 160)
 }
 draw(m[m$part == "size", ], "n", scale_x_log10(labels = n_lab, breaks = 10^(2:6), name = "n (rows of the matrix)"),
-     "Time to get the entries of the inverse as the matrix grows", "Few nonzeros per row at every size; both axes are logarithmic; one thread. Lines stop where a method exceeded 60 s or memory.",
+     "Time to get the entries of the inverse as the matrix grows", "Few nonzeros per row at every size; both axes are logarithmic; one thread. Lines stop where a method became too slow or too big.\n3D was run only up to n = 97,336. Not shown: Monte Carlo, 4 threads, pure Rust.",
      "scaling-n.png", 10, 6.4)
 draw(m[m$part == "density", ], "density", scale_x_log10(labels = function(x) paste0(100 * x, "%"), breaks = c(.001, .01, .1, 1), name = "share of nonzero entries"),
-     "Time as the matrix fills up (n = 2,000, random pattern)", "Both axes are logarithmic; one thread.", "scaling-density.png", 7, 4.4, facet = FALSE)
+     "Time as the matrix fills up (n = 2,000, random pattern)", "Both axes are logarithmic; one thread. Two wrong results of excursions are left out.", "scaling-density.png", 7, 4.4, facet = FALSE)

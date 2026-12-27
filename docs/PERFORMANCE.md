@@ -1,19 +1,20 @@
 # Performance
 
 How long does it take to get entries of the inverse of a sparse symmetric matrix, and how does
-that change as the matrix grows or fills up? This page compares selinv with every method we
-could run from R. For methods we could only read about, see [METHODS.md](METHODS.md).
+that change as the matrix grows or fills up? This page compares selinv with nine other
+methods run from R. For a survey of many more, see [METHODS.md](METHODS.md).
 
 **In short**
 
-* **Large and sparse is where selinv is strongest.** At n = 1,000,000 with 7 to 13 nonzeros per
-  row or fewer it takes 0.2 to 3.4 s. The nearest competitor, TMB, takes 1.7 to 3.6 times as long;
-  INLA 13 to 24 times. Several others needed over a minute, or more memory than available.
-* **Methods that compute the whole inverse stop at about n = 10,000.** Their time grows by a factor of
-  120 to 650 when n grows tenfold, against 10 to 18 for selinv on chains, random effects and 2D problems.
-* **It is not always the fastest.** On chains, mgcv and excursions are up to 1.3x faster. On a
-  matrix with 2% nonzeros or more at n = 2,000, a plain dense inverse wins. On large 3D grids
-  TMB draws level, see [3D problems](#3d-problems).
+* **Large and sparse is where selinv is strongest.** At n = 1,000,000 with 3 to 13 nonzeros per row
+  (chains, random effects, 2D problems) it takes 0.2 to 3.4 s. TMB, the closest overall, takes 1.7 to
+  3.6 times as long (the 3.6 is a single run near the memory limit), INLA 12 to 24 times. Several
+  others were stopped after 90 s.
+* **Computing the whole inverse is only possible for small n.** At n = 10,000 it already takes 0.6 to
+  4 s; at 100,000 it would need 160 GB.
+* **selinv is not always the fastest.** On chains, mgcv and excursions are up to 1.3x faster. For a random
+  pattern with 2% nonzeros or more at n = 2,000, a plain dense inverse wins. On the largest 3D grid
+  TMB nearly draws level, see [3D problems](#3d-problems).
 
 ![Time against n for five kinds of sparse matrix](figures/scaling-n.png)
 
@@ -21,14 +22,18 @@ could run from R. For methods we could only read about, see [METHODS.md](METHODS
 
 Times are milliseconds unless marked "s", from the sparse matrix to the result, one thread
 except where stated. "Share of all entries" is the number of nonzeros divided by n².
-**Bold**: fastest exact method, and any within 5% of it. "> 60 s": stopped after that time, and
-not tried at larger sizes ("–"). "memory": would need more than 10 GB.
+**Bold**: fastest exact method, and any within 5% of it. "> 60 s": stopped after 90 s including
+set-up. "memory": would need more than 10 GB. "–": not tried, because of either at a smaller size.
 
-All methods return at least the diagonal and the entries on the pattern of the matrix, except
-excursions and Monte Carlo (diagonal only). "Matrix `solve`" and "dense inverse" compute all n² entries.
+The methods do not all return the same thing. selinv, TMB, INLA and sparseinv return a matrix in the
+original order with at least the entries on the pattern of the input. mgcv's result stays in its
+elimination order, and LMMsolver's is a vector of derivatives from which the entries follow;
+converting them is not timed. excursions and Monte Carlo return only the diagonal. "Matrix `solve`" and "dense
+inverse" compute all n² entries. The TMB, mgcv and LMMsolver functions are internal to their packages.
+INLA starts an external program, which takes about 0.19 s of every call.
 "selinv, pure Rust" is the build used on Linux and Windows, here run on the same Mac.
 
-\* Monte Carlo is approximate: about 100 random samples, typical error 5 to 15%.
+\* Monte Carlo is approximate: 100 random samples, root mean square error 1 to 15% depending on the matrix.
 † excursions 2.5.11 returned wrong variances here. Even `Q = [2 -1 0; -1 2 0; 0 0 5]` gives
 (0.5, 0, 0.2) instead of (0.667, 0.667, 0.2); we saw it only for matrices with unconnected rows.
 
@@ -88,8 +93,8 @@ excursions and Monte Carlo (diagonal only). "Matrix `solve`" and "dense inverse"
 | 97,336 | 668,656 | 0.0071% | 1,567 | **1,370** | 7,228 | 1,702 | 15 s | 27 s | > 60 s | > 60 s | > 60 s | memory | memory | 860 |
 
 
-n = 1,000,000 was left out in 3D: the factor alone would need far more than this machine's 16 GB, for
-any exact method.
+n = 1,000,000 was not run in 3D: we expected factor, inverse and working memory together to exceed
+this machine's 16 GB.
 
 ## Growing density at fixed n = 2,000
 
@@ -106,12 +111,14 @@ any exact method.
 
 ![Time against the share of nonzeros at n = 2,000](figures/scaling-density.png)
 
-A random pattern is the worst case for sparse methods: from about 2% nonzeros the factor is nearly
-full, and a dense inverse is the better tool.
+A random pattern is a hard case for sparse methods: at 2% nonzeros the factor is three-quarters full, at 10%
+completely. What matters is this fill, not the density itself: a banded matrix with n = 2,000 and 5%
+nonzeros took selinv 6 ms and a dense inverse 34 ms. On the completely full matrix TMB is also faster than selinv.
 
 ## Growth and memory
 
-Time multiplies by this factor when n grows tenfold (largest step measured):
+Time multiplies by this factor when n grows tenfold, for the largest step each method completed (so from
+1,000 to 10,000 for the full inverses, and up to 1,000,000 for the others):
 
 
 | Matrix |selinv | selinv, 4 threads | selinv, pure Rust | TMB | INLA | LMMsolver | excursions | sparseinv | mgcv | Matrix `solve` | dense inverse | Monte Carlo\*|
@@ -123,17 +130,17 @@ Time multiplies by this factor when n grows tenfold (largest step measured):
 | 3D grid | 67 | 77 | 142 | 42 | 38 | 158 | 148 | 132 | 160 | 251 | 637 | 26 |
 
 
-Peak memory of the whole R process at the largest size, GB:
+Peak memory of the R process at the largest size, GB, including R itself and building the matrix. ‡: from the one
+process that also ran the accuracy check, which added up to 1.3 GB elsewhere. INLA's external program may not be fully counted.
 
 
 | Matrix | n |selinv | selinv, 4 threads | selinv, pure Rust | TMB | INLA | LMMsolver | excursions | sparseinv | mgcv | Matrix `solve` | dense inverse | Monte Carlo\*|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | AR(1) chain | 1,000,000 | 0.8 | 0.8 | 0.8 | 2.0 | 4.1 | 1.2 | 0.8 | 0.9 | 0.8 | – | – | 2.3 |
-| nested effects | 1,000,003 | 1.7 | 1.7 | 1.7 | 2.0 | 3.8 | – | – | 1.8 | 1.7 | – | – | 2.6 |
-| 2D grid | 1,000,000 | 4.1 | 4.1 | 3.4 | 6.8 | 6.4 | 2.5 | 5.9 | 6.4 | – | – | – | 3.2 |
-| 2D SPDE | 1,000,000 | 8.4 | 8.4 | 8.3 | 10.3 | 6.6 | 8.5 | – | – | – | – | – | 6.3 |
-| 3D grid | 97,336 | 3.4 | 3.7 | 2.7 | 4.8 | 2.8 | 4.7 | – | – | – | – | – | 1.1 |
-
+| nested effects | 1,000,003 | 1.7 | 1.7 | 1.7 | 2.0 | 3.8‡ | – | – | 1.8 | 1.7 | – | – | 2.6 |
+| 2D grid | 1,000,000 | 4.1 | 4.1 | 3.4 | 6.8 | 6.4‡ | 2.5 | 5.9‡ | 6.4‡ | – | – | – | 3.2 |
+| 2D SPDE | 1,000,000 | 8.4 | 8.4 | 8.3‡ | 10.3‡ | 6.6‡ | 8.5‡ | – | – | – | – | – | 6.3‡ |
+| 3D grid | 97,336 | 3.4 | 3.7 | 2.7‡ | 4.8 | 2.8‡ | 4.7‡ | – | – | – | – | – | 1.1 |
 
 ## 3D problems
 
@@ -146,14 +153,15 @@ p <- Matrix::Cholesky(Q, super = TRUE, perm = TRUE)@perm + 1L
 Z <- sparse_inv(Q, perm = p)
 ```
 
-(Computing `p` is not included in those times. It pays off when the pattern is used repeatedly.)
+Computing `p` takes about 0.6 s, so the gain is small for a single call and large when the pattern is reused.
+(Script: `bench/scaling/ordering.R`.)
 
 ## On other machines
 
 selinv runs on macOS, Linux and Windows. On a Mac it uses Apple's Accelerate library; elsewhere
 its own pure-Rust kernels, which need no BLAS. Measured on the same Mac, the pure-Rust build is
 equally fast for chains and random effects, 1.3 to 2.7x slower for large 2D problems and 4.6x
-slower for the largest 3D grid, where Apple's matrix hardware matters most. **Speed on actual
+slower for the largest 3D grid, probably because Apple's matrix hardware matters most there. **Speed on actual
 Linux or Windows machines has not been measured**, only that all tests pass there.
 
 ## Which method for what
@@ -162,9 +170,9 @@ Linux or Windows machines has not been measured**, only that all tests pass ther
 |---|---|
 | Large and sparse (grids, spatial, random effects, time series) | selinv |
 | Large 3D | selinv with a nested-dissection order, or TMB |
-| Several percent nonzeros or more, n in the thousands | dense inverse (`chol2inv(chol(Q))`) |
+| Factor nearly full, e.g. a random pattern with 2% nonzeros or more at n = 2,000 | dense inverse (`chol2inv(chol(Q))`) |
 | One column or a few entries | `Matrix::solve` with a right-hand side |
-| Too large for memory | Monte Carlo (Rao-Blackwellized), see [METHODS.md](METHODS.md) |
+| Factor does not fit in memory | Monte Carlo with an iterative solver, not tested here, see [METHODS.md](METHODS.md) |
 | Indefinite saddle-point (KKT) systems | often refused by selinv; a solver with full pivoting |
 
 ## How it was measured
@@ -173,12 +181,16 @@ Linux or Windows machines has not been measured**, only that all tests pass ther
   Accelerate BLAS, one thread.
 * Every method ran in its own fresh R process: 6 processes for selinv and TMB, 3 for the others,
   1 where a call takes over 5 s. Shown is the median over processes; order randomized within a size.
-* Each result's diagonal was compared at three random positions with refined solves: agreement to
-  5e-13 or better for every exact method, apart from the case marked †.
-* Not included: sTiles, probably the strongest rival, because its solver is a separate download with
-  its own licence terms; Panua PARDISO (commercial); and methods without a usable macOS build.
+  The slowest process is typically 2% slower than the fastest (over 5% in one case out of ten).
+* Four threads are shown for selinv only. They can hurt: on the longest chain they are 1.7x slower.
+* The diagonal was compared with refined solves at three random positions, in one process per case:
+  agreement to 5e-13 or better for every exact method, apart from the cases marked †.
+* Versions: Matrix 1.7-5, TMB 1.9.27, INLA 26.08.07, LMMsolver 1.0.14.1, excursions 2.5.11, sparseinv 0.1.4,
+  mgcv 1.9-4.
+* Not included: sTiles, by its authors' tests a strong rival on banded and arrowhead matrices, because its
+  solver is a separate download with its own licence terms; Panua PARDISO (commercial); and methods without a usable macOS build.
 * Reproduce with `Rscript bench/scaling/run.R`, then `Rscript bench/scaling/report.R
-  bench/results/scaling-r.csv docs/figures`. Raw data: `bench/results/scaling-r*.csv`. The protocol follows
-  [bench/METHODOLOGY.md](../bench/METHODOLOGY.md).
+  bench/results/scaling-r.csv docs/figures`. Raw data: `bench/results/scaling-r*.csv`. The protocol is a
+  reduced version of [bench/METHODOLOGY.md](../bench/METHODOLOGY.md): fewer processes and no confidence intervals.
 * A separate comparison with TMB on 21 problems, with confidence intervals, is in the
   [README](../README.md#against-tmb-the-closest-competitor).

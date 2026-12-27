@@ -14,7 +14,7 @@ families <- list(
   "2D grid"        = function(n) lap2d(side(n, 2)),
   "2D SPDE"        = function(n) spde(side(n, 2)),
   "3D grid"        = function(n) lap3d(side(n, 3)))
-# n = 1e6 in 3D would need over 100 GB for the factor, with any exact method.
+# n = 1e6 in 3D is expected to exceed 16 GB with factor, inverse and working memory.
 sizes <- c(1e2, 1e3, 1e4, 1e5, 1e6)
 cases <- rbind(
   expand.grid(part = "size", family = names(families), value = sizes, stringsAsFactors = FALSE),
