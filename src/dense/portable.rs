@@ -18,7 +18,7 @@ pub unsafe fn gemm(ta: bool, tb: bool, m: usize, n: usize, k: usize, alpha: f64,
     // Row and column strides of op(A) and op(B).
     let (ra, ca) = if ta { (lda, 1) } else { (1, lda) };
     let (rb, cb) = if tb { (ldb, 1) } else { (1, ldb) };
-    if m * n * k <= 512 {
+    if m * n * k <= if ta { 128 } else { 256 } {
         // Too small for packing to pay off.
         for j in 0..n {
             let col = c.add(j * ldc);
@@ -40,6 +40,17 @@ pub unsafe fn gemm(ta: bool, tb: bool, m: usize, n: usize, k: usize, alpha: f64,
 
 /// Lower triangle of C <- alpha A A' + beta C, A is n x k. The upper one is untouched.
 pub unsafe fn syrk_lower(n: usize, k: usize, alpha: f64, a: *const f64, lda: usize, beta: f64, c: *mut f64, ldc: usize) {
+    if n <= 12 && n * n * k > 512 {
+        let mut full = [0.0f64; 144];
+        super::gemm(false, true, n, n, k, alpha, a, lda, a, lda, 0.0, full.as_mut_ptr(), n);
+        for j in 0..n {
+            for i in j..n {
+                let v = c.add(i + j * ldc);
+                *v = full[i + j * n] + if beta == 0.0 { 0.0 } else { beta * *v };
+            }
+        }
+        return;
+    }
     if n <= 12 {
         for j in 0..n {
             let col = c.add(j * ldc);
@@ -120,6 +131,9 @@ pub unsafe fn sytrf_lower(n: usize, a: *mut f64, lda: usize, ipiv: &mut Vec<i32>
     };
     let (mut info, mut k) = (0, 0);
     while k < n {
+        if n > super::BIG && k % 32 < 2 && crate::sched::stopped() {
+            return k as i32 + 1; // must not look like success: the other pivots are unset
+        }
         let akk = (*at(k, k)).abs();
         let (imax, colmax) = largest(&mut (k + 1..n).map(|i| (i, *at(i, k))));
         let (mut p, mut step) = (k, 1);

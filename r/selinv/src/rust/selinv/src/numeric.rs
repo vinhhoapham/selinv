@@ -490,10 +490,10 @@ unsafe fn dense_ldlt(w: usize, m: usize, x: *mut f64, d: *mut f64, stat: *mut f6
     }
     *stat = logdet;
     *stat.add(1) = neg as f64;
-    if blas::sytri_lower(w, x, ld, &sc.ipiv, &mut sc.work) != 0 {
-        return Err(0);
+    let info = blas::inverse_from_ldlt(w, x, ld, &sc.ipiv, &mut sc.work);
+    if info != 0 {
+        return Err((info.max(1) - 1) as usize);
     }
-    blas::mirror_lower(w, x, ld);
     if m > 0 {
         // L_SJ = B inv(D), then one refinement step L += (B - L D) inv(D) to remove the
         // error of multiplying by an explicit inverse. Several times faster than dsytrs.

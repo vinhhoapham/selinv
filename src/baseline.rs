@@ -216,7 +216,7 @@ pub fn dense_inverse(a: &SymCsc, spd: bool) -> Result<Vec<f64>, Error> {
         } else {
             let (mut p, mut w) = (Vec::new(), Vec::new());
             match blas::sytrf_lower(n, d.as_mut_ptr(), n, &mut p, &mut w) {
-                0 => blas::sytri_lower(n, d.as_mut_ptr(), n, &p, &mut w),
+                0 => blas::inverse_from_ldlt(n, d.as_mut_ptr(), n, &p, &mut w),
                 i => i,
             }
         }

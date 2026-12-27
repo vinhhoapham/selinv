@@ -100,10 +100,97 @@ pub unsafe fn inverse_from_cholesky(n: usize, a: *mut f64, lda: usize, work: &mu
     }
     let h = n / 2;
     let r = n - h;
-    let (a21, a22) = (a.add(h), a.add(h * (lda + 1)));
-    trsm_right_lower(false, r, h, a, lda, a21, lda); // L21 inv(L11)
-    inverse_from_cholesky(r, a22, lda, work);
+    trsm_right_lower(false, r, h, a, lda, a.add(h), lda); // L21 inv(L11)
+    inverse_from_cholesky(r, a.add(h * (lda + 1)), lda, work);
     inverse_from_cholesky(h, a, lda, work);
+    complete_inverse(h, r, a, lda, work);
+}
+
+/// Full symmetric inverse from `sytrf_lower`'s output, in place. Returns 0, or k > 0 if
+/// pivot k is singular.
+///
+/// LAPACK's unblocked `dsytri` is slow for large blocks. This uses the 2x2 partition of
+/// `inverse_from_cholesky`, for which L is needed in its fully permuted form.
+pub unsafe fn inverse_from_ldlt(n: usize, a: *mut f64, lda: usize, ipiv: &[i32], work: &mut Vec<f64>) -> i32 {
+    if n <= LDLT_LEAF {
+        let info = sytri_lower(n, a, lda, ipiv, work);
+        mirror_lower(n, a, lda);
+        return info;
+    }
+    // LAPACK leaves later row interchanges unapplied in earlier columns of L. Apply them,
+    // after which every pivot is "in place"; they are undone on the inverse at the end.
+    let mut in_place = ipiv.to_vec();
+    let mut swaps = Vec::new();
+    // Unit lower triangular L with explicit diagonal (and zeros inside 2x2 pivots).
+    let mut l = vec![0.0; n * n];
+    let mut k = 0;
+    while k < n {
+        let step = if ipiv[k] > 0 { 1 } else { 2 };
+        let (kk, p) = (k + step - 1, ipiv[k].unsigned_abs() as usize - 1);
+        if p != kk {
+            for j in 0..k {
+                std::ptr::swap(a.add(kk + j * lda), a.add(p + j * lda));
+            }
+            swaps.push((kk, p));
+        }
+        in_place[k] = if step == 1 { k as i32 + 1 } else { -(k as i32 + 2) };
+        in_place[kk] = in_place[k];
+        k += step;
+    }
+    let mut k = 0;
+    while k < n {
+        let step = if ipiv[k] > 0 { 1 } else { 2 };
+        for c in k..k + step {
+            l[c * (n + 1)] = 1.0;
+            std::ptr::copy_nonoverlapping(a.add(k + step + c * lda), l.as_mut_ptr().add(k + step + c * n), n - k - step);
+        }
+        k += step;
+    }
+    let info = invert_ldlt_part(0, n, a, lda, l.as_ptr(), n, &in_place, work);
+    for &(p, q) in swaps.iter().rev() {
+        for i in 0..n {
+            std::ptr::swap(a.add(i + p * lda), a.add(i + q * lda));
+        }
+        for i in 0..n {
+            std::ptr::swap(a.add(p + i * lda), a.add(q + i * lda));
+        }
+    }
+    info
+}
+
+/// Diagonal block `a` of order n, starting at row `lo` of the whole matrix (order nl),
+/// whose L is given separately and whose pivots need no interchanges.
+unsafe fn invert_ldlt_part(lo: usize, n: usize, a: *mut f64, lda: usize, l: *const f64, nl: usize, ipiv: &[i32], work: &mut Vec<f64>) -> i32 {
+    if n <= LDLT_LEAF {
+        let shift = lo as i32;
+        let local: Vec<i32> = ipiv[lo..lo + n].iter().map(|&p| if p > 0 { p - shift } else { p + shift }).collect();
+        let info = sytri_lower(n, a, lda, &local, work);
+        mirror_lower(n, a, lda);
+        return if info > 0 { info + shift } else { 0 };
+    }
+    if n > BIG && stopped() {
+        return 0;
+    }
+    let mut h = 0;
+    while h < n / 2 {
+        h += if ipiv[lo + h] > 0 { 1 } else { 2 }; // never split a 2x2 pivot
+    }
+    let r = n - h;
+    let (a21, a22) = (a.add(h), a.add(h * (lda + 1)));
+    trsm_right_lower(false, r, h, l.add(lo * (nl + 1)), nl, a21, lda);
+    let info = invert_ldlt_part(lo + h, r, a22, lda, l, nl, ipiv, work);
+    let info = if info != 0 { info } else { invert_ldlt_part(lo, h, a, lda, l, nl, ipiv, work) };
+    if info != 0 {
+        return info;
+    }
+    complete_inverse(h, r, a, lda, work);
+    0
+}
+
+/// Last step for a 2x2 partition: given inv(D11) and inv(S) on the diagonal and the block
+/// L21 below, all full, form the inverse (eq. 5 of the paper).
+unsafe fn complete_inverse(h: usize, r: usize, a: *mut f64, lda: usize, work: &mut Vec<f64>) {
+    let (a21, a22, a12) = (a.add(h), a.add(h * (lda + 1)), a.add(h * lda));
     if work.len() < r * h {
         work.resize(r * h, 0.0);
     }
@@ -111,7 +198,6 @@ pub unsafe fn inverse_from_cholesky(n: usize, a: *mut f64, lda: usize, work: &mu
     gemm(false, false, r, h, r, 1.0, a22, lda, a21, lda, 0.0, y, r);
     gemm(true, false, h, h, r, 1.0, y, r, a21, lda, 1.0, a, lda);
     symmetrize(h, a, lda);
-    let a12 = a.add(h * lda);
     for j in 0..h {
         for i in 0..r {
             let v = -*y.add(i + j * r);
@@ -120,6 +206,9 @@ pub unsafe fn inverse_from_cholesky(n: usize, a: *mut f64, lda: usize, work: &mu
         }
     }
 }
+
+/// Largest indefinite block inverted without splitting.
+const LDLT_LEAF: usize = 48;
 
 /// Blocks wider than this check for interruption while they are processed.
 const BIG: usize = 1024;

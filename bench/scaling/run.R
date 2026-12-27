@@ -38,6 +38,6 @@ for (k in order(cases$part != "size", cases$value)) {
   d <- read.csv(out); slow <- d$method[d$part == part & d$family == family & d$value == value & d$seconds > 5]
   rest <- jobs[jobs$p > 1 & jobs$m %in% ok, ]
   rest <- rest[!(rest$m %in% slow & rest$p > 1), ]                                  # over 5 s: one process
-  rest <- rest[rest$m %in% c("selinv", "selinv, 4 threads", "TMB") | rest$p <= 3, ] # the others: three
+  rest <- rest[rest$m %in% c("selinv", "selinv, 4 threads", "selinv, pure Rust", "TMB") | rest$p <= 3, ] # the others: three
   for (q in sample(nrow(rest))) run(c(part, family, format(value, scientific = FALSE), rest$m[q], rest$p[q], out))
 }

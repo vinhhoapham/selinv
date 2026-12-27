@@ -28,6 +28,10 @@ fn interrupt_hook_stops_long_runs() {
         let t0 = std::time::Instant::now();
         assert!(matches!(selected_inverse(&dense, &o2), Err(Error::Interrupted)));
         println!("dense block, {threads} threads: full {full:.2?}, stopped after {:.2?}", t0.elapsed());
+        let o3 = Options { method: Method::Ldlt, ..o2.clone() };
+        let t0 = std::time::Instant::now();
+        assert!(matches!(selected_inverse(&dense, &o3), Err(Error::Interrupted)));
+        println!("same block, LDL': stopped after {:.2?}", t0.elapsed());
         STOP.store(false, Relaxed);
         assert!(selected_inverse(&small, &o).is_ok());
     }

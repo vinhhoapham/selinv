@@ -610,3 +610,44 @@ fn gradient_of_the_log_determinant() {
         tally(1);
     }
 }
+
+#[test]
+fn large_dense_indefinite_blocks() {
+    // One supernode, so this exercises the blocked factorization and inverse with 2x2 pivots.
+    let mut rng = Rng::new(31);
+    for (n, zero_diagonal, scaled) in [(49, true, false), (97, false, false), (200, true, false), (333, false, true), (400, true, true)] {
+        let mut t = Vec::new();
+        for j in 0..n {
+            for i in j..n {
+                let s = if scaled { 10f64.powi((i % 7) as i32 - 3) * 10f64.powi((j % 7) as i32 - 3) } else { 1.0 };
+                // KKT-like: a zero block at the end when `zero_diagonal`.
+                let v = if zero_diagonal && j >= 2 * n / 3 { 0.0 } else { rng.range(-1.0, 1.0) };
+                t.push((i as u32, j as u32, v * s));
+            }
+        }
+        let a = SymCsc::from_lower_triplets(n, &t);
+        let o = Options { ordering: Ordering::Natural, method: Method::Ldlt, ..Default::default() };
+        let z = selected_inverse(&a, &o).unwrap();
+        assert_eq!(z.symbolic().num_supernodes(), 1);
+        let (a, d) = (a.to_dense(), z.to_csc(false));
+        let mut inv = vec![0.0; n * n];
+        for j in 0..n {
+            for q in d.colptr[j]..d.colptr[j + 1] {
+                let i = d.rowidx[q] as usize;
+                inv[i + j * n] = d.values[q];
+                inv[j + i * n] = d.values[q];
+            }
+        }
+        for j in 0..n {
+            for i in 0..n {
+                let (mut r, mut size) = (if i == j { -1.0 } else { 0.0 }, 1.0);
+                for k in 0..n {
+                    let v = a[i + k * n] * inv[k + j * n];
+                    r += v;
+                    size += f64::abs(v);
+                }
+                assert!(r.abs() < 1e-9 * size, "n = {n}: residual ({i}, {j}) {r:e} of {size:e}");
+            }
+        }
+    }
+}

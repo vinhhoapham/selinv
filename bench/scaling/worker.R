@@ -1,7 +1,10 @@
 # One method on one case in one process: worker.R <part> <family> <value> <method> <process> <out.csv>
 .libPaths(c(Sys.getenv("SELINV_RLIB"), ".Rlib", .libPaths()))
+a <- commandArgs(TRUE)
+if (a[4] == "selinv, pure Rust") .libPaths(c(".Rlib-portable", .libPaths())) # installed with SELINV_PORTABLE=1
 suppressMessages({library(Matrix); library(selinv)})
-a <- commandArgs(TRUE); part <- a[1]; family <- a[2]; value <- as.numeric(a[3]); m <- a[4]; proc <- as.integer(a[5]); out <- a[6]
+stopifnot(startsWith(selinv_backend(), "portable") == (a[4] == "selinv, pure Rust" || Sys.info()[["sysname"]] != "Darwin"))
+part <- a[1]; family <- a[2]; value <- as.numeric(a[3]); m <- a[4]; proc <- as.integer(a[5]); out <- a[6]
 source("bench/scaling/problems.R"); source("bench/scaling/methods.R")
 pkg <- c(TMB = "TMB", INLA = "INLA", sparseinv = "sparseinv", LMMsolver = "LMMsolver", excursions = "excursions")[m]; if (!is.na(pkg)) requireNamespace(pkg, quietly = TRUE)
 Q0 <- get_case(part, family, value); f <- methods[[m]]$f

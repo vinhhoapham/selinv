@@ -4,6 +4,7 @@ full <- function(n) 2 * 8 * n^2
 methods <- list(
   "selinv"              = list(f = function(Q) sparse_inv(Q)),
   "selinv, 4 threads"   = list(f = function(Q) sparse_inv(Q, threads = 4)),
+  "selinv, pure Rust"   = list(f = function(Q) sparse_inv(Q)), # the backend of non-Mac systems; see worker.R
   "TMB"                 = list(f = function(Q) TMB:::solveSubset(Q)),
   "INLA"                = list(f = function(Q) INLA::inla.qinv(Q, num.threads = "1:1")),
   "sparseinv"           = list(f = function(Q) sparseinv::Takahashi_Davis(Q)),
