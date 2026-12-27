@@ -20,6 +20,6 @@ esac
 if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed | grep -q "$target"; then
   need "the Rust target $target is missing; run: rustup target add $target"
 fi
-libs="-lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lkernel32"
+libs="-lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization -lkernel32"
 sed -e "s|@NATIVE_LIBS@|$libs|" -e "s|@FEATURES@||" -e "s|@TARGET@|$target|" \
     -e "s|@CARGO_BIN@|$cargo_bin|" src/Makevars.in > src/Makevars.win
