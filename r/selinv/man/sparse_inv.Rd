@@ -25,8 +25,8 @@ sparse_inv_at(A, i, j = NULL, method = c("auto", "cholesky", "ldlt", "selinv2011
     repeated positions are allowed. All are checked before anything is computed. Names, logicals, factors and data
     frames are not accepted.}
   \item{method}{\code{"auto"} tries Cholesky and falls back to LDL' if \code{A}
-    is not positive definite. \code{"selinv2011"} follows the original SelInv
-    program step by step: multiple minimum degree ordering, exact supernodes, the
+    is not positive definite. \code{"selinv2011"} uses the algorithm of the SelInv
+    paper and the settings of the original program: multiple minimum degree ordering, exact supernodes, the
     LDL' factorization of Ng and Peyton without pivoting, and Algorithm 4 of the
     paper. Rows with very many nonzeros are ordered last, which the original does not do.
     It gives the same results, usually more slowly, ignores \code{relax}, and refuses

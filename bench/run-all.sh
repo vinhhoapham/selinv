@@ -1,5 +1,6 @@
 #!/bin/sh
-# Reproduce every number in README.md (about 25 minutes). Use an idle machine on mains
+# Reproduce the comparison with TMB, the requested entries and the Rust tables in README.md
+# (about 25 minutes; bench/scaling/run.R does the other tables). Use an idle machine on mains
 # power. The method is described in bench/METHODOLOGY.md.
 set -eu
 cd "$(dirname "$0")/.."

@@ -24,7 +24,8 @@ pub enum Ordering {
 
 /// Supernode amalgamation. Merging a child into its parent stores some explicit
 /// zeros but yields larger dense blocks (suggested in Section 6 of the paper).
-/// The rule has CHOLMOD's form, with thresholds tuned for selected inversion.
+/// How many zeros are acceptable depends on the number of columns, an idea of CHOLMOD
+/// (Chen, Davis, Hager & Rajamanickam 2008); the limits were tuned for selected inversion.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Relax {
     pub enabled: bool,
@@ -117,17 +118,17 @@ impl Symbolic {
         // Postorder the elimination tree so that subtrees (and supernodes) are contiguous.
         let (ap, ai, _) = permute_lower(a, &invert(&base));
         let parent0 = etree(n, &ap, &ai);
-        let post = postorder(&parent0);
-        let perm: Vec<u32> = post.iter().map(|&k| base[k as usize]).collect();
-        let iperm = invert(&perm);
-        let (ap, ai, amap) = permute_lower(a, &iperm);
+        let place = postorder(&parent0);
+        let mut perm = vec![0u32; n];
         let mut parent = vec![NONE; n];
-        let ipost = invert(&post);
-        for (old, &p) in parent0.iter().enumerate() {
-            if p != NONE {
-                parent[ipost[old] as usize] = ipost[p as usize];
+        for (old, &new) in place.iter().enumerate() {
+            perm[new as usize] = base[old];
+            if parent0[old] != NONE {
+                parent[new as usize] = place[parent0[old] as usize];
             }
         }
+        let iperm = invert(&perm);
+        let (ap, ai, amap) = permute_lower(a, &iperm);
         let counts = col_counts(&parent, &ap, &ai);
         let nnz_l = counts.iter().map(|&c| c as usize).sum();
 
@@ -392,192 +393,211 @@ fn permute_lower(a: &SymCsc, iperm: &[u32]) -> (Vec<usize>, Vec<u32>, Vec<usize>
     (ptr, idx, map)
 }
 
-/// Elimination tree from the lower triangle (Liu's algorithm with path compression).
-fn etree(n: usize, ap: &[usize], ai: &[u32]) -> Vec<u32> {
-    // The algorithm visits A by rows; build the row lists (columns k < i of row i).
-    let mut rp = vec![0usize; n + 1];
-    for j in 0..n {
-        for &i in &ai[ap[j]..ap[j + 1]] {
-            if i as usize != j {
-                rp[i as usize + 1] += 1;
+/// Disjoint sets of columns. Every set is a subtree of the elimination tree and is
+/// represented by its topmost column so far.
+struct Subtrees(Vec<u32>);
+
+impl Subtrees {
+    fn singletons(n: usize) -> Self {
+        Subtrees((0..n as u32).collect())
+    }
+    /// Topmost column of v's set. Paths are halved on the way.
+    fn top(&mut self, mut v: u32) -> u32 {
+        loop {
+            let up = self.0[v as usize];
+            if up == v {
+                return v;
             }
+            let up2 = self.0[up as usize];
+            self.0[v as usize] = up2;
+            v = up2;
         }
     }
-    for i in 0..n {
-        rp[i + 1] += rp[i];
+    /// Put the set whose top is `v` below `parent`.
+    fn attach(&mut self, v: u32, parent: u32) {
+        self.0[v as usize] = parent;
     }
-    let mut next = rp[..n].to_vec();
-    let mut rc = vec![0u32; rp[n]];
-    for j in 0..n {
+}
+
+/// Elimination tree of the lower triangle (Liu 1990): the parent of a subtree is the first
+/// later row that has an entry in one of its columns.
+fn etree(n: usize, ap: &[usize], ai: &[u32]) -> Vec<u32> {
+    // Entries sorted by row: the columns of row i end up in cols[start[i]..start[i + 1]].
+    let mut start = vec![0usize; n + 1];
+    for &i in ai {
+        start[i as usize] += 1;
+    }
+    let mut sum = 0;
+    for s in &mut start {
+        sum += *s;
+        *s = sum; // the end of the row; filling from behind turns it into the start
+    }
+    let mut cols = vec![0u32; ai.len()];
+    for j in (0..n).rev() {
         for &i in &ai[ap[j]..ap[j + 1]] {
-            if i as usize != j {
-                rc[next[i as usize]] = j as u32;
-                next[i as usize] += 1;
-            }
+            let end = &mut start[i as usize];
+            *end -= 1;
+            cols[*end] = j as u32;
         }
     }
     let mut parent = vec![NONE; n];
-    let mut anc = vec![NONE; n];
-    for i in 0..n {
-        for &k in &rc[rp[i]..rp[i + 1]] {
-            let mut k = k;
-            while k != NONE && (k as usize) < i {
-                let up = anc[k as usize];
-                anc[k as usize] = i as u32;
-                if up == NONE {
-                    parent[k as usize] = i as u32;
-                }
-                k = up;
+    let mut sets = Subtrees::singletons(n);
+    for row in 0..n as u32 {
+        for &j in &cols[start[row as usize]..start[row as usize + 1]] {
+            let top = sets.top(j);
+            if top != row {
+                parent[top as usize] = row;
+                sets.attach(top, row);
             }
         }
     }
     parent
 }
 
-/// Depth-first postorder (iterative; trees can be n deep). Children are visited
-/// in increasing index order.
+/// Position of every column in a postorder of the tree, siblings in increasing order.
+/// A subtree of k columns takes k consecutive positions with its root at the end, so two
+/// passes over the subtree sizes are enough and no traversal is needed.
 fn postorder(parent: &[u32]) -> Vec<u32> {
     let n = parent.len();
-    let (mut head, mut next) = (vec![NONE; n], vec![NONE; n]);
+    let size = subtree_sizes(parent);
+    let mut place = vec![0u32; n];
+    // Positions not yet given away: below each column, `free` counts from the end.
+    let mut free = vec![0u32; n];
+    let mut free_roots = n as u32;
+    // Parents have larger indices, so they are placed before their children.
     for j in (0..n).rev() {
-        if parent[j] != NONE {
-            let p = parent[j] as usize;
-            next[j] = head[p];
-            head[p] = j as u32;
-        }
+        let end = match parent[j] {
+            NONE => &mut free_roots,
+            p => &mut free[p as usize],
+        };
+        let last = *end - 1;
+        *end -= size[j];
+        place[j] = last;
+        free[j] = last;
     }
-    let mut post = Vec::with_capacity(n);
-    let mut stack = Vec::new();
-    for root in 0..n {
-        if parent[root] != NONE {
-            continue;
-        }
-        stack.push(root as u32);
-        while let Some(&v) = stack.last() {
-            let c = head[v as usize];
-            if c == NONE {
-                post.push(v);
-                stack.pop();
-            } else {
-                head[v as usize] = next[c as usize];
-                stack.push(c);
-            }
-        }
-    }
-    post
+    place
 }
 
-/// Column counts of L including the diagonal (Gilbert, Ng & Peyton 1994), for a
-/// matrix whose elimination tree is already postordered.
+/// Number of columns in the subtree below and including each column.
+fn subtree_sizes(parent: &[u32]) -> Vec<u32> {
+    let mut size = vec![1u32; parent.len()];
+    for (j, &p) in parent.iter().enumerate() {
+        if p != NONE {
+            size[p as usize] += size[j];
+        }
+    }
+    size
+}
+
+/// Column counts of L including the diagonal, for a postordered elimination tree.
+///
+/// L has an entry in row i of column j if j lies in the i-th *row subtree*: the paths from
+/// the columns of row i of A up to i. Gilbert, Ng & Peyton (1994) count these subtrees all
+/// at once. Each gets weights whose sum over the descendants of j is 1 if j belongs to it
+/// and 0 otherwise: +1 at its leaves, -1 where the path from the next leaf joins, and -1 at
+/// the parent of i, above which it ends. The counts are the sums of all weights.
 fn col_counts(parent: &[u32], ap: &[usize], ai: &[u32]) -> Vec<u32> {
     let n = parent.len();
-    let mut first = vec![NONE; n];
-    let mut delta = vec![0i64; n];
-    for k in 0..n {
-        delta[k] = (first[k] == NONE) as i64;
-        let mut j = k as u32;
-        while j != NONE && first[j as usize] == NONE {
-            first[j as usize] = k as u32;
-            j = parent[j as usize];
-        }
-    }
-    let mut max_first = vec![-1i64; n];
-    let mut prev_leaf = vec![NONE; n];
-    let mut anc: Vec<u32> = (0..n as u32).collect();
+    let size = subtree_sizes(parent);
+    let mut weight = vec![0i64; n];
+    // The last column seen with an entry in row i. Column j is a new leaf of row i if that
+    // one is not a descendant of j, that is, comes before the first descendant.
+    let mut seen = vec![NONE; n];
+    let mut sets = Subtrees::singletons(n);
     for j in 0..n {
-        if parent[j] != NONE {
-            delta[parent[j] as usize] -= 1;
-        }
+        let first = j as u32 + 1 - size[j];
+        let mut visit = |i: usize| {
+            let before = std::mem::replace(&mut seen[i], j as u32);
+            if before == NONE {
+                weight[j] += 1;
+            } else if before < first {
+                weight[j] += 1;
+                // All columns before j hang below their parents by now, so the top is the
+                // first ancestor of `before` that is not before j: where the paths join.
+                weight[sets.top(before) as usize] -= 1;
+            }
+        };
+        visit(j); // the diagonal counts even if A does not store it
         for &i in &ai[ap[j]..ap[j + 1]] {
-            let i = i as usize;
-            if i == j || first[j] as i64 <= max_first[i] {
-                continue;
-            }
-            max_first[i] = first[j] as i64;
-            let prev = std::mem::replace(&mut prev_leaf[i], j as u32);
-            delta[j] += 1;
-            if prev != NONE {
-                // least common ancestor of prev and j
-                let mut q = prev;
-                while q != anc[q as usize] {
-                    q = anc[q as usize];
-                }
-                let mut s = prev;
-                while s != q {
-                    s = std::mem::replace(&mut anc[s as usize], q);
-                }
-                delta[q as usize] -= 1;
+            if i as usize != j {
+                visit(i as usize);
             }
         }
         if parent[j] != NONE {
-            anc[j] = parent[j];
+            weight[parent[j] as usize] -= 1;
+            sets.attach(j as u32, parent[j]);
         }
     }
     for j in 0..n {
         if parent[j] != NONE {
-            delta[parent[j] as usize] += delta[j];
+            weight[parent[j] as usize] += weight[j];
         }
     }
-    delta.into_iter().map(|d| d as u32).collect()
+    weight.into_iter().map(|w| w as u32).collect()
+}
+
+/// Consecutive columns stored as one dense trapezoid.
+#[derive(Clone, Copy)]
+struct Group {
+    begin: usize,
+    end: usize,
+    /// Rows below the last column.
+    below: usize,
+    /// Entries of L in these columns.
+    nonzeros: usize,
+}
+
+impl Group {
+    fn width(&self) -> usize {
+        self.end - self.begin
+    }
+    fn stored(&self) -> usize {
+        self.width() * (self.width() + 1) / 2 + self.width() * self.below
+    }
+    fn zeros(&self) -> usize {
+        self.stored() - self.nonzeros
+    }
+}
+
+impl Relax {
+    /// Largest acceptable share of zeros in a group of `width` columns.
+    fn limit(&self, width: usize) -> f64 {
+        match self.cols.iter().position(|&c| width <= c) {
+            Some(0) => f64::INFINITY,
+            Some(k) => self.zeros[k - 1],
+            None => self.zeros[2],
+        }
+    }
 }
 
 /// Maximal supernodes, optionally relaxed. Returns column boundaries.
 fn supernodes(parent: &[u32], counts: &[u32], relax: Relax) -> Vec<u32> {
     let n = parent.len();
-    let mut first = Vec::new();
-    for j in 0..n {
-        if j == 0 || parent[j - 1] != j as u32 || counts[j - 1] != counts[j] + 1 {
-            first.push(j as u32);
-        }
-    }
-    let ns = first.len();
-    first.push(n as u32);
-    if !relax.enabled || ns < 2 {
-        return first;
-    }
-
-    // Merge supernode s with s+1 when s+1 is its parent and few zeros result.
-    let mut snode_of = vec![0u32; n];
-    for s in 0..ns {
-        snode_of[first[s] as usize..first[s + 1] as usize].fill(s as u32);
-    }
-    let mut ncol: Vec<usize> = (0..ns).map(|s| (first[s + 1] - first[s]) as usize).collect();
-    let mut lead: Vec<usize> = (0..ns).map(|s| counts[first[s] as usize] as usize).collect();
-    let mut zeros = vec![0usize; ns];
-    // A merged supernode points at the one that absorbed it.
-    let mut merged: Vec<u32> = (0..ns as u32).collect();
-    for s in (0..ns - 1).rev() {
-        let p = parent[first[s + 1] as usize - 1];
-        if p == NONE {
+    // Column j continues the supernode of j - 1 if it is its parent and has the same rows.
+    let continues = |j: usize| parent[j - 1] == j as u32 && counts[j - 1] == counts[j] + 1;
+    let mut bounds = vec![n as u32]; // from the last to the first
+    let mut right: Option<Group> = None; // the group that starts where the next one ends
+    let (mut end, mut nonzeros) = (n, 0);
+    for j in (0..n).rev() {
+        nonzeros += counts[j] as usize;
+        if j > 0 && continues(j) {
             continue;
         }
-        let mut root = snode_of[p as usize];
-        while merged[root as usize] != root {
-            merged[root as usize] = merged[merged[root as usize] as usize];
-            root = merged[root as usize];
+        let own = Group { begin: j, end, below: counts[end - 1] as usize - 1, nonzeros };
+        (end, nonzeros) = (j, 0);
+        // The rows of `own` lie in the group of its parent or below it. If that is the
+        // group on the right, both fit into one trapezoid with the rows of the right one.
+        let merged = right.filter(|r| relax.enabled && (parent[own.end - 1] as usize) < r.end).and_then(|r| {
+            let both = Group { begin: own.begin, end: r.end, below: r.below, nonzeros: own.nonzeros + r.nonzeros };
+            let free = both.zeros() == r.zeros();
+            (free || (both.zeros() as f64) < relax.limit(both.width()) * both.stored() as f64).then_some(both)
+        });
+        if merged.is_some() {
+            bounds.pop();
         }
-        if root as usize != s + 1 {
-            continue;
-        }
-        let (c0, c1) = (ncol[s], ncol[s + 1]);
-        let total = c0 + c1;
-        let new_zeros = c0 * (lead[s + 1] + c0 - lead[s]);
-        let all_zeros = zeros[s] + zeros[s + 1] + new_zeros;
-        let size = total * (total + 1) / 2 + total * (lead[s + 1] - c1);
-        let frac = all_zeros as f64 / size as f64;
-        let ok = total <= relax.cols[0]
-            || new_zeros == 0
-            || (total <= relax.cols[1] && frac < relax.zeros[0])
-            || (total <= relax.cols[2] && frac < relax.zeros[1])
-            || frac < relax.zeros[2];
-        if ok {
-            merged[s + 1] = s as u32;
-            zeros[s] = all_zeros;
-            lead[s] = c0 + lead[s + 1];
-            ncol[s] = total;
-        }
+        bounds.push(j as u32);
+        right = Some(merged.unwrap_or(own));
     }
-    let mut out: Vec<u32> = (0..ns).filter(|&s| merged[s] as usize == s).map(|s| first[s]).collect();
-    out.push(n as u32);
-    out
+    bounds.reverse();
+    bounds
 }

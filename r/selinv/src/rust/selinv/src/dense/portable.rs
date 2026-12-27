@@ -1,5 +1,6 @@
 //! Dense kernels in pure Rust, for any platform. Matrix multiplication comes from the
 //! `matrixmultiply` crate, which picks SIMD code (AVX-512, AVX2/FMA, NEON) at run time.
+//! `sytrf_lower` and `sytri_lower` follow LAPACK's DSYTF2 and DSYTRI, see NOTICE.
 
 /// Triangular systems and block inverses are split down to this width; the rest is
 /// plain loops.

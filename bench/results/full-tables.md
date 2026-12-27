@@ -397,6 +397,37 @@ Several cores:
 | TMB | 254 ms | 245 ms | 1.2 s | 6.9 s | 1.1 s | 2.0 s | 1.1 s | 1.8x |
 | excursions | 185 ms | > 60 s | 18 s | > 60 s | 41 s | 22 s | 7.3 s | 30x |
 
+#### scenarios best
+
+| Scenario | n | Nonzeros | selinv | selinv portable | TMB | mgcv | sparseinv | LMMsolver | INLA |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Time series, AR(1) | 100,000 | 300K | 15 ms | 15 ms | 29 ms | **13 ms** | 23 ms | 25 ms | 425 ms |
+| Smooth trend (RW2) | 100,000 | 500K | 18 ms | 18 ms | 32 ms | **17 ms** | 35 ms | 37 ms | 484 ms |
+| Penalized splines | 50,000 | 1.0M | 35 ms | **26 ms** | 31 ms | 29 ms | 70 ms | 70 ms | 543 ms |
+| Nested random effects | 100,002 | 682K | 21 ms | 21 ms | 31 ms | **19 ms** | 47 ms | 7.0 s | 394 ms |
+| Crossed random effects | 20,000 | 399K | **71 ms** | **74 ms** | 87 ms | 314 ms | 836 ms | 987 ms | 891 ms |
+| Groups + 40 fixed effects | 50,040 | 4.1M | **78 ms** | **78 ms** | 137 ms | 168 ms | 433 ms | 36 s | 748 ms |
+| Animal model (pedigree) | 10,000 | 67K | **51 ms** | 71 ms | 140 ms | 1.6 s | 6.8 s | 1.3 s | 1.0 s |
+| Spatial grid | 99,856 | 498K | **49 ms** | 56 ms | 177 ms | 575 ms | 2.3 s | 184 ms | 989 ms |
+| Spatial mesh (SPDE) | 39,494 | 784K | **78 ms** | 90 ms | 217 ms | 1.2 s | 4.3 s | 469 ms | 1.2 s |
+| Space-time | 12,500 | 442K | **125 ms** | 181 ms | 229 ms | 2.4 s | 20 s | 2.0 s | 1.5 s |
+| 3D field | 27,000 | 184K | **95 ms** | 132 ms | 263 ms | 2.5 s | 13 s | 1.4 s | 1.5 s |
+| Social network | 15,000 | 60K | **56 ms** | 79 ms | 182 ms | 3.0 s | 7.6 s | 2.3 s | 2.4 s |
+| US counties (real) | 3,111 | 21K | 2.6 ms | **2.4 ms** | 3.2 ms | 3.7 ms | 9.1 ms | 4.1 ms | 197 ms |
+| World 1-degree cells (real) | 15,260 | 127K | 12 ms | **11 ms** | 17 ms | 23 ms | 63 ms | 24 ms | 268 ms |
+
+#### density best
+
+| Share of nonzeros | n | Nonzeros | selinv | TMB | mgcv | LMMsolver | INLA | dense inverse |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.1% | 2,000 | 4,000 | **0.31 ms** | 0.51 ms | 0.56 ms | 0.61 ms | 187 ms | 33 ms |
+| 0.2% | 2,000 | 8,000 | **1.8 ms** | 3 ms | 13 ms | 7 ms | 202 ms | 33 ms |
+| 0.5% | 2,000 | 20K | **10 ms** | 24 ms | 312 ms | 269 ms | 364 ms | 31 ms |
+|   2% | 2,000 | 80K | **30 ms** | 92 ms | 1.4 s | 983 ms | 888 ms | **31 ms** |
+|  10% | 2,000 | 400K | 41 ms | 121 ms | 2.3 s | 741 ms | 1.2 s | **32 ms** |
+|  50% | 2,000 | 2.0M | 48 ms | 63 ms | 2.3 s | 741 ms | 1.7 s | **32 ms** |
+| 100% | 2,000 | 4.0M | 66 ms | 51 ms | 2.3 s | 683 ms | 1.4 s | **32 ms** |
+
 #### lead
 
 selinv fastest or within 5%, n >= 10,000: 26 of 30 (others ahead: Time series, AR(1); Smooth trend (RW2); Penalized splines; Nested random effects)

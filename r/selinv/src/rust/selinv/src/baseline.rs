@@ -5,7 +5,9 @@ use crate::{Error, SymCsc, Symbolic};
 use crate::symbolic::NONE;
 
 /// Simplicial (column-by-column) factor P A P' = L D L', exact pattern, sorted
-/// rows, unit diagonal not stored. Up-looking algorithm of Davis' LDL package.
+/// rows, unit diagonal not stored. Left-looking: column j collects the updates of all
+/// earlier columns that have an entry in row j, found through linked lists as in the
+/// classic sparse Cholesky codes (George & Liu 1981).
 pub struct SimplicialLdl {
     n: usize,
     perm: Vec<u32>,
@@ -23,87 +25,47 @@ impl SimplicialLdl {
             return Err(Error::InvalidInput("matrix pattern differs from the analyzed pattern".into()));
         }
         let n = sym.n();
-        // Rows of the lower triangle = columns of the upper one.
-        let mut up = vec![0usize; n + 1];
-        for &i in &sym.ai {
-            up[i as usize + 1] += 1;
-        }
-        for i in 0..n {
-            up[i + 1] += up[i];
-        }
-        let mut next = up[..n].to_vec();
-        let mut ui = vec![0u32; sym.ai.len()];
-        let mut ux = vec![0.0; sym.ai.len()];
+        let (parent, lp, li) = exact_pattern(n, &sym.ap, &sym.ai);
+        let mut lx = vec![0.0; li.len()];
+        let mut d = vec![0.0; n];
+        let mut col = vec![0.0; n]; // column j, scattered by row
+        // Every finished column waits in the list of the row it updates next.
+        // `first[r]` and `link` form these lists; `at[k]` is where row r is stored in column k.
+        let mut first = vec![NONE; n];
+        let mut link = vec![NONE; n];
+        let mut at = lp[..n].to_vec();
         for j in 0..n {
             for q in sym.ap[j]..sym.ap[j + 1] {
-                let k = &mut next[sym.ai[q] as usize];
-                ui[*k] = j as u32;
-                ux[*k] = a.values()[sym.amap[q]];
-                *k += 1;
+                col[sym.ai[q] as usize] += a.values()[sym.amap[q]];
             }
-        }
-
-        let mut parent = vec![NONE; n];
-        let mut flag = vec![NONE; n];
-        let mut lp = vec![0usize; n + 1];
-        for k in 0..n {
-            flag[k] = k as u32;
-            for &i in &ui[up[k]..up[k + 1]] {
-                let mut i = i as usize;
-                while flag[i] != k as u32 {
-                    if parent[i] == NONE {
-                        parent[i] = k as u32;
-                    }
-                    lp[i + 1] += 1;
-                    flag[i] = k as u32;
-                    i = parent[i] as usize;
+            let mut waiting = first[j];
+            while waiting != NONE {
+                let k = waiting as usize;
+                waiting = link[k];
+                let (from, to) = (at[k], lp[k + 1]);
+                let scale = lx[from] * d[k];
+                for (&i, &v) in li[from..to].iter().zip(&lx[from..to]) {
+                    col[i as usize] -= v * scale;
+                }
+                if from + 1 < to {
+                    at[k] = from + 1;
+                    let r = li[from + 1] as usize;
+                    link[k] = first[r];
+                    first[r] = k as u32;
                 }
             }
-        }
-        for i in 0..n {
-            lp[i + 1] += lp[i];
-        }
-        let mut li = vec![0u32; lp[n]];
-        let mut lx = vec![0.0; lp[n]];
-        let mut end = lp[..n].to_vec();
-        let mut d = vec![0.0; n];
-        let mut y = vec![0.0; n];
-        let mut pattern = vec![0u32; n];
-        flag.fill(NONE);
-        for k in 0..n {
-            let mut top = n;
-            flag[k] = k as u32;
-            for q in up[k]..up[k + 1] {
-                let mut i = ui[q] as usize;
-                y[i] += ux[q];
-                let mut len = 0;
-                while flag[i] != k as u32 {
-                    pattern[len] = i as u32;
-                    len += 1;
-                    flag[i] = k as u32;
-                    i = parent[i] as usize;
-                }
-                while len > 0 {
-                    top -= 1;
-                    len -= 1;
-                    pattern[top] = pattern[len];
-                }
+            let pivot = std::mem::take(&mut col[j]);
+            if pivot == 0.0 || !pivot.is_finite() {
+                return Err(Error::SingularPivot(sym.perm()[j] as usize));
             }
-            d[k] = std::mem::take(&mut y[k]);
-            for &i in &pattern[top..n] {
-                let i = i as usize;
-                let yi = std::mem::take(&mut y[i]);
-                for q in lp[i]..end[i] {
-                    y[li[q] as usize] -= lx[q] * yi;
-                }
-                let l = yi / d[i];
-                d[k] -= l * yi;
-                li[end[i]] = k as u32;
-                lx[end[i]] = l;
-                end[i] += 1;
+            d[j] = pivot;
+            for q in lp[j]..lp[j + 1] {
+                lx[q] = std::mem::take(&mut col[li[q] as usize]) / pivot;
             }
-            if d[k] == 0.0 || !d[k].is_finite() {
-                return Err(Error::SingularPivot(sym.perm()[k] as usize));
+            if lp[j] < lp[j + 1] {
+                let r = li[lp[j]] as usize;
+                link[j] = first[r];
+                first[r] = j as u32;
             }
         }
         Ok(SimplicialLdl { n, perm: sym.perm().to_vec(), parent, lp, li, lx, d })
@@ -194,6 +156,74 @@ impl SimplicialLdl {
         }
         out
     }
+}
+
+/// Exact pattern of L below the diagonal from the lower triangle (`ap`, `ai`) of the
+/// permuted matrix: (elimination tree, column starts, sorted rows). The rows of column j are
+/// those of A and of all children of j in the tree. The longest child is copied, as it
+/// usually holds nearly everything, and only what is missing is sorted and merged in.
+fn exact_pattern(n: usize, ap: &[usize], ai: &[u32]) -> (Vec<u32>, Vec<usize>, Vec<u32>) {
+    let mut parent = vec![NONE; n];
+    let mut lp = vec![0usize; n + 1];
+    let mut li: Vec<u32> = Vec::with_capacity(4 * ai.len());
+    // The children of a column form a linked list.
+    let mut child = vec![NONE; n];
+    let mut sibling = vec![NONE; n];
+    let mut seen = vec![NONE; n];
+    let mut extra: Vec<u32> = Vec::new();
+    for j in 0..n {
+        // A child's first row is j itself.
+        let below = |c: u32| lp[c as usize] + 1..lp[c as usize + 1];
+        let mut longest = child[j];
+        let mut c = child[j];
+        while c != NONE {
+            if below(c).len() > below(longest).len() {
+                longest = c;
+            }
+            c = sibling[c as usize];
+        }
+        let base = if longest == NONE { 0..0 } else { below(longest) };
+        seen[j] = j as u32;
+        for &i in &li[base.clone()] {
+            seen[i as usize] = j as u32;
+        }
+        extra.clear();
+        let mut add = |rows: &[u32]| {
+            for &i in rows {
+                if seen[i as usize] != j as u32 {
+                    seen[i as usize] = j as u32;
+                    extra.push(i);
+                }
+            }
+        };
+        add(&ai[ap[j]..ap[j + 1]]);
+        let mut c = child[j];
+        while c != NONE {
+            if c != longest {
+                add(&li[below(c)]);
+            }
+            c = sibling[c as usize];
+        }
+        if extra.len() > 1 {
+            extra.sort_unstable();
+        }
+        let start = li.len();
+        let mut from = base.start;
+        for &e in &extra {
+            let cut = from + li[from..base.end].partition_point(|&i| i < e);
+            li.extend_from_within(from..cut);
+            li.push(e);
+            from = cut;
+        }
+        li.extend_from_within(from..base.end);
+        lp[j + 1] = li.len();
+        if let Some(&p) = li.get(start) {
+            parent[j] = p;
+            sibling[j] = child[p as usize];
+            child[p as usize] = j as u32;
+        }
+    }
+    (parent, lp, li)
 }
 
 /// Dense inverse through a Cholesky (or, if `!spd`, Bunch-Kaufman) factorization.

@@ -68,6 +68,19 @@ comparison(c(selinv = "**selinv**", "selinv, pure Rust" = "selinv, portable buil
              "Matrix solve" = "Matrix, `solve(Q)`", "dense inverse" = "Dense inverse"), "selinv")
 cat("\n#### comparison diagonal\n\n")
 comparison(c("selinv, diagonal" = "**selinv**", "TMB, diagonal" = "TMB", "excursions, diagonal" = "excursions"), "selinv, diagonal")
+# Shorter tables for README.md: one line per case, each package at its faster setting.
+human <- function(x) if (x < 0.00995) paste(signif(1e3 * x, 2), "ms") else if (x < 0.9995) paste(round(1e3 * x), "ms") else if (x < 9.95) sprintf("%.1f s", x) else paste(big(round(x)), "s")
+best <- function(title, c0, methods, first, name) {
+  cat("\n#### ", title, "\n\n| ", first, " | n | Nonzeros |", paste0(" ", label(methods), " |"), "\n|:---|", strrep("---:|", 2 + length(methods)), "\n", sep = "")
+  for (i in seq_len(nrow(c0))) { k <- c0[i, ]; v <- vapply(methods, function(q) as.character(quick(k$part, k$family, k$value, q)), "")
+    x <- suppressWarnings(as.numeric(v)); ok <- !is.na(x); v[ok] <- sub(" ", "\u00a0", vapply(x[ok], human, "")); # no line break before the unit
+    b <- ok & x <= 1.05 * min(x[ok]); v[b] <- paste0("**", v[b], "**")
+    cat("| ", name(k), " | ", big(k$n), " | ", short(k$nnz), " |", paste0(" ", v, " |"), "\n", sep = "") }
+}
+c0 <- all_c[all_c$part == "scenario", ]
+best("scenarios best", c0[match(scen, c0$family), ], c("selinv", "selinv, pure Rust", "TMB", "mgcv", "sparseinv", "LMMsolver", "INLA"), "Scenario", function(k) k$family)
+c0 <- all_c[all_c$part == "density", ]
+best("density best", c0[order(c0$value), ], c("selinv", "TMB", "mgcv", "LMMsolver", "INLA", "dense inverse"), "Share of nonzeros", function(k) pct(k$density))
 rival <- c("TMB", "mgcv", "sparseinv", "LMMsolver", "INLA", "Matrix solve", "dense inverse"); lead <- function(qs, base) {
   x <- vapply(seq_len(nrow(judge)), function(i) { k <- judge[i, ]; t <- suppressWarnings(as.numeric(vapply(c(base, qs), function(q) as.character(quick(k$part, k$family, k$value, q)), ""))); t[1] <= 1.05 * min(t, na.rm = TRUE) }, NA)
   sprintf("%d of %d (others ahead: %s)", sum(x), length(x), paste(judge$family[!x], collapse = "; ")) }

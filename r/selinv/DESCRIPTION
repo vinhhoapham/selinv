@@ -8,7 +8,9 @@ Description: Computes the entries of the inverse of a sparse symmetric matrix
     supernodal 'SelInv' algorithm of Lin et al. (2011)
     <doi:10.1145/1916461.1916464> in Rust.
 License: MIT + file LICENSE
-Copyright: see inst/COPYRIGHTS for the bundled Rust crates
+Copyright: see inst/NOTICE, and inst/COPYRIGHTS for the bundled Rust crates
+URL: https://github.com/vinhhoapham/selinv
+BugReports: https://github.com/vinhhoapham/selinv/issues
 Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports: Matrix, methods
