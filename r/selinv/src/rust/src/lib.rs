@@ -32,6 +32,13 @@ unsafe fn store(v: &[f64], dst: *mut f64) {
     }
 }
 
+/// The dense backend compiled in, as a nul-terminated string.
+#[no_mangle]
+pub extern "C" fn selinvr_backend() -> *const c_char {
+    static NAME: OnceLock<std::ffi::CString> = OnceLock::new();
+    NAME.get_or_init(|| std::ffi::CString::new(selinv::blas::BACKEND).unwrap_or_default()).as_ptr()
+}
+
 static HOOK: OnceLock<extern "C" fn() -> c_int> = OnceLock::new();
 
 /// Register the function that reports whether the user pressed Ctrl-C.

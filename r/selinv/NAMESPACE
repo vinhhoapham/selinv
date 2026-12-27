@@ -1,4 +1,4 @@
 useDynLib(selinv, .registration = TRUE, .fixes = "C_")
 importFrom(Matrix, diag, drop0, forceSymmetric, t)
 importFrom(methods, as, is, new)
-export(sparse_inv, sparse_inv_at, sparse_inv_diag)
+export(selinv_backend, sparse_inv, sparse_inv_at, sparse_inv_diag)

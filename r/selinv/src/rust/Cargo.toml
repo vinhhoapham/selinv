@@ -6,6 +6,9 @@ edition = "2021"
 [lib]
 crate-type = ["staticlib"]
 
+[features]
+portable = ["selinv/portable"]
+
 [dependencies]
 # A copy of the core crate, kept in sync by tools/sync-r.sh so that the R package
 # is self-contained.

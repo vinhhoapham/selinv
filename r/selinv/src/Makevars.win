@@ -1,0 +1,17 @@
+# R on Windows uses the GNU toolchain, whatever rustc's default target is.
+TARGET = x86_64-pc-windows-gnu
+RUST_DIR = rust
+STATLIB = $(RUST_DIR)/target/$(TARGET)/release/libselinvr.a
+PKG_LIBS = $(STATLIB) -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lkernel32
+
+all: $(SHLIB)
+$(SHLIB): $(STATLIB)
+
+.PHONY: all FORCE
+FORCE:
+$(STATLIB): FORCE
+	@export PATH="$$PATH:$$USERPROFILE/.cargo/bin"; \
+	cargo build --release --locked --lib --target $(TARGET) --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
+
+clean:
+	rm -rf $(SHLIB) $(OBJECTS) $(RUST_DIR)/target

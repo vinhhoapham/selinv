@@ -144,3 +144,5 @@ is_symmetric <- function(A) {
   if (any(bad)) bad[bad] <- off[bad] > 1e-8 * abs(A[at[bad, , drop = FALSE]])
   !any(bad)
 }
+
+selinv_backend <- function() .Call(C_backend)

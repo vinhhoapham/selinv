@@ -12,6 +12,5 @@ Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports: Matrix, methods
 Suggests: mgcv, nlme, sparseinv, spam, testthat (>= 3.0.0), TMB
-OS_type: unix
-SystemRequirements: macOS 13.3 or later, Cargo (Rust's package manager), rustc
+SystemRequirements: Cargo (Rust's package manager), rustc >= 1.77
 Config/testthat/edition: 3

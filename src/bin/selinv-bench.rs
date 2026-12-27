@@ -134,7 +134,7 @@ fn main() {
                 if a.n() <= 10_000 {
                     let (t, d) = time(1, || (), |_| dense_inverse(a, true).unwrap());
                     let d: Vec<f64> = (0..a.n()).map(|j| d[j * (a.n() + 1)]).collect();
-                    c.row("dense LAPACK", 0, 0.0, t, max_diff(&d, &z), "Accelerate default threading; time includes factorization");
+                    c.row("dense inverse", 0, 0.0, t, max_diff(&d, &z), "backend's default threading; time includes factorization");
                 }
             }
             "kernels" => {

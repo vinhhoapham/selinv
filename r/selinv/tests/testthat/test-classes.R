@@ -240,3 +240,7 @@ test_that("scaling the matrix scales the inverse", {
   B <- forceSymmetric(Diagonal(40, u) %*% A %*% Diagonal(40, u))
   expect_inverse(B, S / tcrossprod(u), tol = 1e-9)
 })
+
+test_that("the dense backend is known", {
+  expect_true(selinv_backend() %in% c("Accelerate", "portable (pure Rust)"))
+})

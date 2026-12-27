@@ -5,3 +5,5 @@ target/
 *.Rcheck/
 *.tar.gz
 .DS_Store
+r/selinv/src/Makevars
+*.dll

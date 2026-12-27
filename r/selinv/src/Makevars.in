@@ -1,0 +1,19 @@
+# Generated from Makevars.in by configure.
+RUST_DIR = rust
+LIBDIR = $(RUST_DIR)/target/release
+STATLIB = $(LIBDIR)/libselinvr.a
+PKG_LIBS = $(STATLIB) @NATIVE_LIBS@
+
+all: $(SHLIB)
+$(SHLIB): $(STATLIB)
+
+# Always ask cargo; it is a no-op when nothing changed. The recipe must belong to
+# $(STATLIB) itself, otherwise make 3.81 (macOS) does not relink $(SHLIB).
+.PHONY: all FORCE
+FORCE:
+$(STATLIB): FORCE
+	@export PATH="$$PATH:$$HOME/.cargo/bin"; unset CARGO_BUILD_TARGET; \
+	cargo build --release --locked --lib @FEATURES@ --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
+
+clean:
+	rm -rf $(SHLIB) $(OBJECTS) $(RUST_DIR)/target

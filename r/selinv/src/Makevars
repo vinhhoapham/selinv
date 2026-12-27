@@ -1,3 +1,4 @@
+# Generated from Makevars.in by configure.
 RUST_DIR = rust
 LIBDIR = $(RUST_DIR)/target/release
 STATLIB = $(LIBDIR)/libselinvr.a
@@ -11,9 +12,8 @@ $(SHLIB): $(STATLIB)
 .PHONY: all FORCE
 FORCE:
 $(STATLIB): FORCE
-	@export PATH="$$HOME/.cargo/bin:$$PATH"; unset CARGO_BUILD_TARGET; \
-	command -v cargo >/dev/null || { echo "selinv needs Rust: install it from https://rustup.rs"; exit 1; }; \
-	cargo build --release --locked --lib --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
+	@export PATH="$$PATH:$$HOME/.cargo/bin"; unset CARGO_BUILD_TARGET; \
+	cargo build --release --locked --lib  --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
 
 clean:
 	rm -rf $(SHLIB) $(OBJECTS) $(RUST_DIR)/target

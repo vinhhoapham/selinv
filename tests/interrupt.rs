@@ -7,9 +7,9 @@ static STOP: AtomicBool = AtomicBool::new(false);
 #[test]
 fn interrupt_hook_stops_long_runs() {
     assert!(set_interrupt_hook(|| STOP.load(Relaxed)));
-    let a = gen::laplace3d(45, 45, 45, 0.01);
+    let a = gen::laplace3d(35, 35, 35, 0.01);
     // One dense block: must be stopped from within.
-    let n = 7000u32;
+    let n = 4000u32;
     let t: Vec<_> = (0..n).flat_map(|j| (j..n).map(move |i| (i, j, if i == j { 2.0 * n as f64 } else { 1.0 }))).collect();
     let dense = SymCsc::from_lower_triplets(n as usize, &t);
     let small = gen::laplace2d(30, 30, 0.01);

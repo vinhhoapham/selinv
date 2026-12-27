@@ -1,3 +1,5 @@
 ^src/rust/target$
+^src/Makevars$
+^src/.*\.dll$
 ^src/.*\.o$
 ^src/.*\.so$

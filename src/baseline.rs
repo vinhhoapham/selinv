@@ -196,7 +196,7 @@ impl SimplicialLdl {
     }
 }
 
-/// Dense inverse via LAPACK (`dpotrf`/`dpotri`, or `dsytrf`/`dsytri` if `!spd`).
+/// Dense inverse through a Cholesky (or, if `!spd`, Bunch-Kaufman) factorization.
 /// Column-major, both triangles filled.
 pub fn dense_inverse(a: &SymCsc, spd: bool) -> Result<Vec<f64>, Error> {
     let n = a.n();
@@ -207,7 +207,10 @@ pub fn dense_inverse(a: &SymCsc, spd: bool) -> Result<Vec<f64>, Error> {
     let info = unsafe {
         if spd {
             match blas::potrf_lower(n, d.as_mut_ptr(), n) {
-                0 => blas::potri_lower(n, d.as_mut_ptr(), n),
+                0 => {
+                    blas::inverse_from_cholesky(n, d.as_mut_ptr(), n, &mut Vec::new());
+                    0
+                }
                 i => i,
             }
         } else {

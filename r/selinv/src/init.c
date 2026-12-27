@@ -6,6 +6,7 @@
 #include <string.h>
 
 typedef struct Handle Handle;
+extern const char *selinvr_backend(void);
 extern void selinvr_set_interrupt_hook(int (*hook)(void));
 /* Mirrors `Problem` in rust/src/lib.rs. */
 typedef struct {
@@ -147,7 +148,10 @@ static SEXP C_selinv(SEXP problem, SEXP what_) {
     return out;
 }
 
+static SEXP C_backend(void) { return mkString(selinvr_backend()); }
+
 static const R_CallMethodDef calls[] = {
+    {"backend", (DL_FUNC) &C_backend, 0},
     {"selinv", (DL_FUNC) &C_selinv, 2}, {"entries", (DL_FUNC) &C_entries, 3}, {NULL, NULL, 0}};
 
 void R_init_selinv(DllInfo *dll) {

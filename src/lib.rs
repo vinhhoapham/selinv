@@ -13,10 +13,8 @@
 //! assert_eq!(z.diag().len(), 400);
 //! ```
 
-#[cfg(not(target_os = "macos"))]
-compile_error!("selinv currently targets macOS only (dense kernels come from Accelerate)");
-
 pub mod baseline;
+#[path = "dense/mod.rs"]
 pub mod blas;
 pub mod gen;
 mod inverse;
@@ -105,7 +103,7 @@ pub struct Options {
     pub relax: Relax,
     pub method: Method,
     pub kernel: Kernel,
-    /// 1 = fully sequential (Accelerate pinned to one thread as well).
+    /// 1 = fully sequential.
     pub threads: usize,
 }
 

@@ -39,14 +39,40 @@ struct Scratch {
     work: Vec<f64>,
 }
 
+/// Bytes of installed memory; `usize::MAX` (no limit) where it cannot be determined.
 pub(crate) fn physical_memory() -> usize {
+    static BYTES: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *BYTES.get_or_init(|| query_memory().filter(|&b| b > 0).unwrap_or(usize::MAX))
+}
+
+#[cfg(target_os = "macos")]
+fn query_memory() -> Option<usize> {
     extern "C" {
         fn sysctlbyname(name: *const std::ffi::c_char, old: *mut u64, old_len: *mut usize, new: *const std::ffi::c_void, new_len: usize) -> i32;
     }
     let (mut mem, mut len) = (0u64, 8usize);
     // Safety: hw.memsize is a 64-bit integer; name is nul-terminated.
     let ok = unsafe { sysctlbyname(c"hw.memsize".as_ptr(), &mut mem, &mut len, std::ptr::null(), 0) } == 0;
-    if ok { mem as usize } else { usize::MAX }
+    ok.then_some(mem as usize)
+}
+
+#[cfg(windows)]
+fn query_memory() -> Option<usize> {
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetPhysicallyInstalledSystemMemory(kilobytes: *mut u64) -> i32;
+    }
+    let mut kb = 0u64;
+    // Safety: writes one u64.
+    let ok = unsafe { GetPhysicallyInstalledSystemMemory(&mut kb) } != 0;
+    ok.then(|| (kb as usize).saturating_mul(1024))
+}
+
+#[cfg(not(any(target_os = "macos", windows)))]
+fn query_memory() -> Option<usize> {
+    let text = std::fs::read_to_string("/proc/meminfo").ok()?;
+    let line = text.lines().find(|l| l.starts_with("MemTotal:"))?;
+    line.split_whitespace().nth(1)?.parse::<usize>().ok()?.checked_mul(1024)
 }
 
 /// Grow-only buffer access; contents are unspecified.
@@ -381,7 +407,7 @@ unsafe fn dense_cholesky(w: usize, m: usize, x: *mut f64, stat: *mut f64) -> Res
     let mut logdet = 0.0;
     for j in 0..w {
         let d = *x.add(j * (ld + 1));
-        // Accelerate can let NaN pivots through without setting info.
+        // Some LAPACKs let NaN pivots through without setting info.
         if d.is_nan() || d <= 0.0 {
             return Err(j);
         }

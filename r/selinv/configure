@@ -1,0 +1,17 @@
+#!/bin/sh
+# Choose the dense backend and the system libraries, and check for Rust.
+# SELINV_PORTABLE=1 forces the pure-Rust backend on macOS (needed before 13.3).
+PATH="$PATH:$HOME/.cargo/bin"; export PATH
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "selinv needs Rust (cargo) to build from source: install it from https://rustup.rs" >&2
+  exit 1
+fi
+features=
+case "$(uname -s)" in
+  Darwin)
+    if [ -n "$SELINV_PORTABLE" ]; then features="--features portable"; libs=
+    else libs="-framework Accelerate"; fi ;;
+  Linux) libs="-lpthread -ldl -lm" ;;
+  *) libs="-lpthread -lm" ;;
+esac
+sed -e "s|@NATIVE_LIBS@|$libs|" -e "s|@FEATURES@|$features|" src/Makevars.in > src/Makevars

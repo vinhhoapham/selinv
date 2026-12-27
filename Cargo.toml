@@ -10,7 +10,12 @@ name = "selinv"
 
 [dependencies]
 amd = "0.2.2"
+matrixmultiply = "0.3.11"
 rayon = "1.10"
+
+[features]
+# Use the pure-Rust dense kernels on macOS too (needed before macOS 13.3).
+portable = []
 
 [profile.release]
 opt-level = 3
