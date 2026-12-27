@@ -80,7 +80,7 @@ Notation: n = dimension, L = Cholesky factor, k = number of samples/probes, b/a 
 - Memory tricks for exact codes: overwrite L with Z (Panua default), good nested-dissection ordering.
 
 ## 6. Not verified
-Takahashi 1973, Erisman-Tinney 1975, Smith 1995 originals; MUMPS inverse-entry papers (HAL blocked the fetch; the manual was read instead); ASReml internals; H2Lib/STRUMPACK features; FIND code availability; PARDISO prices; INLA's current default solver; independent (non-author) sTiles and Serinv benchmarks; R/Julia HODLR tools.
+Rothberg and Gupta 1994 (block fan-out Cholesky; the copy found needs a login, related reports were read instead); Takahashi 1973, Erisman-Tinney 1975, Smith 1995 originals; MUMPS inverse-entry papers (HAL blocked the fetch; the manual was read instead); ASReml internals; H2Lib/STRUMPACK features; FIND code availability; PARDISO prices; INLA's current default solver; independent (non-author) sTiles and Serinv benchmarks; R/Julia HODLR tools.
 
 ## 7. References
 - R1 SelInv, ACM TOMS 37(4):40, 2011: https://math.berkeley.edu/%7Elinlin/publications/selinv.pdf

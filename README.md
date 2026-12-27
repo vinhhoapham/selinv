@@ -7,7 +7,9 @@ forming the dense inverse. A typical use is marginal variances from a sparse
 precision matrix.
 
 The method is the supernodal algorithm of Lin, Yang, Meza, Lu, Ying and E,
-*SelInv*, ACM TOMS 37(4):40, 2011.
+*SelInv*, ACM TOMS 37(4):40, 2011. `method = "selinv2011"` follows the authors' original program step by
+step, and `method = "leftlooking"` the parallel version of Jacquelin et al. (arXiv:1604.02528, 2016); the
+default is usually faster than both. Use `threads = ` for several cores.
 
 It runs on macOS, Linux and Windows (64-bit). On a Mac the dense kernels come from Apple's
 Accelerate; everywhere else they are pure Rust, so no BLAS or other library is needed.
@@ -38,20 +40,43 @@ let d = z.diag();
 | R tests | `R CMD build r/selinv`, then `R CMD check --no-manual` on the tarball |
 | Install the R package | `R CMD INSTALL r/selinv` (needs Rust 1.80 or later, no internet) |
 | Copy core changes into the R package | `tools/sync-r.sh` |
-| Benchmarks | `bench/run-all.sh` (30 minutes), `Rscript bench/scaling/run.R` (over an hour) |
+| Benchmarks | `bench/run-all.sh` (30 minutes), `Rscript bench/scaling/run.R` (two hours) |
 
 ## Is it faster?
 
-**See [docs/PERFORMANCE.md](docs/PERFORMANCE.md)** for ten methods compared as n grows from 100 to
-1,000,000 and as the share of nonzeros grows, and [docs/METHODS.md](docs/METHODS.md) for a survey
-of the methods that exist. In short: at n = 1,000,000 with a few nonzeros per row (chains, random
-effects, 2D problems) selinv takes 0.2 to 3.4 s, and TMB, the closest overall, 1.7 to 3.6 times as
-long. When the factor fills up, as for random patterns with a few percent nonzeros, a dense inverse
-is better. Large 3D problems benefit from a better elimination order than the built-in one.
+Time to get the entries of the inverse, each package on one core or on several, whichever was faster. Under each kind of matrix is its number of rows.
+
+<!-- table: comparison -->
+
+| Package | Chain<br>1,000,000 | Nested effects<br>1,000,000 | 2D grid<br>1,000,000 | 2D SPDE<br>1,000,000 | 3D grid<br>97,000 | Crossed effects<br>100,000 | Irregular mesh<br>140,000 | Typical time<br>vs. selinv |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **selinv** | **155 ms** | **216 ms** | **730 ms** | **2.5 s** | **1.3 s** | **890 ms** | **408 ms** | 1x |
+| selinv, portable build | **153 ms** | **217 ms** | 861 ms | 3.1 s | 2.1 s | 1.2 s | 505 ms | 1.1x |
+| TMB | 339 ms | 361 ms | 2.4 s | 14 s | 1.7 s | 2.4 s | 1.4 s | 2.0x |
+| mgcv | **159 ms** | **213 ms** | 14 s | > 60 s | 31 s | 32 s | 5.4 s | 11x |
+| sparseinv | 255 ms | 460 ms | 54 s | > 60 s | > 60 s | > 60 s | 31 s | 50x |
+| LMMsolver | 312 ms | > 60 s | 4.6 s | 25 s | 26 s | > 60 s | 3.2 s | 12x |
+| INLA | 3.5 s | 5.0 s | 13 s | 46 s | 15 s | 30 s | 5.1 s | 20x |
+| Matrix, `solve(Q)` | too big | too big | too big | too big | too big | too big | too big | mostly fails |
+| Dense inverse | too big | too big | too big | too big | too big | too big | too big | mostly fails |
+
+<!-- end -->
+
+**Bold**: fastest, or within 5% of it. "> 60 s": stopped. "Too big": would need more than 10 GB. "Typical": the median
+over 30 matrices with 10,000 to 1,000,000 rows. Apple M5, 16 GB; the portable build is what Linux and Windows get, here run on the same Mac.
+
+* **selinv is fastest, or within 5% of it, on 26 of those 30 matrices.** On the other four, time series, trends, nested effects and
+  splines, mgcv is 5 to 17% faster.
+* **TMB is the closest overall** and typically takes twice as long.
+* **On a nearly full matrix or factor, a dense inverse is better**: `chol2inv(chol(Q))`.
+
+**[docs/PERFORMANCE.md](docs/PERFORMANCE.md)** has all 51 matrices, one core against several, the diagonal alone, memory, and how it
+was measured. [docs/SCENARIOS.md](docs/SCENARIOS.md) gives the formula of every scenario, and [docs/METHODS.md](docs/METHODS.md) surveys the methods that exist.
 
 ![Time against n for five kinds of sparse matrix](docs/figures/scaling-n.png)
 
-The rest of this section is a closer comparison with TMB and with other algorithms.
+The rest of this section is a closer comparison with TMB and with other algorithms. **It was measured before
+the latest version of selinv**, which chooses a better order of the rows for 3D problems, and is being repeated.
 
 Measured on an Apple M5 (macOS 27.3, R 4.6.0) following a protocol drawn from the
 benchmarking literature: [bench/METHODOLOGY.md](bench/METHODOLOGY.md). Each R problem ran in
@@ -141,8 +166,8 @@ tables. The baselines in Rust were written for this project.
 
 ## Accuracy and limits
 
-* **Tests:** 73 Rust tests over about 10,000 matrices in 23 structural families, and about
-  2,650 R checks: every matrix class, statistical models with known answers, real data, and
+* **Tests:** 80 Rust tests over about 10,000 matrices in 23 structural families, and about
+  2,700 R checks: every matrix class, statistical models with known answers, real data, and
   agreement with TMB, sparseinv, mgcv and nlme. In the benchmark every method agrees with
   independent refined solves to 5e-12 or better, selinv to 7e-13.
 * **Positive definite matrices** showed no failure in millions of fuzz runs; errors stay within
@@ -165,9 +190,11 @@ tables. The baselines in Rust were written for this project.
 
 | Path | Content |
 |---|---|
-| `src/symbolic.rs` | ordering, elimination tree, supernodes |
+| `src/symbolic.rs` | elimination tree, supernodes, choice of the ordering |
+| `src/mmd.rs`, `src/nd.rs` | orderings: multiple minimum degree, nested dissection |
 | `src/numeric.rs` | left-looking Cholesky and LDL', stability checks |
 | `src/inverse.rs` | selected inversion, Algorithms 3 and 4 |
+| `src/leftlooking.rs` | the task-parallel inversion of Jacquelin et al. |
 | `src/entries.rs` | entries at requested positions |
 | `src/sched.rs` | parallel tree traversal |
 | `src/dense/` | dense kernels: Accelerate and pure Rust |

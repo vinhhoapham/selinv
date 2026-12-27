@@ -5,9 +5,6 @@
 #   memory : bytes certainly needed for order n, to skip hopeless cases.
 #   lib    : library with a special build (relative to the project); lib_multi: only for the
 #            multi-core runs. mgcv 1.9-5 is also the faster version on one core.
-#   small  : left out of the really large problems (n of about 100,000 or more). Chosen by speed in
-#            earlier runs, whoever is ahead: these are far behind everything else there.
-large_n <- 9e4 # about 100,000: grids are rounded to whole sides
 full <- function(n) 2 * 8 * n^2
 blas <- c(VECLIB_MAXIMUM_THREADS = "10")
 methods <- list(
@@ -24,9 +21,9 @@ methods <- list(
     mgcv:::isa(triu(as(as(t(expand1(ch, "L")), "CsparseMatrix"), "generalMatrix")), nt = k) }, multi = 4, lib = ".Rlib-openmp"),
   "LMMsolver"            = list(f = function(Q, k) # derivative of log|Q| with respect to Q
     LMMsolver:::SparseCholesky(spam::as.spam.dgCMatrix(as(Q, "generalMatrix"))), multi = NULL),
-  "sparseinv"            = list(f = function(Q, k) sparseinv::Takahashi_Davis(Q), multi = NULL, small = TRUE),
-  "Matrix solve"         = list(f = function(Q, k) solve(Q), multi = 10, env = blas, memory = full, small = TRUE),
-  "dense inverse"        = list(f = function(Q, k) chol2inv(chol(as.matrix(Q))), multi = 10, env = blas, memory = full, small = TRUE),
+  "sparseinv"            = list(f = function(Q, k) sparseinv::Takahashi_Davis(Q), multi = NULL),
+  "Matrix solve"         = list(f = function(Q, k) solve(Q), multi = 10, env = blas, memory = full),
+  "dense inverse"        = list(f = function(Q, k) chol2inv(chol(as.matrix(Q))), multi = 10, env = blas, memory = full),
   # --- the diagonal only
   "selinv, diagonal"     = list(f = function(Q, k) sparse_inv_diag(Q, threads = k), multi = 10),
   "TMB, diagonal"        = list(f = function(Q, k) TMB:::solveSubset(Q, diag = TRUE), multi = 10, env = blas),

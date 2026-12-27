@@ -13,8 +13,9 @@ fresh <- function() new("dsCMatrix", i = Q0@i + 0L, p = Q0@p + 0L, x = Q0@x + 0,
 timed <- function(k) { Qs <- lapply(seq_len(k), function(i) fresh()); gc(FALSE); c0 <- proc.time(); t0 <- Sys.time(); for (Q in Qs) Z <<- spec$f(Q, cores)
   c(as.numeric(difftime(Sys.time(), t0, units = "secs")), sum((proc.time() - c0)[c(1, 2, 4, 5)])) / k }
 Z <- NULL; first <- timed(1)
-# Seconds-long calls are timed once; the warm-up only matters for short ones.
-t <- if (first[1] > 2) cbind(first) else { b <- max(1, min(200, ceiling(0.02 / first[1]))); vapply(seq_len(if (first[1] > 0.3) 2 else 5), function(k) timed(b), c(0, 0)) }
+# Seconds-long calls are timed once. For short ones the first call is a warm-up, and the second
+# decides how many calls are timed together (fewer if that would pile up much garbage).
+t <- if (first[1] > 2) cbind(first) else { b <- ceiling(max(1, min(200, 0.02 / timed(1)[1], 1e7 / as.numeric(object.size(Z))))); vapply(seq_len(if (first[1] > 0.3) 2 else 5), function(k) timed(b), c(0, 0)) }
 err <- NA
 if (proc == 1L) err <- max(abs(diagonal(m, Z, fresh())[saved$cols] - saved$x) / abs(saved$x))
 nnz <- 2 * length(Q0@x) - nrow(Q0)

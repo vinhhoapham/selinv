@@ -1,0 +1,3047 @@
+part,family,value,method,cores,process,status,peak_gb
+size,"AR(1) chain",100000,"selinv",10,1,"ok",0.211
+size,"AR(1) chain",100000,"TMB, diagonal",10,1,"ok",0.291
+size,"AR(1) chain",100000,"selinv2011",1,1,"ok",0.208
+size,"AR(1) chain",100000,"INLA",1,1,"ok",0.440
+size,"AR(1) chain",100000,"selinv2011",10,1,"ok",0.208
+size,"AR(1) chain",100000,"selinv, diagonal",1,1,"ok",0.199
+size,"AR(1) chain",100000,"selinv, pure Rust",10,1,"ok",0.211
+size,"AR(1) chain",100000,"LMMsolver",1,1,"ok",0.337
+size,"AR(1) chain",100000,"mgcv",1,1,"ok",0.247
+size,"AR(1) chain",100000,"selinv",1,1,"ok",0.212
+size,"AR(1) chain",100000,"excursions, diagonal",1,1,"ok",0.314
+size,"AR(1) chain",100000,"TMB, diagonal",1,1,"ok",0.291
+size,"AR(1) chain",100000,"mgcv",4,1,"ok",0.250
+size,"AR(1) chain",100000,"leftlooking",10,1,"ok",0.203
+size,"AR(1) chain",100000,"INLA",10,1,"ok",0.440
+size,"AR(1) chain",100000,"TMB",1,1,"ok",0.354
+size,"AR(1) chain",100000,"selinv, pure Rust",1,1,"ok",0.211
+size,"AR(1) chain",100000,"TMB",10,1,"ok",0.355
+size,"AR(1) chain",100000,"excursions, diagonal",4,1,"ok",0.314
+size,"AR(1) chain",100000,"selinv, diagonal",10,1,"ok",0.199
+size,"AR(1) chain",100000,"leftlooking",1,1,"ok",0.211
+size,"AR(1) chain",100000,"selinv",10,2,"ok",0.211
+size,"AR(1) chain",100000,"selinv2011",1,2,"ok",0.208
+size,"AR(1) chain",100000,"TMB, diagonal",10,2,"ok",0.291
+size,"AR(1) chain",100000,"selinv, diagonal",1,2,"ok",0.199
+size,"AR(1) chain",100000,"TMB, diagonal",1,2,"ok",0.291
+size,"AR(1) chain",100000,"leftlooking",1,2,"ok",0.211
+size,"AR(1) chain",100000,"selinv, pure Rust",10,2,"ok",0.211
+size,"AR(1) chain",100000,"TMB",1,2,"ok",0.354
+size,"AR(1) chain",100000,"INLA",1,2,"ok",0.440
+size,"AR(1) chain",100000,"mgcv",4,2,"ok",0.247
+size,"AR(1) chain",100000,"excursions, diagonal",1,2,"ok",0.314
+size,"AR(1) chain",100000,"selinv2011",10,2,"ok",0.208
+size,"AR(1) chain",100000,"LMMsolver",1,2,"ok",0.333
+size,"AR(1) chain",100000,"TMB",10,2,"ok",0.354
+size,"AR(1) chain",100000,"selinv, pure Rust",1,2,"ok",0.211
+size,"AR(1) chain",100000,"selinv, diagonal",10,2,"ok",0.199
+size,"AR(1) chain",100000,"excursions, diagonal",4,2,"ok",0.315
+size,"AR(1) chain",100000,"selinv",1,2,"ok",0.211
+size,"AR(1) chain",100000,"INLA",10,2,"ok",0.440
+size,"AR(1) chain",100000,"leftlooking",10,2,"ok",0.212
+size,"AR(1) chain",100000,"mgcv",1,2,"ok",0.247
+size,"AR(1) chain",100000,"selinv, diagonal",10,3,"ok",0.199
+size,"AR(1) chain",100000,"selinv",10,3,"ok",0.211
+size,"AR(1) chain",100000,"TMB, diagonal",10,3,"ok",0.291
+size,"AR(1) chain",100000,"selinv, pure Rust",10,3,"ok",0.211
+size,"AR(1) chain",100000,"leftlooking",10,3,"ok",0.211
+size,"AR(1) chain",100000,"TMB",1,3,"ok",0.354
+size,"AR(1) chain",100000,"LMMsolver",1,3,"ok",0.333
+size,"AR(1) chain",100000,"TMB, diagonal",1,3,"ok",0.291
+size,"AR(1) chain",100000,"leftlooking",1,3,"ok",0.211
+size,"AR(1) chain",100000,"selinv, pure Rust",1,3,"ok",0.211
+size,"AR(1) chain",100000,"TMB",10,3,"ok",0.354
+size,"AR(1) chain",100000,"excursions, diagonal",4,3,"ok",0.314
+size,"AR(1) chain",100000,"INLA",10,3,"ok",0.440
+size,"AR(1) chain",100000,"INLA",1,3,"ok",0.440
+size,"AR(1) chain",100000,"selinv",1,3,"ok",0.211
+size,"AR(1) chain",100000,"mgcv",1,3,"ok",0.247
+size,"AR(1) chain",100000,"selinv2011",10,3,"ok",0.208
+size,"AR(1) chain",100000,"excursions, diagonal",1,3,"ok",0.314
+size,"AR(1) chain",100000,"selinv2011",1,3,"ok",0.208
+size,"AR(1) chain",100000,"mgcv",4,3,"ok",0.250
+size,"AR(1) chain",100000,"selinv, diagonal",1,3,"ok",0.199
+size,"nested effects",100000,"excursions, diagonal",4,1,"ok",0.342
+size,"nested effects",100000,"selinv, diagonal",10,1,"ok",0.217
+size,"nested effects",100000,"selinv2011",1,1,"ok",0.241
+size,"nested effects",100000,"leftlooking",1,1,"ok",0.235
+size,"nested effects",100000,"selinv2011",10,1,"ok",0.242
+size,"nested effects",100000,"TMB, diagonal",10,1,"ok",0.268
+size,"nested effects",100000,"selinv, diagonal",1,1,"ok",0.217
+size,"nested effects",100000,"TMB",1,1,"ok",0.324
+size,"nested effects",100000,"selinv",10,1,"ok",0.235
+size,"nested effects",100000,"LMMsolver",1,1,"ok",0.407
+size,"nested effects",100000,"mgcv",4,1,"ok",0.287
+size,"nested effects",100000,"TMB, diagonal",1,1,"ok",0.269
+size,"nested effects",100000,"TMB",10,1,"ok",0.324
+size,"nested effects",100000,"mgcv",1,1,"ok",0.281
+size,"nested effects",100000,"excursions, diagonal",1,1,"ok",0.339
+size,"nested effects",100000,"selinv, pure Rust",10,1,"ok",0.235
+size,"nested effects",100000,"selinv, pure Rust",1,1,"ok",0.235
+size,"nested effects",100000,"selinv",1,1,"ok",0.236
+size,"nested effects",100000,"INLA",10,1,"ok",0.491
+size,"nested effects",100000,"INLA",1,1,"ok",0.491
+size,"nested effects",100000,"leftlooking",10,1,"ok",0.235
+size,"nested effects",100000,"leftlooking",1,2,"ok",0.235
+size,"nested effects",100000,"selinv, diagonal",1,2,"ok",0.218
+size,"nested effects",100000,"TMB",10,2,"ok",0.324
+size,"nested effects",100000,"excursions, diagonal",4,2,"ok",0.341
+size,"nested effects",100000,"mgcv",1,2,"ok",0.278
+size,"nested effects",100000,"selinv",1,2,"ok",0.235
+size,"nested effects",100000,"selinv",10,2,"ok",0.235
+size,"nested effects",100000,"leftlooking",10,2,"ok",0.235
+size,"nested effects",100000,"INLA",1,2,"ok",0.491
+size,"nested effects",100000,"selinv, pure Rust",10,2,"ok",0.235
+size,"nested effects",100000,"INLA",10,2,"ok",0.491
+size,"nested effects",100000,"selinv2011",10,2,"ok",0.242
+size,"nested effects",100000,"selinv, diagonal",10,2,"ok",0.217
+size,"nested effects",100000,"TMB, diagonal",10,2,"ok",0.268
+size,"nested effects",100000,"selinv, pure Rust",1,2,"ok",0.235
+size,"nested effects",100000,"mgcv",4,2,"ok",0.284
+size,"nested effects",100000,"selinv2011",1,2,"ok",0.241
+size,"nested effects",100000,"TMB",1,2,"ok",0.324
+size,"nested effects",100000,"TMB, diagonal",1,2,"ok",0.268
+size,"nested effects",100000,"selinv, diagonal",10,3,"ok",0.217
+size,"nested effects",100000,"selinv, diagonal",1,3,"ok",0.217
+size,"nested effects",100000,"TMB, diagonal",10,3,"ok",0.268
+size,"nested effects",100000,"selinv2011",1,3,"ok",0.242
+size,"nested effects",100000,"TMB",1,3,"ok",0.324
+size,"nested effects",100000,"TMB",10,3,"ok",0.324
+size,"nested effects",100000,"leftlooking",1,3,"ok",0.235
+size,"nested effects",100000,"selinv, pure Rust",1,3,"ok",0.235
+size,"nested effects",100000,"mgcv",1,3,"ok",0.278
+size,"nested effects",100000,"INLA",10,3,"ok",0.491
+size,"nested effects",100000,"INLA",1,3,"ok",0.491
+size,"nested effects",100000,"selinv",1,3,"ok",0.235
+size,"nested effects",100000,"TMB, diagonal",1,3,"ok",0.268
+size,"nested effects",100000,"leftlooking",10,3,"ok",0.236
+size,"nested effects",100000,"selinv, pure Rust",10,3,"ok",0.235
+size,"nested effects",100000,"excursions, diagonal",4,3,"ok",0.341
+size,"nested effects",100000,"selinv",10,3,"ok",0.235
+size,"nested effects",100000,"mgcv",4,3,"ok",0.284
+size,"nested effects",100000,"selinv2011",10,3,"ok",0.242
+size,"2D grid",100000,"TMB",10,1,"ok",1.076
+size,"2D grid",100000,"TMB",1,1,"ok",1.075
+size,"2D grid",100000,"excursions, diagonal",4,1,"ok",0.612
+size,"2D grid",100000,"selinv, diagonal",10,1,"ok",0.252
+size,"2D grid",100000,"selinv2011",10,1,"ok",0.435
+size,"2D grid",100000,"selinv",1,1,"ok",0.426
+size,"2D grid",100000,"selinv",10,1,"ok",0.437
+size,"2D grid",100000,"TMB, diagonal",10,1,"ok",0.620
+size,"2D grid",100000,"selinv, pure Rust",10,1,"ok",0.441
+size,"2D grid",100000,"leftlooking",10,1,"ok",0.479
+size,"2D grid",100000,"selinv, diagonal",1,1,"ok",0.241
+size,"2D grid",100000,"LMMsolver",1,1,"ok",0.500
+size,"2D grid",100000,"excursions, diagonal",1,1,"ok",0.612
+size,"2D grid",100000,"leftlooking",1,1,"ok",0.462
+size,"2D grid",100000,"INLA",1,1,"ok",0.664
+size,"2D grid",100000,"INLA",10,1,"ok",0.666
+size,"2D grid",100000,"selinv, pure Rust",1,1,"ok",0.425
+size,"2D grid",100000,"selinv2011",1,1,"ok",0.422
+size,"2D grid",100000,"mgcv",1,1,"ok",1.031
+size,"2D grid",100000,"TMB, diagonal",1,1,"ok",0.618
+size,"2D grid",100000,"mgcv",4,1,"ok",1.035
+size,"2D grid",100000,"TMB, diagonal",10,2,"ok",0.620
+size,"2D grid",100000,"selinv, pure Rust",10,2,"ok",0.440
+size,"2D grid",100000,"mgcv",4,2,"ok",1.028
+size,"2D grid",100000,"selinv, diagonal",10,2,"ok",0.253
+size,"2D grid",100000,"excursions, diagonal",4,2,"ok",0.612
+size,"2D grid",100000,"mgcv",1,2,"ok",1.027
+size,"2D grid",100000,"selinv2011",10,2,"ok",0.436
+size,"2D grid",100000,"leftlooking",10,2,"ok",0.479
+size,"2D grid",100000,"selinv2011",1,2,"ok",0.422
+size,"2D grid",100000,"selinv",10,2,"ok",0.437
+size,"2D grid",100000,"INLA",10,2,"ok",0.666
+size,"2D grid",100000,"selinv, diagonal",1,2,"ok",0.241
+size,"2D grid",100000,"TMB, diagonal",1,2,"ok",0.618
+size,"2D grid",100000,"LMMsolver",1,2,"ok",0.500
+size,"2D grid",100000,"TMB",10,2,"ok",1.075
+size,"2D grid",100000,"INLA",1,2,"ok",0.666
+size,"2D grid",100000,"selinv, pure Rust",1,2,"ok",0.426
+size,"2D grid",100000,"selinv",1,2,"ok",0.426
+size,"2D grid",100000,"excursions, diagonal",1,2,"ok",0.612
+size,"2D grid",100000,"TMB",1,2,"ok",1.074
+size,"2D grid",100000,"leftlooking",1,2,"ok",0.462
+size,"2D grid",100000,"selinv",10,3,"ok",0.438
+size,"2D grid",100000,"INLA",10,3,"ok",0.667
+size,"2D grid",100000,"TMB",10,3,"ok",1.079
+size,"2D grid",100000,"selinv, pure Rust",10,3,"ok",0.441
+size,"2D grid",100000,"TMB, diagonal",10,3,"ok",0.620
+size,"2D grid",100000,"TMB",1,3,"ok",1.075
+size,"2D grid",100000,"selinv2011",10,3,"ok",0.439
+size,"2D grid",100000,"selinv, diagonal",1,3,"ok",0.241
+size,"2D grid",100000,"mgcv",1,3,"ok",1.027
+size,"2D grid",100000,"excursions, diagonal",4,3,"ok",0.612
+size,"2D grid",100000,"selinv2011",1,3,"ok",0.422
+size,"2D grid",100000,"LMMsolver",1,3,"ok",0.500
+size,"2D grid",100000,"selinv",1,3,"ok",0.426
+size,"2D grid",100000,"leftlooking",10,3,"ok",0.479
+size,"2D grid",100000,"excursions, diagonal",1,3,"ok",0.612
+size,"2D grid",100000,"selinv, pure Rust",1,3,"ok",0.426
+size,"2D grid",100000,"TMB, diagonal",1,3,"ok",0.618
+size,"2D grid",100000,"selinv, diagonal",10,3,"ok",0.252
+size,"2D grid",100000,"mgcv",4,3,"ok",1.028
+size,"2D grid",100000,"leftlooking",1,3,"ok",0.462
+size,"2D grid",100000,"INLA",1,3,"ok",0.666
+size,"2D SPDE",100000,"selinv",10,1,"ok",0.913
+size,"2D SPDE",100000,"excursions, diagonal",1,1,"ok",1.218
+size,"2D SPDE",100000,"TMB, diagonal",10,1,"ok",1.198
+size,"2D SPDE",100000,"TMB",10,1,"ok",1.753
+size,"2D SPDE",100000,"leftlooking",10,1,"ok",1.068
+size,"2D SPDE",100000,"selinv2011",10,1,"ok",1.033
+size,"2D SPDE",100000,"TMB, diagonal",1,1,"ok",1.197
+size,"2D SPDE",100000,"excursions, diagonal",4,1,"ok",1.218
+size,"2D SPDE",100000,"TMB",1,1,"ok",1.752
+size,"2D SPDE",100000,"mgcv",4,1,"ok",1.766
+size,"2D SPDE",100000,"leftlooking",1,1,"ok",1.050
+size,"2D SPDE",100000,"mgcv",1,1,"ok",1.766
+size,"2D SPDE",100000,"selinv, diagonal",1,1,"ok",0.348
+size,"2D SPDE",100000,"INLA",10,1,"ok",1.277
+size,"2D SPDE",100000,"selinv, pure Rust",10,1,"ok",0.913
+size,"2D SPDE",100000,"INLA",1,1,"ok",1.307
+size,"2D SPDE",100000,"selinv, diagonal",10,1,"ok",0.385
+size,"2D SPDE",100000,"selinv2011",1,1,"ok",1.002
+size,"2D SPDE",100000,"selinv, pure Rust",1,1,"ok",0.873
+size,"2D SPDE",100000,"selinv",1,1,"ok",0.873
+size,"2D SPDE",100000,"LMMsolver",1,1,"ok",0.944
+size,"2D SPDE",100000,"selinv, pure Rust",10,2,"ok",0.910
+size,"2D SPDE",100000,"LMMsolver",1,2,"ok",0.939
+size,"2D SPDE",100000,"selinv",1,2,"ok",0.873
+size,"2D SPDE",100000,"TMB, diagonal",1,2,"ok",1.197
+size,"2D SPDE",100000,"TMB, diagonal",10,2,"ok",1.198
+size,"2D SPDE",100000,"selinv2011",1,2,"ok",1.002
+size,"2D SPDE",100000,"TMB",1,2,"ok",1.752
+size,"2D SPDE",100000,"leftlooking",1,2,"ok",1.049
+size,"2D SPDE",100000,"selinv2011",10,2,"ok",0.987
+size,"2D SPDE",100000,"selinv, diagonal",10,2,"ok",0.382
+size,"2D SPDE",100000,"TMB",10,2,"ok",1.753
+size,"2D SPDE",100000,"selinv",10,2,"ok",0.910
+size,"2D SPDE",100000,"selinv, pure Rust",1,2,"ok",0.873
+size,"2D SPDE",100000,"selinv, diagonal",1,2,"ok",0.348
+size,"2D SPDE",100000,"leftlooking",10,2,"ok",1.071
+size,"2D SPDE",100000,"selinv",10,3,"ok",0.912
+size,"2D SPDE",100000,"selinv2011",1,3,"ok",1.002
+size,"2D SPDE",100000,"TMB",1,3,"ok",1.751
+size,"2D SPDE",100000,"TMB, diagonal",1,3,"ok",1.197
+size,"2D SPDE",100000,"leftlooking",1,3,"ok",1.049
+size,"2D SPDE",100000,"selinv, pure Rust",1,3,"ok",0.873
+size,"2D SPDE",100000,"LMMsolver",1,3,"ok",0.939
+size,"2D SPDE",100000,"selinv, pure Rust",10,3,"ok",0.909
+size,"2D SPDE",100000,"leftlooking",10,3,"ok",1.067
+size,"2D SPDE",100000,"TMB, diagonal",10,3,"ok",1.198
+size,"2D SPDE",100000,"TMB",10,3,"ok",1.753
+size,"2D SPDE",100000,"selinv, diagonal",1,3,"ok",0.347
+size,"2D SPDE",100000,"selinv",1,3,"ok",0.873
+size,"2D SPDE",100000,"selinv2011",10,3,"ok",1.033
+size,"2D SPDE",100000,"selinv, diagonal",10,3,"ok",0.380
+size,"3D grid",100000,"leftlooking",10,1,"ok",4.696
+size,"3D grid",100000,"INLA",1,1,"ok",2.782
+size,"3D grid",100000,"selinv",1,1,"ok",3.406
+size,"3D grid",100000,"INLA",10,1,"ok",2.783
+size,"3D grid",100000,"mgcv",4,1,"ok",4.627
+size,"3D grid",100000,"selinv, pure Rust",1,1,"ok",2.587
+size,"3D grid",100000,"excursions, diagonal",4,1,"ok",2.825
+size,"3D grid",100000,"excursions, diagonal",1,1,"timeout",0.002
+size,"3D grid",100000,"mgcv",1,1,"ok",4.628
+size,"3D grid",100000,"selinv, diagonal",1,1,"ok",1.125
+size,"3D grid",100000,"selinv, pure Rust",10,1,"ok",3.005
+size,"3D grid",100000,"TMB, diagonal",1,1,"ok",2.493
+size,"3D grid",100000,"LMMsolver",1,1,"ok",4.668
+size,"3D grid",100000,"leftlooking",1,1,"ok",4.494
+size,"3D grid",100000,"selinv",10,1,"ok",3.753
+size,"3D grid",100000,"selinv2011",10,1,"ok",3.563
+size,"3D grid",100000,"TMB",1,1,"ok",4.769
+size,"3D grid",100000,"TMB",10,1,"ok",4.772
+size,"3D grid",100000,"selinv, diagonal",10,1,"ok",1.506
+size,"3D grid",100000,"selinv2011",1,1,"ok",2.363
+size,"3D grid",100000,"TMB, diagonal",10,1,"ok",2.496
+size,"3D grid",100000,"TMB",10,2,"ok",4.772
+size,"3D grid",100000,"selinv2011",10,2,"ok",3.578
+size,"3D grid",100000,"selinv, diagonal",10,2,"ok",1.512
+size,"3D grid",100000,"leftlooking",10,2,"ok",4.727
+size,"3D grid",100000,"selinv",10,2,"ok",3.751
+size,"3D grid",100000,"selinv",1,2,"ok",3.406
+size,"3D grid",100000,"TMB",1,2,"ok",4.769
+size,"3D grid",100000,"selinv, diagonal",1,2,"ok",1.124
+size,"3D grid",100000,"TMB, diagonal",10,2,"ok",2.498
+size,"3D grid",100000,"TMB, diagonal",1,2,"ok",2.495
+size,"3D grid",100000,"leftlooking",1,2,"ok",4.494
+size,"3D grid",100000,"selinv, diagonal",10,3,"ok",1.419
+size,"3D grid",100000,"leftlooking",10,3,"ok",4.733
+size,"3D grid",100000,"selinv, diagonal",1,3,"ok",1.124
+size,"3D grid",100000,"leftlooking",1,3,"ok",4.494
+size,"3D grid",100000,"TMB, diagonal",1,3,"ok",2.495
+size,"3D grid",100000,"selinv",1,3,"ok",3.407
+size,"3D grid",100000,"selinv",10,3,"ok",3.738
+size,"3D grid",100000,"TMB",1,3,"ok",4.768
+size,"3D grid",100000,"TMB, diagonal",10,3,"ok",2.496
+size,"3D grid",100000,"selinv2011",10,3,"ok",3.588
+size,"3D grid",100000,"TMB",10,3,"ok",4.773
+size,"AR(1) chain",1000000,"selinv, diagonal",10,1,"ok",0.625
+size,"AR(1) chain",1000000,"leftlooking",10,1,"ok",0.725
+size,"AR(1) chain",1000000,"INLA",10,1,"ok",4.112
+size,"AR(1) chain",1000000,"selinv2011",1,1,"ok",0.793
+size,"AR(1) chain",1000000,"selinv",1,1,"ok",0.714
+size,"AR(1) chain",1000000,"excursions, diagonal",1,1,"ok",0.713
+size,"AR(1) chain",1000000,"selinv, diagonal",1,1,"ok",0.625
+size,"AR(1) chain",1000000,"excursions, diagonal",4,1,"ok",0.713
+size,"AR(1) chain",1000000,"TMB, diagonal",10,1,"ok",1.141
+size,"AR(1) chain",1000000,"TMB, diagonal",1,1,"ok",1.141
+size,"AR(1) chain",1000000,"INLA",1,1,"ok",4.111
+size,"AR(1) chain",1000000,"leftlooking",1,1,"ok",0.725
+size,"AR(1) chain",1000000,"mgcv",1,1,"ok",0.762
+size,"AR(1) chain",1000000,"LMMsolver",1,1,"ok",1.160
+size,"AR(1) chain",1000000,"mgcv",4,1,"ok",0.739
+size,"AR(1) chain",1000000,"TMB",10,1,"ok",1.730
+size,"AR(1) chain",1000000,"selinv, pure Rust",10,1,"ok",0.713
+size,"AR(1) chain",1000000,"selinv2011",10,1,"ok",0.793
+size,"AR(1) chain",1000000,"TMB",1,1,"ok",1.730
+size,"AR(1) chain",1000000,"selinv",10,1,"ok",0.714
+size,"AR(1) chain",1000000,"selinv, pure Rust",1,1,"ok",0.713
+size,"AR(1) chain",1000000,"TMB",1,2,"ok",1.714
+size,"AR(1) chain",1000000,"TMB, diagonal",1,2,"ok",1.136
+size,"AR(1) chain",1000000,"mgcv",4,2,"ok",0.775
+size,"AR(1) chain",1000000,"selinv, pure Rust",1,2,"ok",0.714
+size,"AR(1) chain",1000000,"excursions, diagonal",4,2,"ok",0.713
+size,"AR(1) chain",1000000,"excursions, diagonal",1,2,"ok",0.713
+size,"AR(1) chain",1000000,"selinv, pure Rust",10,2,"ok",0.713
+size,"AR(1) chain",1000000,"selinv",10,2,"ok",0.714
+size,"AR(1) chain",1000000,"selinv, diagonal",10,2,"ok",0.625
+size,"AR(1) chain",1000000,"LMMsolver",1,2,"ok",1.152
+size,"AR(1) chain",1000000,"selinv2011",10,2,"ok",0.792
+size,"AR(1) chain",1000000,"leftlooking",1,2,"ok",0.726
+size,"AR(1) chain",1000000,"mgcv",1,2,"ok",0.754
+size,"AR(1) chain",1000000,"TMB, diagonal",10,2,"ok",1.136
+size,"AR(1) chain",1000000,"TMB",10,2,"ok",1.714
+size,"AR(1) chain",1000000,"selinv2011",1,2,"ok",0.793
+size,"AR(1) chain",1000000,"leftlooking",10,2,"ok",0.726
+size,"AR(1) chain",1000000,"selinv, diagonal",1,2,"ok",0.625
+size,"AR(1) chain",1000000,"selinv",1,2,"ok",0.714
+size,"AR(1) chain",1000000,"excursions, diagonal",4,3,"ok",0.713
+size,"AR(1) chain",1000000,"selinv2011",1,3,"ok",0.793
+size,"AR(1) chain",1000000,"excursions, diagonal",1,3,"ok",0.713
+size,"AR(1) chain",1000000,"mgcv",4,3,"ok",0.727
+size,"AR(1) chain",1000000,"selinv, diagonal",1,3,"ok",0.625
+size,"AR(1) chain",1000000,"selinv2011",10,3,"ok",0.789
+size,"AR(1) chain",1000000,"TMB",10,3,"ok",1.714
+size,"AR(1) chain",1000000,"selinv",1,3,"ok",0.714
+size,"AR(1) chain",1000000,"leftlooking",1,3,"ok",0.725
+size,"AR(1) chain",1000000,"TMB, diagonal",10,3,"ok",1.137
+size,"AR(1) chain",1000000,"selinv, pure Rust",1,3,"ok",0.713
+size,"AR(1) chain",1000000,"selinv, pure Rust",10,3,"ok",0.714
+size,"AR(1) chain",1000000,"selinv, diagonal",10,3,"ok",0.625
+size,"AR(1) chain",1000000,"TMB, diagonal",1,3,"ok",1.137
+size,"AR(1) chain",1000000,"leftlooking",10,3,"ok",0.726
+size,"AR(1) chain",1000000,"TMB",1,3,"ok",1.714
+size,"AR(1) chain",1000000,"mgcv",1,3,"ok",0.754
+size,"AR(1) chain",1000000,"selinv",10,3,"ok",0.714
+size,"AR(1) chain",1000000,"LMMsolver",1,3,"ok",1.152
+size,"nested effects",1000000,"mgcv",4,1,"ok",1.254
+size,"nested effects",1000000,"TMB, diagonal",10,1,"ok",0.994
+size,"nested effects",1000000,"selinv",1,1,"ok",1.140
+size,"nested effects",1000000,"TMB",10,1,"ok",1.516
+size,"nested effects",1000000,"excursions, diagonal",4,1,"timeout",0.919
+size,"nested effects",1000000,"selinv, pure Rust",1,1,"ok",1.139
+size,"nested effects",1000000,"LMMsolver",1,1,"timeout",0.002
+size,"nested effects",1000000,"INLA",1,1,"ok",4.270
+size,"nested effects",1000000,"leftlooking",1,1,"ok",1.145
+size,"nested effects",1000000,"selinv, diagonal",1,1,"ok",0.942
+size,"nested effects",1000000,"mgcv",1,1,"ok",1.246
+size,"nested effects",1000000,"TMB, diagonal",1,1,"ok",0.994
+size,"nested effects",1000000,"TMB",1,1,"ok",1.516
+size,"nested effects",1000000,"selinv",10,1,"ok",1.142
+size,"nested effects",1000000,"selinv, diagonal",10,1,"ok",0.942
+size,"nested effects",1000000,"selinv, pure Rust",10,1,"ok",1.139
+size,"nested effects",1000000,"selinv2011",1,1,"ok",1.114
+size,"nested effects",1000000,"INLA",10,1,"ok",4.426
+size,"nested effects",1000000,"leftlooking",10,1,"ok",1.012
+size,"nested effects",1000000,"selinv2011",10,1,"ok",1.114
+size,"nested effects",1000000,"excursions, diagonal",1,1,"timeout",0.919
+size,"nested effects",1000000,"selinv, diagonal",10,2,"ok",0.942
+size,"nested effects",1000000,"mgcv",4,2,"ok",1.219
+size,"nested effects",1000000,"selinv, diagonal",1,2,"ok",0.942
+size,"nested effects",1000000,"selinv",10,2,"ok",1.138
+size,"nested effects",1000000,"TMB",1,2,"ok",1.509
+size,"nested effects",1000000,"selinv2011",1,2,"ok",1.109
+size,"nested effects",1000000,"TMB",10,2,"ok",1.508
+size,"nested effects",1000000,"leftlooking",10,2,"ok",1.012
+size,"nested effects",1000000,"TMB, diagonal",10,2,"ok",0.994
+size,"nested effects",1000000,"selinv2011",10,2,"ok",1.109
+size,"nested effects",1000000,"leftlooking",1,2,"ok",1.144
+size,"nested effects",1000000,"mgcv",1,2,"ok",1.191
+size,"nested effects",1000000,"selinv, pure Rust",1,2,"ok",1.138
+size,"nested effects",1000000,"selinv, pure Rust",10,2,"ok",1.138
+size,"nested effects",1000000,"selinv",1,2,"ok",1.138
+size,"nested effects",1000000,"TMB, diagonal",1,2,"ok",0.994
+size,"nested effects",1000000,"selinv2011",10,3,"ok",1.089
+size,"nested effects",1000000,"selinv, diagonal",10,3,"ok",0.942
+size,"nested effects",1000000,"selinv, diagonal",1,3,"ok",0.942
+size,"nested effects",1000000,"selinv2011",1,3,"ok",1.089
+size,"nested effects",1000000,"mgcv",1,3,"ok",1.191
+size,"nested effects",1000000,"TMB, diagonal",1,3,"ok",0.994
+size,"nested effects",1000000,"leftlooking",10,3,"ok",1.012
+size,"nested effects",1000000,"mgcv",4,3,"ok",1.218
+size,"nested effects",1000000,"TMB",1,3,"ok",1.508
+size,"nested effects",1000000,"selinv, pure Rust",10,3,"ok",1.138
+size,"nested effects",1000000,"selinv",1,3,"ok",1.138
+size,"nested effects",1000000,"selinv, pure Rust",1,3,"ok",1.138
+size,"nested effects",1000000,"TMB, diagonal",10,3,"ok",0.994
+size,"nested effects",1000000,"selinv",10,3,"ok",1.138
+size,"nested effects",1000000,"leftlooking",1,3,"ok",1.012
+size,"nested effects",1000000,"TMB",10,3,"ok",1.508
+size,"2D grid",1000000,"selinv, diagonal",10,1,"ok",1.346
+size,"2D grid",1000000,"INLA",10,1,"ok",4.870
+size,"2D grid",1000000,"leftlooking",1,1,"ok",4.190
+size,"2D grid",1000000,"mgcv",4,1,"ok",5.786
+size,"2D grid",1000000,"selinv, pure Rust",1,1,"ok",3.029
+size,"2D grid",1000000,"selinv",10,1,"ok",3.815
+size,"2D grid",1000000,"TMB",10,1,"ok",6.380
+size,"2D grid",1000000,"excursions, diagonal",1,1,"ok",4.832
+size,"2D grid",1000000,"leftlooking",10,1,"ok",4.097
+size,"2D grid",1000000,"TMB, diagonal",1,1,"ok",4.267
+size,"2D grid",1000000,"LMMsolver",1,1,"ok",2.488
+size,"2D grid",1000000,"TMB",1,1,"ok",6.377
+size,"2D grid",1000000,"mgcv",1,1,"ok",7.343
+size,"2D grid",1000000,"selinv2011",1,1,"ok",3.792
+size,"2D grid",1000000,"TMB, diagonal",10,1,"ok",4.271
+size,"2D grid",1000000,"INLA",1,1,"ok",6.817
+size,"2D grid",1000000,"selinv, diagonal",1,1,"ok",1.270
+size,"2D grid",1000000,"selinv",1,1,"ok",3.727
+size,"2D grid",1000000,"selinv, pure Rust",10,1,"ok",3.811
+size,"2D grid",1000000,"selinv2011",10,1,"ok",3.853
+size,"2D grid",1000000,"excursions, diagonal",4,1,"ok",4.793
+size,"2D grid",1000000,"selinv, pure Rust",10,2,"ok",3.813
+size,"2D grid",1000000,"selinv2011",10,2,"ok",3.866
+size,"2D grid",1000000,"leftlooking",1,2,"ok",4.190
+size,"2D grid",1000000,"selinv",10,2,"ok",3.802
+size,"2D grid",1000000,"selinv, diagonal",1,2,"ok",1.270
+size,"2D grid",1000000,"leftlooking",10,2,"ok",4.090
+size,"2D grid",1000000,"selinv, diagonal",10,2,"ok",1.359
+size,"2D grid",1000000,"TMB, diagonal",10,2,"ok",4.270
+size,"2D grid",1000000,"selinv2011",1,2,"ok",3.792
+size,"2D grid",1000000,"TMB, diagonal",1,2,"ok",4.267
+size,"2D grid",1000000,"selinv",1,2,"ok",3.725
+size,"2D grid",1000000,"selinv",1,3,"ok",3.725
+size,"2D grid",1000000,"leftlooking",1,3,"ok",4.190
+size,"2D grid",1000000,"leftlooking",10,3,"ok",4.104
+size,"2D grid",1000000,"selinv, diagonal",1,3,"ok",1.270
+size,"2D grid",1000000,"selinv2011",1,3,"ok",3.800
+size,"2D grid",1000000,"selinv, diagonal",10,3,"ok",1.343
+size,"2D grid",1000000,"selinv, pure Rust",10,3,"ok",3.823
+size,"2D grid",1000000,"TMB, diagonal",1,3,"ok",4.267
+size,"2D grid",1000000,"TMB, diagonal",10,3,"ok",4.270
+size,"2D grid",1000000,"selinv",10,3,"ok",3.804
+size,"2D grid",1000000,"selinv2011",10,3,"ok",3.867
+size,"2D SPDE",1000000,"mgcv",1,1,"timeout",0.002
+size,"2D SPDE",1000000,"selinv, pure Rust",10,1,"ok",8.120
+size,"2D SPDE",1000000,"selinv2011",10,1,"ok",9.814
+size,"2D SPDE",1000000,"leftlooking",1,1,"ok",8.113
+size,"2D SPDE",1000000,"INLA",1,1,"ok",9.100
+size,"2D SPDE",1000000,"TMB, diagonal",1,1,"ok",7.067
+size,"2D SPDE",1000000,"selinv, diagonal",1,1,"ok",2.442
+size,"2D SPDE",1000000,"selinv, diagonal",10,1,"ok",3.003
+size,"2D SPDE",1000000,"INLA",10,1,"ok",8.711
+size,"2D SPDE",1000000,"TMB",10,1,"ok",9.614
+size,"2D SPDE",1000000,"leftlooking",10,1,"ok",7.713
+size,"2D SPDE",1000000,"excursions, diagonal",4,1,"timeout",0.002
+size,"2D SPDE",1000000,"mgcv",4,1,"timeout",0.002
+size,"2D SPDE",1000000,"TMB",1,1,"ok",10.224
+size,"2D SPDE",1000000,"selinv, pure Rust",1,1,"ok",7.875
+size,"2D SPDE",1000000,"selinv",1,1,"ok",7.900
+size,"2D SPDE",1000000,"excursions, diagonal",1,1,"timeout",0.002
+size,"2D SPDE",1000000,"LMMsolver",1,1,"ok",9.758
+size,"2D SPDE",1000000,"selinv2011",1,1,"ok",9.636
+size,"2D SPDE",1000000,"selinv",10,1,"ok",8.112
+size,"2D SPDE",1000000,"TMB, diagonal",10,1,"ok",7.070
+size,"2D SPDE",1000000,"selinv, diagonal",10,2,"ok",3.042
+size,"2D SPDE",1000000,"selinv, diagonal",10,3,"ok",3.091
+density,"random, n = 2000",0.005,"TMB, diagonal",1,1,"ok",0.289
+density,"random, n = 2000",0.005,"TMB, diagonal",10,1,"ok",0.290
+density,"random, n = 2000",0.005,"selinv, pure Rust",1,1,"ok",0.210
+density,"random, n = 2000",0.005,"selinv2011",1,1,"ok",0.261
+density,"random, n = 2000",0.005,"mgcv",4,1,"ok",0.335
+density,"random, n = 2000",0.005,"excursions, diagonal",1,1,"ok",0.315
+density,"random, n = 2000",0.005,"selinv, diagonal",10,1,"ok",0.199
+density,"random, n = 2000",0.005,"selinv, diagonal",1,1,"ok",0.186
+density,"random, n = 2000",0.005,"selinv, pure Rust",10,1,"ok",0.222
+density,"random, n = 2000",0.005,"leftlooking",1,1,"ok",0.228
+density,"random, n = 2000",0.005,"selinv",10,1,"ok",0.220
+density,"random, n = 2000",0.005,"selinv2011",10,1,"ok",0.234
+density,"random, n = 2000",0.005,"TMB",10,1,"ok",0.289
+density,"random, n = 2000",0.005,"INLA",1,1,"ok",0.271
+density,"random, n = 2000",0.005,"dense inverse",10,1,"ok",0.300
+density,"random, n = 2000",0.005,"TMB",1,1,"ok",0.287
+density,"random, n = 2000",0.005,"selinv",1,1,"ok",0.224
+density,"random, n = 2000",0.005,"LMMsolver",1,1,"ok",0.298
+density,"random, n = 2000",0.005,"dense inverse",1,1,"ok",0.298
+density,"random, n = 2000",0.005,"Matrix solve",10,1,"ok",0.502
+density,"random, n = 2000",0.005,"excursions, diagonal",4,1,"ok",0.315
+density,"random, n = 2000",0.005,"Matrix solve",1,1,"ok",0.501
+density,"random, n = 2000",0.005,"leftlooking",10,1,"ok",0.244
+density,"random, n = 2000",0.005,"sparseinv",1,1,"ok",0.360
+density,"random, n = 2000",0.005,"INLA",10,1,"ok",0.271
+density,"random, n = 2000",0.005,"mgcv",1,1,"ok",0.333
+density,"random, n = 2000",0.005,"TMB, diagonal",10,2,"ok",0.290
+density,"random, n = 2000",0.005,"selinv2011",1,2,"ok",0.261
+density,"random, n = 2000",0.005,"mgcv",1,2,"ok",0.334
+density,"random, n = 2000",0.005,"TMB",10,2,"ok",0.289
+density,"random, n = 2000",0.005,"selinv2011",10,2,"ok",0.234
+density,"random, n = 2000",0.005,"INLA",10,2,"ok",0.271
+density,"random, n = 2000",0.005,"excursions, diagonal",1,2,"ok",0.311
+density,"random, n = 2000",0.005,"selinv, diagonal",1,2,"ok",0.186
+density,"random, n = 2000",0.005,"TMB",1,2,"ok",0.288
+density,"random, n = 2000",0.005,"leftlooking",1,2,"ok",0.228
+density,"random, n = 2000",0.005,"Matrix solve",10,2,"ok",0.502
+density,"random, n = 2000",0.005,"selinv, diagonal",10,2,"ok",0.197
+density,"random, n = 2000",0.005,"leftlooking",10,2,"ok",0.248
+density,"random, n = 2000",0.005,"mgcv",4,2,"ok",0.335
+density,"random, n = 2000",0.005,"Matrix solve",1,2,"ok",0.502
+density,"random, n = 2000",0.005,"dense inverse",1,2,"ok",0.298
+density,"random, n = 2000",0.005,"LMMsolver",1,2,"ok",0.298
+density,"random, n = 2000",0.005,"excursions, diagonal",4,2,"ok",0.315
+density,"random, n = 2000",0.005,"selinv, pure Rust",1,2,"ok",0.210
+density,"random, n = 2000",0.005,"selinv",1,2,"ok",0.224
+density,"random, n = 2000",0.005,"selinv, pure Rust",10,2,"ok",0.221
+density,"random, n = 2000",0.005,"sparseinv",1,2,"ok",0.360
+density,"random, n = 2000",0.005,"INLA",1,2,"ok",0.271
+density,"random, n = 2000",0.005,"TMB, diagonal",1,2,"ok",0.289
+density,"random, n = 2000",0.005,"selinv",10,2,"ok",0.221
+density,"random, n = 2000",0.005,"dense inverse",10,2,"ok",0.299
+density,"random, n = 2000",0.005,"selinv, diagonal",1,3,"ok",0.186
+density,"random, n = 2000",0.005,"TMB, diagonal",10,3,"ok",0.254
+density,"random, n = 2000",0.005,"leftlooking",10,3,"ok",0.240
+density,"random, n = 2000",0.005,"TMB",1,3,"ok",0.288
+density,"random, n = 2000",0.005,"INLA",10,3,"ok",0.271
+density,"random, n = 2000",0.005,"TMB, diagonal",1,3,"ok",0.290
+density,"random, n = 2000",0.005,"Matrix solve",10,3,"ok",0.502
+density,"random, n = 2000",0.005,"excursions, diagonal",4,3,"ok",0.315
+density,"random, n = 2000",0.005,"dense inverse",10,3,"ok",0.299
+density,"random, n = 2000",0.005,"mgcv",1,3,"ok",0.334
+density,"random, n = 2000",0.005,"excursions, diagonal",1,3,"ok",0.316
+density,"random, n = 2000",0.005,"selinv, diagonal",10,3,"ok",0.200
+density,"random, n = 2000",0.005,"LMMsolver",1,3,"ok",0.298
+density,"random, n = 2000",0.005,"TMB",10,3,"ok",0.289
+density,"random, n = 2000",0.005,"selinv2011",10,3,"ok",0.238
+density,"random, n = 2000",0.005,"sparseinv",1,3,"ok",0.360
+density,"random, n = 2000",0.005,"leftlooking",1,3,"ok",0.228
+density,"random, n = 2000",0.005,"INLA",1,3,"ok",0.271
+density,"random, n = 2000",0.005,"selinv",10,3,"ok",0.219
+density,"random, n = 2000",0.005,"selinv",1,3,"ok",0.224
+density,"random, n = 2000",0.005,"dense inverse",1,3,"ok",0.298
+density,"random, n = 2000",0.005,"Matrix solve",1,3,"ok",0.501
+density,"random, n = 2000",0.005,"selinv2011",1,3,"ok",0.261
+density,"random, n = 2000",0.005,"mgcv",4,3,"ok",0.335
+density,"random, n = 2000",0.005,"selinv, pure Rust",10,3,"ok",0.223
+density,"random, n = 2000",0.005,"selinv, pure Rust",1,3,"ok",0.210
+density,"random, n = 2000",0.02,"INLA",1,1,"ok",0.833
+density,"random, n = 2000",0.02,"dense inverse",10,1,"ok",0.299
+density,"random, n = 2000",0.02,"TMB, diagonal",1,1,"ok",0.421
+density,"random, n = 2000",0.02,"selinv2011",10,1,"ok",0.354
+density,"random, n = 2000",0.02,"excursions, diagonal",4,1,"ok",0.382
+density,"random, n = 2000",0.02,"leftlooking",1,1,"ok",0.300
+density,"random, n = 2000",0.02,"TMB",1,1,"ok",0.501
+density,"random, n = 2000",0.02,"Matrix solve",1,1,"ok",0.380
+density,"random, n = 2000",0.02,"dense inverse",1,1,"ok",0.298
+density,"random, n = 2000",0.02,"selinv, pure Rust",1,1,"ok",0.292
+density,"random, n = 2000",0.02,"selinv, pure Rust",10,1,"ok",0.299
+density,"random, n = 2000",0.02,"excursions, diagonal",1,1,"ok",0.382
+density,"random, n = 2000",0.02,"selinv, diagonal",1,1,"ok",0.218
+density,"random, n = 2000",0.02,"LMMsolver",1,1,"ok",0.392
+density,"random, n = 2000",0.02,"selinv, diagonal",10,1,"ok",0.253
+density,"random, n = 2000",0.02,"INLA",10,1,"ok",0.833
+density,"random, n = 2000",0.02,"mgcv",4,1,"ok",0.514
+density,"random, n = 2000",0.02,"selinv",1,1,"ok",0.293
+density,"random, n = 2000",0.02,"TMB",10,1,"ok",0.506
+density,"random, n = 2000",0.02,"TMB, diagonal",10,1,"ok",0.422
+density,"random, n = 2000",0.02,"sparseinv",1,1,"ok",0.480
+density,"random, n = 2000",0.02,"Matrix solve",10,1,"ok",0.380
+density,"random, n = 2000",0.02,"selinv2011",1,1,"ok",0.448
+density,"random, n = 2000",0.02,"mgcv",1,1,"ok",0.513
+density,"random, n = 2000",0.02,"leftlooking",10,1,"ok",0.329
+density,"random, n = 2000",0.02,"selinv",10,1,"ok",0.305
+density,"random, n = 2000",0.02,"TMB",10,2,"ok",0.503
+density,"random, n = 2000",0.02,"TMB",1,2,"ok",0.502
+density,"random, n = 2000",0.02,"selinv, pure Rust",10,2,"ok",0.299
+density,"random, n = 2000",0.02,"leftlooking",10,2,"ok",0.325
+density,"random, n = 2000",0.02,"mgcv",4,2,"ok",0.514
+density,"random, n = 2000",0.02,"dense inverse",1,2,"ok",0.298
+density,"random, n = 2000",0.02,"TMB, diagonal",1,2,"ok",0.421
+density,"random, n = 2000",0.02,"selinv, diagonal",1,2,"ok",0.218
+density,"random, n = 2000",0.02,"leftlooking",1,2,"ok",0.299
+density,"random, n = 2000",0.02,"mgcv",1,2,"ok",0.514
+density,"random, n = 2000",0.02,"Matrix solve",1,2,"ok",0.380
+density,"random, n = 2000",0.02,"Matrix solve",10,2,"ok",0.380
+density,"random, n = 2000",0.02,"selinv, pure Rust",1,2,"ok",0.292
+density,"random, n = 2000",0.02,"selinv2011",1,2,"ok",0.448
+density,"random, n = 2000",0.02,"INLA",1,2,"ok",0.834
+density,"random, n = 2000",0.02,"TMB, diagonal",10,2,"ok",0.422
+density,"random, n = 2000",0.02,"dense inverse",10,2,"ok",0.299
+density,"random, n = 2000",0.02,"selinv",10,2,"ok",0.305
+density,"random, n = 2000",0.02,"excursions, diagonal",4,2,"ok",0.382
+density,"random, n = 2000",0.02,"INLA",10,2,"ok",0.835
+density,"random, n = 2000",0.02,"LMMsolver",1,2,"ok",0.392
+density,"random, n = 2000",0.02,"selinv, diagonal",10,2,"ok",0.253
+density,"random, n = 2000",0.02,"selinv",1,2,"ok",0.292
+density,"random, n = 2000",0.02,"selinv2011",10,2,"ok",0.354
+density,"random, n = 2000",0.02,"Matrix solve",1,3,"ok",0.380
+density,"random, n = 2000",0.02,"INLA",10,3,"ok",0.835
+density,"random, n = 2000",0.02,"selinv2011",1,3,"ok",0.448
+density,"random, n = 2000",0.02,"selinv, diagonal",10,3,"ok",0.257
+density,"random, n = 2000",0.02,"dense inverse",1,3,"ok",0.298
+density,"random, n = 2000",0.02,"TMB",10,3,"ok",0.502
+density,"random, n = 2000",0.02,"Matrix solve",10,3,"ok",0.380
+density,"random, n = 2000",0.02,"selinv",1,3,"ok",0.292
+density,"random, n = 2000",0.02,"TMB",1,3,"ok",0.501
+density,"random, n = 2000",0.02,"leftlooking",10,3,"ok",0.332
+density,"random, n = 2000",0.02,"INLA",1,3,"ok",0.834
+density,"random, n = 2000",0.02,"selinv, pure Rust",10,3,"ok",0.300
+density,"random, n = 2000",0.02,"LMMsolver",1,3,"ok",0.392
+density,"random, n = 2000",0.02,"dense inverse",10,3,"ok",0.299
+density,"random, n = 2000",0.02,"selinv, diagonal",1,3,"ok",0.218
+density,"random, n = 2000",0.02,"selinv2011",10,3,"ok",0.354
+density,"random, n = 2000",0.02,"selinv, pure Rust",1,3,"ok",0.293
+density,"random, n = 2000",0.02,"selinv",10,3,"ok",0.304
+density,"random, n = 2000",0.02,"leftlooking",1,3,"ok",0.300
+density,"random, n = 2000",0.02,"excursions, diagonal",4,3,"ok",0.374
+density,"random, n = 2000",0.02,"TMB, diagonal",10,3,"ok",0.421
+density,"random, n = 2000",0.02,"mgcv",1,3,"ok",0.514
+density,"random, n = 2000",0.02,"TMB, diagonal",1,3,"ok",0.421
+density,"random, n = 2000",0.02,"mgcv",4,3,"ok",0.514
+density,"random, n = 2000",0.1,"excursions, diagonal",1,1,"ok",0.484
+density,"random, n = 2000",0.1,"selinv",10,1,"ok",0.348
+density,"random, n = 2000",0.1,"sparseinv",1,1,"ok",0.565
+density,"random, n = 2000",0.1,"selinv, diagonal",1,1,"ok",0.226
+density,"random, n = 2000",0.1,"leftlooking",10,1,"ok",0.382
+density,"random, n = 2000",0.1,"selinv, pure Rust",1,1,"ok",0.322
+density,"random, n = 2000",0.1,"mgcv",4,1,"ok",0.564
+density,"random, n = 2000",0.1,"INLA",10,1,"ok",0.507
+density,"random, n = 2000",0.1,"excursions, diagonal",4,1,"ok",0.509
+density,"random, n = 2000",0.1,"LMMsolver",1,1,"ok",0.408
+density,"random, n = 2000",0.1,"selinv, diagonal",10,1,"ok",0.249
+density,"random, n = 2000",0.1,"leftlooking",1,1,"ok",0.354
+density,"random, n = 2000",0.1,"selinv, pure Rust",10,1,"ok",0.333
+density,"random, n = 2000",0.1,"selinv2011",10,1,"ok",0.432
+density,"random, n = 2000",0.1,"selinv",1,1,"ok",0.322
+density,"random, n = 2000",0.1,"dense inverse",1,1,"ok",0.298
+density,"random, n = 2000",0.1,"INLA",1,1,"ok",0.506
+density,"random, n = 2000",0.1,"mgcv",1,1,"ok",0.563
+density,"random, n = 2000",0.1,"Matrix solve",10,1,"ok",0.415
+density,"random, n = 2000",0.1,"TMB",10,1,"ok",0.646
+density,"random, n = 2000",0.1,"Matrix solve",1,1,"ok",0.415
+density,"random, n = 2000",0.1,"TMB",1,1,"ok",0.644
+density,"random, n = 2000",0.1,"selinv2011",1,1,"ok",0.505
+density,"random, n = 2000",0.1,"dense inverse",10,1,"ok",0.299
+density,"random, n = 2000",0.1,"TMB, diagonal",10,1,"ok",0.534
+density,"random, n = 2000",0.1,"TMB, diagonal",1,1,"ok",0.532
+density,"random, n = 2000",0.1,"TMB",10,2,"ok",0.646
+density,"random, n = 2000",0.1,"selinv, diagonal",1,2,"ok",0.226
+density,"random, n = 2000",0.1,"leftlooking",1,2,"ok",0.354
+density,"random, n = 2000",0.1,"selinv",1,2,"ok",0.322
+density,"random, n = 2000",0.1,"Matrix solve",10,2,"ok",0.415
+density,"random, n = 2000",0.1,"Matrix solve",1,2,"ok",0.415
+density,"random, n = 2000",0.1,"excursions, diagonal",4,2,"ok",0.502
+density,"random, n = 2000",0.1,"selinv2011",10,2,"ok",0.436
+density,"random, n = 2000",0.1,"selinv, pure Rust",10,2,"ok",0.330
+density,"random, n = 2000",0.1,"selinv, pure Rust",1,2,"ok",0.322
+density,"random, n = 2000",0.1,"TMB, diagonal",1,2,"ok",0.532
+density,"random, n = 2000",0.1,"selinv2011",1,2,"ok",0.504
+density,"random, n = 2000",0.1,"LMMsolver",1,2,"ok",0.407
+density,"random, n = 2000",0.1,"TMB",1,2,"ok",0.645
+density,"random, n = 2000",0.1,"dense inverse",10,2,"ok",0.299
+density,"random, n = 2000",0.1,"TMB, diagonal",10,2,"ok",0.533
+density,"random, n = 2000",0.1,"selinv",10,2,"ok",0.346
+density,"random, n = 2000",0.1,"dense inverse",1,2,"ok",0.298
+density,"random, n = 2000",0.1,"leftlooking",10,2,"ok",0.375
+density,"random, n = 2000",0.1,"INLA",10,2,"ok",0.507
+density,"random, n = 2000",0.1,"selinv, diagonal",10,2,"ok",0.250
+density,"random, n = 2000",0.1,"INLA",1,2,"ok",0.507
+density,"random, n = 2000",0.1,"selinv2011",1,3,"ok",0.505
+density,"random, n = 2000",0.1,"selinv, diagonal",10,3,"ok",0.250
+density,"random, n = 2000",0.1,"excursions, diagonal",4,3,"ok",0.510
+density,"random, n = 2000",0.1,"selinv2011",10,3,"ok",0.440
+density,"random, n = 2000",0.1,"INLA",1,3,"ok",0.507
+density,"random, n = 2000",0.1,"TMB",10,3,"ok",0.645
+density,"random, n = 2000",0.1,"dense inverse",1,3,"ok",0.298
+density,"random, n = 2000",0.1,"Matrix solve",10,3,"ok",0.415
+density,"random, n = 2000",0.1,"selinv, diagonal",1,3,"ok",0.226
+density,"random, n = 2000",0.1,"TMB",1,3,"ok",0.644
+density,"random, n = 2000",0.1,"selinv",10,3,"ok",0.344
+density,"random, n = 2000",0.1,"selinv, pure Rust",1,3,"ok",0.322
+density,"random, n = 2000",0.1,"leftlooking",10,3,"ok",0.378
+density,"random, n = 2000",0.1,"leftlooking",1,3,"ok",0.354
+density,"random, n = 2000",0.1,"LMMsolver",1,3,"ok",0.407
+density,"random, n = 2000",0.1,"INLA",10,3,"ok",0.508
+density,"random, n = 2000",0.1,"TMB, diagonal",1,3,"ok",0.532
+density,"random, n = 2000",0.1,"TMB, diagonal",10,3,"ok",0.533
+density,"random, n = 2000",0.1,"selinv",1,3,"ok",0.322
+density,"random, n = 2000",0.1,"dense inverse",10,3,"ok",0.299
+density,"random, n = 2000",0.1,"selinv, pure Rust",10,3,"ok",0.331
+density,"random, n = 2000",0.1,"Matrix solve",1,3,"ok",0.415
+density,"random, n = 2000",0.5,"dense inverse",1,1,"ok",0.332
+density,"random, n = 2000",0.5,"mgcv",4,1,"ok",0.563
+density,"random, n = 2000",0.5,"selinv, pure Rust",1,1,"ok",0.377
+density,"random, n = 2000",0.5,"TMB",1,1,"ok",0.587
+density,"random, n = 2000",0.5,"selinv",1,1,"ok",0.377
+density,"random, n = 2000",0.5,"selinv",10,1,"ok",0.391
+density,"random, n = 2000",0.5,"excursions, diagonal",4,1,"ok",0.521
+density,"random, n = 2000",0.5,"Matrix solve",10,1,"ok",0.437
+density,"random, n = 2000",0.5,"mgcv",1,1,"ok",0.563
+density,"random, n = 2000",0.5,"selinv, diagonal",10,1,"ok",0.343
+density,"random, n = 2000",0.5,"selinv, pure Rust",10,1,"ok",0.382
+density,"random, n = 2000",0.5,"excursions, diagonal",1,1,"ok",0.489
+density,"random, n = 2000",0.5,"selinv2011",10,1,"ok",0.483
+density,"random, n = 2000",0.5,"LMMsolver",1,1,"ok",0.683
+density,"random, n = 2000",0.5,"INLA",1,1,"ok",0.622
+density,"random, n = 2000",0.5,"leftlooking",1,1,"ok",0.409
+density,"random, n = 2000",0.5,"TMB, diagonal",10,1,"ok",0.492
+density,"random, n = 2000",0.5,"selinv, diagonal",1,1,"ok",0.329
+density,"random, n = 2000",0.5,"TMB",10,1,"ok",0.588
+density,"random, n = 2000",0.5,"TMB, diagonal",1,1,"ok",0.492
+density,"random, n = 2000",0.5,"INLA",10,1,"ok",0.622
+density,"random, n = 2000",0.5,"Matrix solve",1,1,"ok",0.437
+density,"random, n = 2000",0.5,"leftlooking",10,1,"ok",0.423
+density,"random, n = 2000",0.5,"selinv2011",1,1,"ok",0.632
+density,"random, n = 2000",0.5,"dense inverse",10,1,"ok",0.334
+density,"random, n = 2000",0.5,"sparseinv",1,1,"ok",0.601
+density,"random, n = 2000",0.5,"TMB",10,2,"ok",0.587
+density,"random, n = 2000",0.5,"dense inverse",10,2,"ok",0.334
+density,"random, n = 2000",0.5,"leftlooking",1,2,"ok",0.409
+density,"random, n = 2000",0.5,"TMB, diagonal",1,2,"ok",0.491
+density,"random, n = 2000",0.5,"INLA",10,2,"ok",0.622
+density,"random, n = 2000",0.5,"selinv",10,2,"ok",0.391
+density,"random, n = 2000",0.5,"selinv, pure Rust",1,2,"ok",0.377
+density,"random, n = 2000",0.5,"selinv, pure Rust",10,2,"ok",0.382
+density,"random, n = 2000",0.5,"leftlooking",10,2,"ok",0.427
+density,"random, n = 2000",0.5,"selinv",1,2,"ok",0.377
+density,"random, n = 2000",0.5,"selinv, diagonal",10,2,"ok",0.347
+density,"random, n = 2000",0.5,"LMMsolver",1,2,"ok",0.683
+density,"random, n = 2000",0.5,"Matrix solve",10,2,"ok",0.437
+density,"random, n = 2000",0.5,"Matrix solve",1,2,"ok",0.437
+density,"random, n = 2000",0.5,"dense inverse",1,2,"ok",0.332
+density,"random, n = 2000",0.5,"selinv, diagonal",1,2,"ok",0.329
+density,"random, n = 2000",0.5,"TMB, diagonal",10,2,"ok",0.492
+density,"random, n = 2000",0.5,"selinv2011",1,2,"ok",0.632
+density,"random, n = 2000",0.5,"selinv2011",10,2,"ok",0.482
+density,"random, n = 2000",0.5,"TMB",1,2,"ok",0.587
+density,"random, n = 2000",0.5,"excursions, diagonal",4,2,"ok",0.521
+density,"random, n = 2000",0.5,"INLA",1,2,"ok",0.622
+density,"random, n = 2000",0.5,"selinv2011",1,3,"ok",0.632
+density,"random, n = 2000",0.5,"Matrix solve",10,3,"ok",0.437
+density,"random, n = 2000",0.5,"selinv, pure Rust",10,3,"ok",0.383
+density,"random, n = 2000",0.5,"leftlooking",1,3,"ok",0.409
+density,"random, n = 2000",0.5,"LMMsolver",1,3,"ok",0.683
+density,"random, n = 2000",0.5,"TMB, diagonal",10,3,"ok",0.492
+density,"random, n = 2000",0.5,"leftlooking",10,3,"ok",0.425
+density,"random, n = 2000",0.5,"TMB, diagonal",1,3,"ok",0.492
+density,"random, n = 2000",0.5,"TMB",1,3,"ok",0.587
+density,"random, n = 2000",0.5,"selinv, pure Rust",1,3,"ok",0.377
+density,"random, n = 2000",0.5,"TMB",10,3,"ok",0.588
+density,"random, n = 2000",0.5,"selinv",1,3,"ok",0.377
+density,"random, n = 2000",0.5,"selinv2011",10,3,"ok",0.482
+density,"random, n = 2000",0.5,"INLA",1,3,"ok",0.621
+density,"random, n = 2000",0.5,"selinv, diagonal",1,3,"ok",0.329
+density,"random, n = 2000",0.5,"selinv",10,3,"ok",0.391
+density,"random, n = 2000",0.5,"dense inverse",1,3,"ok",0.332
+density,"random, n = 2000",0.5,"excursions, diagonal",4,3,"ok",0.521
+density,"random, n = 2000",0.5,"dense inverse",10,3,"ok",0.334
+density,"random, n = 2000",0.5,"Matrix solve",1,3,"ok",0.437
+density,"random, n = 2000",0.5,"INLA",10,3,"ok",0.622
+density,"random, n = 2000",0.5,"selinv, diagonal",10,3,"ok",0.343
+density,"random, n = 2000",1,"Matrix solve",10,1,"ok",0.428
+density,"random, n = 2000",1,"dense inverse",10,1,"ok",0.387
+density,"random, n = 2000",1,"INLA",10,1,"ok",0.712
+density,"random, n = 2000",1,"Matrix solve",1,1,"ok",0.428
+density,"random, n = 2000",1,"mgcv",4,1,"ok",0.610
+density,"random, n = 2000",1,"selinv, diagonal",1,1,"ok",0.413
+density,"random, n = 2000",1,"LMMsolver",1,1,"ok",1.075
+density,"random, n = 2000",1,"TMB",1,1,"ok",0.527
+density,"random, n = 2000",1,"selinv2011",10,1,"ok",0.525
+density,"random, n = 2000",1,"selinv",1,1,"ok",0.454
+density,"random, n = 2000",1,"TMB",10,1,"ok",0.529
+density,"random, n = 2000",1,"selinv2011",1,1,"ok",0.511
+density,"random, n = 2000",1,"mgcv",1,1,"ok",0.610
+density,"random, n = 2000",1,"TMB, diagonal",10,1,"ok",0.514
+density,"random, n = 2000",1,"selinv, pure Rust",1,1,"ok",0.453
+density,"random, n = 2000",1,"dense inverse",1,1,"ok",0.385
+density,"random, n = 2000",1,"excursions, diagonal",1,1,"ok",0.549
+density,"random, n = 2000",1,"leftlooking",10,1,"ok",0.467
+density,"random, n = 2000",1,"INLA",1,1,"ok",0.712
+density,"random, n = 2000",1,"TMB, diagonal",1,1,"ok",0.512
+density,"random, n = 2000",1,"selinv, pure Rust",10,1,"ok",0.459
+density,"random, n = 2000",1,"selinv",10,1,"ok",0.467
+density,"random, n = 2000",1,"leftlooking",1,1,"ok",0.454
+density,"random, n = 2000",1,"excursions, diagonal",4,1,"ok",0.573
+density,"random, n = 2000",1,"selinv, diagonal",10,1,"ok",0.427
+density,"random, n = 2000",1,"sparseinv",1,1,"ok",0.654
+density,"random, n = 2000",1,"INLA",10,2,"ok",0.712
+density,"random, n = 2000",1,"INLA",1,2,"ok",0.712
+density,"random, n = 2000",1,"TMB",1,2,"ok",0.527
+density,"random, n = 2000",1,"selinv2011",10,2,"ok",0.524
+density,"random, n = 2000",1,"dense inverse",1,2,"ok",0.385
+density,"random, n = 2000",1,"LMMsolver",1,2,"ok",1.075
+density,"random, n = 2000",1,"selinv, diagonal",10,2,"ok",0.426
+density,"random, n = 2000",1,"dense inverse",10,2,"ok",0.387
+density,"random, n = 2000",1,"selinv, pure Rust",1,2,"ok",0.453
+density,"random, n = 2000",1,"TMB",10,2,"ok",0.529
+density,"random, n = 2000",1,"selinv, diagonal",1,2,"ok",0.413
+density,"random, n = 2000",1,"Matrix solve",10,2,"ok",0.428
+density,"random, n = 2000",1,"leftlooking",1,2,"ok",0.453
+density,"random, n = 2000",1,"leftlooking",10,2,"ok",0.471
+density,"random, n = 2000",1,"Matrix solve",1,2,"ok",0.428
+density,"random, n = 2000",1,"TMB, diagonal",10,2,"ok",0.514
+density,"random, n = 2000",1,"selinv",10,2,"ok",0.467
+density,"random, n = 2000",1,"TMB, diagonal",1,2,"ok",0.512
+density,"random, n = 2000",1,"selinv2011",1,2,"ok",0.511
+density,"random, n = 2000",1,"selinv, pure Rust",10,2,"ok",0.459
+density,"random, n = 2000",1,"selinv",1,2,"ok",0.454
+density,"random, n = 2000",1,"excursions, diagonal",4,2,"ok",0.581
+density,"random, n = 2000",1,"selinv2011",10,3,"ok",0.524
+density,"random, n = 2000",1,"INLA",10,3,"ok",0.712
+density,"random, n = 2000",1,"selinv2011",1,3,"ok",0.511
+density,"random, n = 2000",1,"selinv, diagonal",1,3,"ok",0.413
+density,"random, n = 2000",1,"Matrix solve",10,3,"ok",0.428
+density,"random, n = 2000",1,"TMB, diagonal",10,3,"ok",0.514
+density,"random, n = 2000",1,"dense inverse",10,3,"ok",0.387
+density,"random, n = 2000",1,"TMB",1,3,"ok",0.527
+density,"random, n = 2000",1,"excursions, diagonal",4,3,"ok",0.581
+density,"random, n = 2000",1,"TMB, diagonal",1,3,"ok",0.513
+density,"random, n = 2000",1,"selinv",1,3,"ok",0.453
+density,"random, n = 2000",1,"LMMsolver",1,3,"ok",1.075
+density,"random, n = 2000",1,"leftlooking",1,3,"ok",0.453
+density,"random, n = 2000",1,"selinv, pure Rust",1,3,"ok",0.453
+density,"random, n = 2000",1,"TMB",10,3,"ok",0.529
+density,"random, n = 2000",1,"selinv, pure Rust",10,3,"ok",0.460
+density,"random, n = 2000",1,"leftlooking",10,3,"ok",0.467
+density,"random, n = 2000",1,"INLA",1,3,"ok",0.712
+density,"random, n = 2000",1,"Matrix solve",1,3,"ok",0.428
+density,"random, n = 2000",1,"selinv",10,3,"ok",0.467
+density,"random, n = 2000",1,"dense inverse",1,3,"ok",0.385
+density,"random, n = 2000",1,"selinv, diagonal",10,3,"ok",0.427
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",4,1,"ok",0.314
+scenario,"Time series, AR(1)",100000,"LMMsolver",1,1,"ok",0.337
+scenario,"Time series, AR(1)",100000,"mgcv",4,1,"ok",0.247
+scenario,"Time series, AR(1)",100000,"leftlooking",1,1,"ok",0.212
+scenario,"Time series, AR(1)",100000,"selinv2011",1,1,"ok",0.208
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",10,1,"ok",0.211
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",10,1,"ok",0.199
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",1,1,"ok",0.314
+scenario,"Time series, AR(1)",100000,"selinv2011",10,1,"ok",0.208
+scenario,"Time series, AR(1)",100000,"TMB",1,1,"ok",0.355
+scenario,"Time series, AR(1)",100000,"INLA",1,1,"ok",0.440
+scenario,"Time series, AR(1)",100000,"selinv",1,1,"ok",0.211
+scenario,"Time series, AR(1)",100000,"mgcv",1,1,"ok",0.247
+scenario,"Time series, AR(1)",100000,"leftlooking",10,1,"ok",0.211
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",10,1,"ok",0.291
+scenario,"Time series, AR(1)",100000,"selinv",10,1,"ok",0.212
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",1,1,"ok",0.291
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",1,1,"ok",0.199
+scenario,"Time series, AR(1)",100000,"INLA",10,1,"ok",0.440
+scenario,"Time series, AR(1)",100000,"TMB",10,1,"ok",0.355
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",1,1,"ok",0.211
+scenario,"Time series, AR(1)",100000,"leftlooking",1,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",1,2,"ok",0.199
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",4,2,"ok",0.314
+scenario,"Time series, AR(1)",100000,"INLA",10,2,"ok",0.440
+scenario,"Time series, AR(1)",100000,"selinv2011",10,2,"ok",0.208
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",10,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"mgcv",1,2,"ok",0.247
+scenario,"Time series, AR(1)",100000,"selinv",1,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"mgcv",4,2,"ok",0.250
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",1,2,"ok",0.314
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",1,2,"ok",0.291
+scenario,"Time series, AR(1)",100000,"leftlooking",10,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"TMB",1,2,"ok",0.354
+scenario,"Time series, AR(1)",100000,"TMB",10,2,"ok",0.354
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",10,2,"ok",0.291
+scenario,"Time series, AR(1)",100000,"LMMsolver",1,2,"ok",0.333
+scenario,"Time series, AR(1)",100000,"INLA",1,2,"ok",0.440
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",10,2,"ok",0.199
+scenario,"Time series, AR(1)",100000,"selinv",10,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",1,2,"ok",0.211
+scenario,"Time series, AR(1)",100000,"selinv2011",1,2,"ok",0.208
+scenario,"Time series, AR(1)",100000,"LMMsolver",1,3,"ok",0.333
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",1,3,"ok",0.211
+scenario,"Time series, AR(1)",100000,"mgcv",1,3,"ok",0.247
+scenario,"Time series, AR(1)",100000,"TMB",10,3,"ok",0.354
+scenario,"Time series, AR(1)",100000,"leftlooking",10,3,"ok",0.212
+scenario,"Time series, AR(1)",100000,"leftlooking",1,3,"ok",0.212
+scenario,"Time series, AR(1)",100000,"INLA",10,3,"ok",0.440
+scenario,"Time series, AR(1)",100000,"selinv2011",10,3,"ok",0.208
+scenario,"Time series, AR(1)",100000,"TMB",1,3,"ok",0.354
+scenario,"Time series, AR(1)",100000,"INLA",1,3,"ok",0.440
+scenario,"Time series, AR(1)",100000,"mgcv",4,3,"ok",0.248
+scenario,"Time series, AR(1)",100000,"selinv",10,3,"ok",0.211
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",1,3,"ok",0.314
+scenario,"Time series, AR(1)",100000,"selinv2011",1,3,"ok",0.208
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",1,3,"ok",0.199
+scenario,"Time series, AR(1)",100000,"selinv",1,3,"ok",0.211
+scenario,"Time series, AR(1)",100000,"selinv, pure Rust",10,3,"ok",0.211
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",1,3,"ok",0.291
+scenario,"Time series, AR(1)",100000,"excursions, diagonal",4,3,"ok",0.315
+scenario,"Time series, AR(1)",100000,"TMB, diagonal",10,3,"ok",0.291
+scenario,"Time series, AR(1)",100000,"selinv, diagonal",10,3,"ok",0.199
+scenario,"Smooth trend (RW2)",100000,"selinv2011",10,1,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",4,1,"ok",0.326
+scenario,"Smooth trend (RW2)",100000,"selinv",1,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",1,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"TMB",10,1,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",10,1,"ok",0.206
+scenario,"Smooth trend (RW2)",100000,"mgcv",4,1,"ok",0.257
+scenario,"Smooth trend (RW2)",100000,"selinv2011",1,1,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",1,1,"ok",0.206
+scenario,"Smooth trend (RW2)",100000,"LMMsolver",1,1,"ok",0.378
+scenario,"Smooth trend (RW2)",100000,"selinv",10,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"mgcv",1,1,"ok",0.255
+scenario,"Smooth trend (RW2)",100000,"leftlooking",10,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"INLA",10,1,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",10,1,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"INLA",1,1,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"leftlooking",1,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",10,1,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"TMB",1,1,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",1,1,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",1,1,"ok",0.326
+scenario,"Smooth trend (RW2)",100000,"leftlooking",10,2,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"TMB",1,2,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"selinv2011",1,2,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",1,2,"ok",0.205
+scenario,"Smooth trend (RW2)",100000,"INLA",10,2,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"mgcv",1,2,"ok",0.251
+scenario,"Smooth trend (RW2)",100000,"selinv",1,2,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"INLA",1,2,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"LMMsolver",1,2,"ok",0.378
+scenario,"Smooth trend (RW2)",100000,"selinv",10,2,"ok",0.230
+scenario,"Smooth trend (RW2)",100000,"mgcv",4,2,"ok",0.254
+scenario,"Smooth trend (RW2)",100000,"selinv2011",10,2,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",1,2,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",10,2,"ok",0.206
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",1,2,"ok",0.326
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",4,2,"ok",0.327
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",10,2,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"leftlooking",1,2,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",1,2,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",10,2,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"TMB",10,2,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",1,3,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"leftlooking",1,3,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"TMB",10,3,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",1,3,"ok",0.326
+scenario,"Smooth trend (RW2)",100000,"mgcv",1,3,"ok",0.251
+scenario,"Smooth trend (RW2)",100000,"TMB",1,3,"ok",0.357
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",1,3,"ok",0.205
+scenario,"Smooth trend (RW2)",100000,"selinv",1,3,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"LMMsolver",1,3,"ok",0.378
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",1,3,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, diagonal",10,3,"ok",0.205
+scenario,"Smooth trend (RW2)",100000,"mgcv",4,3,"ok",0.253
+scenario,"Smooth trend (RW2)",100000,"TMB, diagonal",10,3,"ok",0.281
+scenario,"Smooth trend (RW2)",100000,"selinv",10,3,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv, pure Rust",10,3,"ok",0.219
+scenario,"Smooth trend (RW2)",100000,"selinv2011",10,3,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"selinv2011",1,3,"ok",0.227
+scenario,"Smooth trend (RW2)",100000,"INLA",10,3,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"excursions, diagonal",4,3,"ok",0.327
+scenario,"Smooth trend (RW2)",100000,"INLA",1,3,"ok",0.480
+scenario,"Smooth trend (RW2)",100000,"leftlooking",10,3,"ok",0.219
+scenario,"Penalized splines",50000,"dense inverse",1,1,"memory",NA
+scenario,"Penalized splines",50000,"leftlooking",1,1,"ok",0.261
+scenario,"Penalized splines",50000,"selinv2011",1,1,"ok",0.273
+scenario,"Penalized splines",50000,"TMB",10,1,"ok",0.368
+scenario,"Penalized splines",50000,"TMB, diagonal",1,1,"ok",0.282
+scenario,"Penalized splines",50000,"selinv, pure Rust",1,1,"ok",0.261
+scenario,"Penalized splines",50000,"excursions, diagonal",1,1,"ok",0.356
+scenario,"Penalized splines",50000,"Matrix solve",1,1,"memory",NA
+scenario,"Penalized splines",50000,"selinv",10,1,"ok",0.261
+scenario,"Penalized splines",50000,"selinv, pure Rust",10,1,"ok",0.261
+scenario,"Penalized splines",50000,"dense inverse",10,1,"memory",NA
+scenario,"Penalized splines",50000,"INLA",1,1,"ok",0.439
+scenario,"Penalized splines",50000,"selinv",1,1,"ok",0.261
+scenario,"Penalized splines",50000,"excursions, diagonal",4,1,"ok",0.356
+scenario,"Penalized splines",50000,"selinv2011",10,1,"ok",0.273
+scenario,"Penalized splines",50000,"Matrix solve",10,1,"memory",NA
+scenario,"Penalized splines",50000,"INLA",10,1,"ok",0.436
+scenario,"Penalized splines",50000,"LMMsolver",1,1,"ok",0.495
+scenario,"Penalized splines",50000,"mgcv",4,1,"ok",0.309
+scenario,"Penalized splines",50000,"TMB, diagonal",10,1,"ok",0.282
+scenario,"Penalized splines",50000,"selinv, diagonal",1,1,"ok",0.233
+scenario,"Penalized splines",50000,"leftlooking",10,1,"ok",0.261
+scenario,"Penalized splines",50000,"selinv, diagonal",10,1,"ok",0.233
+scenario,"Penalized splines",50000,"mgcv",1,1,"ok",0.309
+scenario,"Penalized splines",50000,"sparseinv",1,1,"ok",0.429
+scenario,"Penalized splines",50000,"TMB",1,1,"ok",0.368
+scenario,"Penalized splines",50000,"sparseinv",1,2,"ok",0.429
+scenario,"Penalized splines",50000,"TMB, diagonal",1,2,"ok",0.282
+scenario,"Penalized splines",50000,"INLA",10,2,"ok",0.436
+scenario,"Penalized splines",50000,"selinv",10,2,"ok",0.261
+scenario,"Penalized splines",50000,"excursions, diagonal",4,2,"ok",0.356
+scenario,"Penalized splines",50000,"LMMsolver",1,2,"ok",0.494
+scenario,"Penalized splines",50000,"TMB",10,2,"ok",0.368
+scenario,"Penalized splines",50000,"selinv",1,2,"ok",0.261
+scenario,"Penalized splines",50000,"TMB",1,2,"ok",0.368
+scenario,"Penalized splines",50000,"leftlooking",10,2,"ok",0.261
+scenario,"Penalized splines",50000,"selinv, pure Rust",1,2,"ok",0.261
+scenario,"Penalized splines",50000,"TMB, diagonal",10,2,"ok",0.282
+scenario,"Penalized splines",50000,"selinv, pure Rust",10,2,"ok",0.261
+scenario,"Penalized splines",50000,"leftlooking",1,2,"ok",0.261
+scenario,"Penalized splines",50000,"selinv, diagonal",1,2,"ok",0.233
+scenario,"Penalized splines",50000,"excursions, diagonal",1,2,"ok",0.356
+scenario,"Penalized splines",50000,"selinv, diagonal",10,2,"ok",0.233
+scenario,"Penalized splines",50000,"INLA",1,2,"ok",0.439
+scenario,"Penalized splines",50000,"selinv2011",10,2,"ok",0.273
+scenario,"Penalized splines",50000,"selinv2011",1,2,"ok",0.273
+scenario,"Penalized splines",50000,"mgcv",1,2,"ok",0.309
+scenario,"Penalized splines",50000,"mgcv",4,2,"ok",0.309
+scenario,"Penalized splines",50000,"TMB, diagonal",10,3,"ok",0.282
+scenario,"Penalized splines",50000,"excursions, diagonal",4,3,"ok",0.356
+scenario,"Penalized splines",50000,"selinv, diagonal",1,3,"ok",0.233
+scenario,"Penalized splines",50000,"selinv",10,3,"ok",0.261
+scenario,"Penalized splines",50000,"excursions, diagonal",1,3,"ok",0.356
+scenario,"Penalized splines",50000,"sparseinv",1,3,"ok",0.429
+scenario,"Penalized splines",50000,"mgcv",4,3,"ok",0.309
+scenario,"Penalized splines",50000,"LMMsolver",1,3,"ok",0.494
+scenario,"Penalized splines",50000,"mgcv",1,3,"ok",0.309
+scenario,"Penalized splines",50000,"selinv, pure Rust",10,3,"ok",0.261
+scenario,"Penalized splines",50000,"TMB",10,3,"ok",0.368
+scenario,"Penalized splines",50000,"INLA",1,3,"ok",0.439
+scenario,"Penalized splines",50000,"selinv, pure Rust",1,3,"ok",0.261
+scenario,"Penalized splines",50000,"selinv",1,3,"ok",0.261
+scenario,"Penalized splines",50000,"leftlooking",10,3,"ok",0.261
+scenario,"Penalized splines",50000,"selinv2011",1,3,"ok",0.273
+scenario,"Penalized splines",50000,"TMB, diagonal",1,3,"ok",0.282
+scenario,"Penalized splines",50000,"INLA",10,3,"ok",0.439
+scenario,"Penalized splines",50000,"selinv, diagonal",10,3,"ok",0.233
+scenario,"Penalized splines",50000,"leftlooking",1,3,"ok",0.261
+scenario,"Penalized splines",50000,"TMB",1,3,"ok",0.368
+scenario,"Penalized splines",50000,"selinv2011",10,3,"ok",0.273
+scenario,"Nested random effects",100000,"TMB",10,1,"ok",0.324
+scenario,"Nested random effects",100000,"INLA",1,1,"ok",0.491
+scenario,"Nested random effects",100000,"leftlooking",10,1,"ok",0.235
+scenario,"Nested random effects",100000,"TMB, diagonal",10,1,"ok",0.268
+scenario,"Nested random effects",100000,"TMB",1,1,"ok",0.324
+scenario,"Nested random effects",100000,"selinv",1,1,"ok",0.236
+scenario,"Nested random effects",100000,"INLA",10,1,"ok",0.491
+scenario,"Nested random effects",100000,"selinv, pure Rust",10,1,"ok",0.235
+scenario,"Nested random effects",100000,"mgcv",1,1,"ok",0.281
+scenario,"Nested random effects",100000,"selinv2011",10,1,"ok",0.241
+scenario,"Nested random effects",100000,"LMMsolver",1,1,"ok",0.406
+scenario,"Nested random effects",100000,"excursions, diagonal",4,1,"ok",0.342
+scenario,"Nested random effects",100000,"selinv2011",1,1,"ok",0.241
+scenario,"Nested random effects",100000,"selinv, pure Rust",1,1,"ok",0.235
+scenario,"Nested random effects",100000,"mgcv",4,1,"ok",0.287
+scenario,"Nested random effects",100000,"TMB, diagonal",1,1,"ok",0.268
+scenario,"Nested random effects",100000,"excursions, diagonal",1,1,"ok",0.340
+scenario,"Nested random effects",100000,"leftlooking",1,1,"ok",0.235
+scenario,"Nested random effects",100000,"selinv, diagonal",10,1,"ok",0.217
+scenario,"Nested random effects",100000,"selinv",10,1,"ok",0.236
+scenario,"Nested random effects",100000,"selinv, diagonal",1,1,"ok",0.217
+scenario,"Nested random effects",100000,"selinv, pure Rust",1,2,"ok",0.235
+scenario,"Nested random effects",100000,"selinv",10,2,"ok",0.235
+scenario,"Nested random effects",100000,"mgcv",4,2,"ok",0.284
+scenario,"Nested random effects",100000,"excursions, diagonal",4,2,"ok",0.341
+scenario,"Nested random effects",100000,"leftlooking",10,2,"ok",0.235
+scenario,"Nested random effects",100000,"INLA",1,2,"ok",0.491
+scenario,"Nested random effects",100000,"selinv, diagonal",1,2,"ok",0.217
+scenario,"Nested random effects",100000,"TMB, diagonal",10,2,"ok",0.268
+scenario,"Nested random effects",100000,"leftlooking",1,2,"ok",0.235
+scenario,"Nested random effects",100000,"mgcv",1,2,"ok",0.278
+scenario,"Nested random effects",100000,"selinv2011",10,2,"ok",0.241
+scenario,"Nested random effects",100000,"TMB",1,2,"ok",0.324
+scenario,"Nested random effects",100000,"TMB",10,2,"ok",0.324
+scenario,"Nested random effects",100000,"selinv, pure Rust",10,2,"ok",0.235
+scenario,"Nested random effects",100000,"TMB, diagonal",1,2,"ok",0.269
+scenario,"Nested random effects",100000,"selinv2011",1,2,"ok",0.241
+scenario,"Nested random effects",100000,"selinv",1,2,"ok",0.235
+scenario,"Nested random effects",100000,"selinv, diagonal",10,2,"ok",0.217
+scenario,"Nested random effects",100000,"INLA",10,2,"ok",0.491
+scenario,"Nested random effects",100000,"mgcv",4,3,"ok",0.284
+scenario,"Nested random effects",100000,"INLA",1,3,"ok",0.491
+scenario,"Nested random effects",100000,"leftlooking",1,3,"ok",0.235
+scenario,"Nested random effects",100000,"selinv, pure Rust",10,3,"ok",0.235
+scenario,"Nested random effects",100000,"selinv, diagonal",10,3,"ok",0.217
+scenario,"Nested random effects",100000,"selinv, pure Rust",1,3,"ok",0.235
+scenario,"Nested random effects",100000,"TMB, diagonal",10,3,"ok",0.268
+scenario,"Nested random effects",100000,"mgcv",1,3,"ok",0.278
+scenario,"Nested random effects",100000,"leftlooking",10,3,"ok",0.235
+scenario,"Nested random effects",100000,"selinv2011",10,3,"ok",0.242
+scenario,"Nested random effects",100000,"INLA",10,3,"ok",0.491
+scenario,"Nested random effects",100000,"selinv2011",1,3,"ok",0.241
+scenario,"Nested random effects",100000,"TMB",10,3,"ok",0.324
+scenario,"Nested random effects",100000,"selinv, diagonal",1,3,"ok",0.217
+scenario,"Nested random effects",100000,"TMB, diagonal",1,3,"ok",0.268
+scenario,"Nested random effects",100000,"selinv",1,3,"ok",0.235
+scenario,"Nested random effects",100000,"TMB",1,3,"ok",0.324
+scenario,"Nested random effects",100000,"selinv",10,3,"ok",0.235
+scenario,"Nested random effects",100000,"excursions, diagonal",4,3,"ok",0.341
+scenario,"Crossed random effects",20000,"excursions, diagonal",4,1,"ok",0.343
+scenario,"Crossed random effects",20000,"selinv2011",1,1,"ok",0.257
+scenario,"Crossed random effects",20000,"leftlooking",1,1,"ok",0.238
+scenario,"Crossed random effects",20000,"selinv, pure Rust",10,1,"ok",0.232
+scenario,"Crossed random effects",20000,"Matrix solve",10,1,"ok",6.258
+scenario,"Crossed random effects",20000,"selinv, diagonal",1,1,"ok",0.199
+scenario,"Crossed random effects",20000,"selinv2011",10,1,"ok",0.272
+scenario,"Crossed random effects",20000,"Matrix solve",1,1,"ok",9.785
+scenario,"Crossed random effects",20000,"INLA",1,1,"ok",0.312
+scenario,"Crossed random effects",20000,"mgcv",1,1,"ok",0.341
+scenario,"Crossed random effects",20000,"selinv, diagonal",10,1,"ok",0.205
+scenario,"Crossed random effects",20000,"TMB",10,1,"ok",0.307
+scenario,"Crossed random effects",20000,"excursions, diagonal",1,1,"ok",0.338
+scenario,"Crossed random effects",20000,"dense inverse",1,1,"ok",6.614
+scenario,"Crossed random effects",20000,"leftlooking",10,1,"ok",0.248
+scenario,"Crossed random effects",20000,"dense inverse",10,1,"ok",6.619
+scenario,"Crossed random effects",20000,"selinv",10,1,"ok",0.232
+scenario,"Crossed random effects",20000,"TMB, diagonal",10,1,"ok",0.265
+scenario,"Crossed random effects",20000,"sparseinv",1,1,"ok",0.421
+scenario,"Crossed random effects",20000,"selinv, pure Rust",1,1,"ok",0.227
+scenario,"Crossed random effects",20000,"mgcv",4,1,"ok",0.341
+scenario,"Crossed random effects",20000,"INLA",10,1,"ok",0.312
+scenario,"Crossed random effects",20000,"LMMsolver",1,1,"ok",0.361
+scenario,"Crossed random effects",20000,"TMB",1,1,"ok",0.307
+scenario,"Crossed random effects",20000,"TMB, diagonal",1,1,"ok",0.265
+scenario,"Crossed random effects",20000,"selinv",1,1,"ok",0.227
+scenario,"Crossed random effects",20000,"mgcv",4,2,"ok",0.339
+scenario,"Crossed random effects",20000,"mgcv",1,2,"ok",0.338
+scenario,"Crossed random effects",20000,"sparseinv",1,2,"ok",0.422
+scenario,"Crossed random effects",20000,"INLA",1,2,"ok",0.312
+scenario,"Crossed random effects",20000,"selinv2011",10,2,"ok",0.271
+scenario,"Crossed random effects",20000,"selinv, pure Rust",10,2,"ok",0.233
+scenario,"Crossed random effects",20000,"selinv, pure Rust",1,2,"ok",0.227
+scenario,"Crossed random effects",20000,"TMB",10,2,"ok",0.307
+scenario,"Crossed random effects",20000,"TMB",1,2,"ok",0.307
+scenario,"Crossed random effects",20000,"excursions, diagonal",1,2,"ok",0.338
+scenario,"Crossed random effects",20000,"selinv",10,2,"ok",0.232
+scenario,"Crossed random effects",20000,"TMB, diagonal",10,2,"ok",0.265
+scenario,"Crossed random effects",20000,"TMB, diagonal",1,2,"ok",0.265
+scenario,"Crossed random effects",20000,"selinv",1,2,"ok",0.227
+scenario,"Crossed random effects",20000,"leftlooking",1,2,"ok",0.238
+scenario,"Crossed random effects",20000,"INLA",10,2,"ok",0.312
+scenario,"Crossed random effects",20000,"LMMsolver",1,2,"ok",0.360
+scenario,"Crossed random effects",20000,"leftlooking",10,2,"ok",0.247
+scenario,"Crossed random effects",20000,"excursions, diagonal",4,2,"ok",0.343
+scenario,"Crossed random effects",20000,"selinv2011",1,2,"ok",0.256
+scenario,"Crossed random effects",20000,"selinv, diagonal",1,2,"ok",0.199
+scenario,"Crossed random effects",20000,"selinv, diagonal",10,2,"ok",0.204
+scenario,"Crossed random effects",20000,"mgcv",1,3,"ok",0.339
+scenario,"Crossed random effects",20000,"selinv, pure Rust",1,3,"ok",0.227
+scenario,"Crossed random effects",20000,"selinv, diagonal",1,3,"ok",0.199
+scenario,"Crossed random effects",20000,"selinv2011",1,3,"ok",0.256
+scenario,"Crossed random effects",20000,"selinv, pure Rust",10,3,"ok",0.231
+scenario,"Crossed random effects",20000,"LMMsolver",1,3,"ok",0.361
+scenario,"Crossed random effects",20000,"leftlooking",10,3,"ok",0.247
+scenario,"Crossed random effects",20000,"excursions, diagonal",4,3,"ok",0.343
+scenario,"Crossed random effects",20000,"selinv, diagonal",10,3,"ok",0.204
+scenario,"Crossed random effects",20000,"mgcv",4,3,"ok",0.339
+scenario,"Crossed random effects",20000,"TMB, diagonal",10,3,"ok",0.265
+scenario,"Crossed random effects",20000,"selinv",10,3,"ok",0.232
+scenario,"Crossed random effects",20000,"TMB, diagonal",1,3,"ok",0.265
+scenario,"Crossed random effects",20000,"sparseinv",1,3,"ok",0.421
+scenario,"Crossed random effects",20000,"selinv",1,3,"ok",0.227
+scenario,"Crossed random effects",20000,"TMB",1,3,"ok",0.307
+scenario,"Crossed random effects",20000,"selinv2011",10,3,"ok",0.269
+scenario,"Crossed random effects",20000,"excursions, diagonal",1,3,"ok",0.342
+scenario,"Crossed random effects",20000,"INLA",10,3,"ok",0.312
+scenario,"Crossed random effects",20000,"TMB",10,3,"ok",0.307
+scenario,"Crossed random effects",20000,"INLA",1,3,"ok",0.312
+scenario,"Crossed random effects",20000,"leftlooking",1,3,"ok",0.238
+scenario,"Groups + 40 fixed effects",50000,"selinv",10,1,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",1,1,"ok",0.493
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",1,1,"ok",0.543
+scenario,"Groups + 40 fixed effects",50000,"TMB",1,1,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",10,1,"ok",0.489
+scenario,"Groups + 40 fixed effects",50000,"mgcv",1,1,"ok",0.734
+scenario,"Groups + 40 fixed effects",50000,"INLA",1,1,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",10,1,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"Matrix solve",10,1,"memory",NA
+scenario,"Groups + 40 fixed effects",50000,"dense inverse",1,1,"memory",NA
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",1,1,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"TMB",10,1,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",10,1,"ok",0.552
+scenario,"Groups + 40 fixed effects",50000,"sparseinv",1,1,"ok",0.787
+scenario,"Groups + 40 fixed effects",50000,"selinv",1,1,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"LMMsolver",1,1,"ok",1.103
+scenario,"Groups + 40 fixed effects",50000,"Matrix solve",1,1,"memory",NA
+scenario,"Groups + 40 fixed effects",50000,"excursions, diagonal",1,1,"ok",0.559
+scenario,"Groups + 40 fixed effects",50000,"INLA",10,1,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"excursions, diagonal",4,1,"ok",0.560
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",1,1,"ok",0.526
+scenario,"Groups + 40 fixed effects",50000,"mgcv",4,1,"ok",0.734
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",10,1,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",10,1,"ok",0.494
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",1,1,"ok",0.488
+scenario,"Groups + 40 fixed effects",50000,"dense inverse",10,1,"memory",NA
+scenario,"Groups + 40 fixed effects",50000,"TMB",1,2,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"mgcv",4,2,"ok",0.718
+scenario,"Groups + 40 fixed effects",50000,"selinv",10,2,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"mgcv",1,2,"ok",0.717
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",1,2,"ok",0.492
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",10,2,"ok",0.489
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",1,2,"ok",0.487
+scenario,"Groups + 40 fixed effects",50000,"selinv",1,2,"ok",0.526
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",10,2,"ok",0.552
+scenario,"Groups + 40 fixed effects",50000,"sparseinv",1,2,"ok",0.787
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",10,2,"ok",0.494
+scenario,"Groups + 40 fixed effects",50000,"INLA",1,2,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",10,2,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"TMB",10,2,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"INLA",10,2,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",1,2,"ok",0.543
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",1,2,"ok",0.526
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",10,2,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",1,2,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"mgcv",4,3,"ok",0.718
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",1,3,"ok",0.543
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",1,3,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"TMB",10,3,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"mgcv",1,3,"ok",0.717
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",10,3,"ok",0.494
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",10,3,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"selinv",10,3,"ok",0.527
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",10,3,"ok",0.489
+scenario,"Groups + 40 fixed effects",50000,"selinv",1,3,"ok",0.526
+scenario,"Groups + 40 fixed effects",50000,"sparseinv",1,3,"ok",0.787
+scenario,"Groups + 40 fixed effects",50000,"leftlooking",10,3,"ok",0.552
+scenario,"Groups + 40 fixed effects",50000,"INLA",10,3,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"TMB, diagonal",10,3,"ok",0.405
+scenario,"Groups + 40 fixed effects",50000,"TMB",1,3,"ok",0.413
+scenario,"Groups + 40 fixed effects",50000,"selinv, pure Rust",1,3,"ok",0.526
+scenario,"Groups + 40 fixed effects",50000,"INLA",1,3,"ok",0.811
+scenario,"Groups + 40 fixed effects",50000,"selinv, diagonal",1,3,"ok",0.492
+scenario,"Groups + 40 fixed effects",50000,"selinv2011",1,3,"ok",0.487
+scenario,"Animal model (pedigree)",10000,"INLA",1,1,"ok",0.340
+scenario,"Animal model (pedigree)",10000,"TMB",10,1,"ok",0.704
+scenario,"Animal model (pedigree)",10000,"leftlooking",10,1,"ok",0.464
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",10,1,"ok",0.416
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",1,1,"ok",0.490
+scenario,"Animal model (pedigree)",10000,"selinv",10,1,"ok",0.422
+scenario,"Animal model (pedigree)",10000,"mgcv",4,1,"ok",0.687
+scenario,"Animal model (pedigree)",10000,"Matrix solve",1,1,"ok",2.531
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",10,1,"ok",0.494
+scenario,"Animal model (pedigree)",10000,"selinv2011",10,1,"ok",0.373
+scenario,"Animal model (pedigree)",10000,"LMMsolver",1,1,"ok",0.594
+scenario,"Animal model (pedigree)",10000,"selinv2011",1,1,"ok",0.487
+scenario,"Animal model (pedigree)",10000,"dense inverse",1,1,"ok",1.803
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",1,1,"ok",0.448
+scenario,"Animal model (pedigree)",10000,"Matrix solve",10,1,"ok",2.531
+scenario,"Animal model (pedigree)",10000,"selinv",1,1,"ok",0.447
+scenario,"Animal model (pedigree)",10000,"leftlooking",1,1,"ok",0.514
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",1,1,"ok",0.282
+scenario,"Animal model (pedigree)",10000,"dense inverse",10,1,"ok",1.810
+scenario,"Animal model (pedigree)",10000,"INLA",10,1,"ok",0.338
+scenario,"Animal model (pedigree)",10000,"excursions, diagonal",4,1,"ok",0.472
+scenario,"Animal model (pedigree)",10000,"excursions, diagonal",1,1,"ok",0.483
+scenario,"Animal model (pedigree)",10000,"sparseinv",1,1,"ok",0.687
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",10,1,"ok",0.280
+scenario,"Animal model (pedigree)",10000,"mgcv",1,1,"ok",0.687
+scenario,"Animal model (pedigree)",10000,"TMB",1,1,"ok",0.701
+scenario,"Animal model (pedigree)",10000,"selinv2011",1,2,"ok",0.486
+scenario,"Animal model (pedigree)",10000,"INLA",10,2,"ok",0.340
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",1,2,"ok",0.282
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",10,2,"ok",0.494
+scenario,"Animal model (pedigree)",10000,"selinv",1,2,"ok",0.447
+scenario,"Animal model (pedigree)",10000,"leftlooking",1,2,"ok",0.514
+scenario,"Animal model (pedigree)",10000,"selinv2011",10,2,"ok",0.371
+scenario,"Animal model (pedigree)",10000,"TMB",1,2,"ok",0.701
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",1,2,"ok",0.447
+scenario,"Animal model (pedigree)",10000,"mgcv",1,2,"ok",0.685
+scenario,"Animal model (pedigree)",10000,"excursions, diagonal",4,2,"ok",0.483
+scenario,"Animal model (pedigree)",10000,"LMMsolver",1,2,"ok",0.594
+scenario,"Animal model (pedigree)",10000,"mgcv",4,2,"ok",0.687
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",10,2,"ok",0.419
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",1,2,"ok",0.490
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",10,2,"ok",0.284
+scenario,"Animal model (pedigree)",10000,"INLA",1,2,"ok",0.340
+scenario,"Animal model (pedigree)",10000,"TMB",10,2,"ok",0.703
+scenario,"Animal model (pedigree)",10000,"selinv",10,2,"ok",0.422
+scenario,"Animal model (pedigree)",10000,"leftlooking",10,2,"ok",0.453
+scenario,"Animal model (pedigree)",10000,"selinv",1,3,"ok",0.447
+scenario,"Animal model (pedigree)",10000,"leftlooking",1,3,"ok",0.514
+scenario,"Animal model (pedigree)",10000,"excursions, diagonal",4,3,"ok",0.471
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",1,3,"ok",0.447
+scenario,"Animal model (pedigree)",10000,"selinv2011",10,3,"ok",0.377
+scenario,"Animal model (pedigree)",10000,"TMB",1,3,"ok",0.700
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",1,3,"ok",0.283
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",1,3,"ok",0.491
+scenario,"Animal model (pedigree)",10000,"selinv, pure Rust",10,3,"ok",0.418
+scenario,"Animal model (pedigree)",10000,"INLA",1,3,"ok",0.333
+scenario,"Animal model (pedigree)",10000,"mgcv",1,3,"ok",0.687
+scenario,"Animal model (pedigree)",10000,"leftlooking",10,3,"ok",0.457
+scenario,"Animal model (pedigree)",10000,"INLA",10,3,"ok",0.340
+scenario,"Animal model (pedigree)",10000,"selinv",10,3,"ok",0.421
+scenario,"Animal model (pedigree)",10000,"TMB, diagonal",10,3,"ok",0.493
+scenario,"Animal model (pedigree)",10000,"selinv, diagonal",10,3,"ok",0.287
+scenario,"Animal model (pedigree)",10000,"selinv2011",1,3,"ok",0.487
+scenario,"Animal model (pedigree)",10000,"LMMsolver",1,3,"ok",0.594
+scenario,"Animal model (pedigree)",10000,"TMB",10,3,"ok",0.702
+scenario,"Animal model (pedigree)",10000,"mgcv",4,3,"ok",0.687
+scenario,"Spatial grid",100000,"selinv",1,1,"ok",0.426
+scenario,"Spatial grid",100000,"selinv2011",1,1,"ok",0.421
+scenario,"Spatial grid",100000,"TMB",1,1,"ok",1.075
+scenario,"Spatial grid",100000,"selinv, diagonal",1,1,"ok",0.241
+scenario,"Spatial grid",100000,"excursions, diagonal",1,1,"ok",0.612
+scenario,"Spatial grid",100000,"leftlooking",10,1,"ok",0.474
+scenario,"Spatial grid",100000,"leftlooking",1,1,"ok",0.461
+scenario,"Spatial grid",100000,"TMB",10,1,"ok",1.076
+scenario,"Spatial grid",100000,"selinv2011",10,1,"ok",0.437
+scenario,"Spatial grid",100000,"LMMsolver",1,1,"ok",0.500
+scenario,"Spatial grid",100000,"INLA",10,1,"ok",0.657
+scenario,"Spatial grid",100000,"TMB, diagonal",1,1,"ok",0.618
+scenario,"Spatial grid",100000,"selinv, pure Rust",10,1,"ok",0.438
+scenario,"Spatial grid",100000,"selinv, diagonal",10,1,"ok",0.252
+scenario,"Spatial grid",100000,"TMB, diagonal",10,1,"ok",0.619
+scenario,"Spatial grid",100000,"INLA",1,1,"ok",0.657
+scenario,"Spatial grid",100000,"mgcv",1,1,"ok",1.031
+scenario,"Spatial grid",100000,"mgcv",4,1,"ok",1.035
+scenario,"Spatial grid",100000,"selinv",10,1,"ok",0.437
+scenario,"Spatial grid",100000,"selinv, pure Rust",1,1,"ok",0.425
+scenario,"Spatial grid",100000,"excursions, diagonal",4,1,"ok",0.596
+scenario,"Spatial grid",100000,"selinv",10,2,"ok",0.437
+scenario,"Spatial grid",100000,"selinv2011",1,2,"ok",0.422
+scenario,"Spatial grid",100000,"selinv2011",10,2,"ok",0.436
+scenario,"Spatial grid",100000,"selinv",1,2,"ok",0.426
+scenario,"Spatial grid",100000,"selinv, diagonal",10,2,"ok",0.252
+scenario,"Spatial grid",100000,"mgcv",1,2,"ok",1.027
+scenario,"Spatial grid",100000,"leftlooking",1,2,"ok",0.462
+scenario,"Spatial grid",100000,"selinv, pure Rust",1,2,"ok",0.426
+scenario,"Spatial grid",100000,"INLA",10,2,"ok",0.666
+scenario,"Spatial grid",100000,"excursions, diagonal",4,2,"ok",0.612
+scenario,"Spatial grid",100000,"leftlooking",10,2,"ok",0.475
+scenario,"Spatial grid",100000,"TMB, diagonal",1,2,"ok",0.622
+scenario,"Spatial grid",100000,"selinv, diagonal",1,2,"ok",0.241
+scenario,"Spatial grid",100000,"mgcv",4,2,"ok",1.028
+scenario,"Spatial grid",100000,"LMMsolver",1,2,"ok",0.500
+scenario,"Spatial grid",100000,"TMB, diagonal",10,2,"ok",0.621
+scenario,"Spatial grid",100000,"selinv, pure Rust",10,2,"ok",0.439
+scenario,"Spatial grid",100000,"INLA",1,2,"ok",0.657
+scenario,"Spatial grid",100000,"excursions, diagonal",1,2,"ok",0.612
+scenario,"Spatial grid",100000,"TMB",1,2,"ok",1.075
+scenario,"Spatial grid",100000,"TMB",10,2,"ok",1.077
+scenario,"Spatial grid",100000,"excursions, diagonal",4,3,"ok",0.612
+scenario,"Spatial grid",100000,"selinv2011",10,3,"ok",0.435
+scenario,"Spatial grid",100000,"selinv, pure Rust",10,3,"ok",0.440
+scenario,"Spatial grid",100000,"excursions, diagonal",1,3,"ok",0.612
+scenario,"Spatial grid",100000,"selinv, diagonal",10,3,"ok",0.252
+scenario,"Spatial grid",100000,"leftlooking",1,3,"ok",0.461
+scenario,"Spatial grid",100000,"mgcv",1,3,"ok",1.027
+scenario,"Spatial grid",100000,"leftlooking",10,3,"ok",0.476
+scenario,"Spatial grid",100000,"TMB",1,3,"ok",1.074
+scenario,"Spatial grid",100000,"selinv",1,3,"ok",0.426
+scenario,"Spatial grid",100000,"selinv, diagonal",1,3,"ok",0.241
+scenario,"Spatial grid",100000,"LMMsolver",1,3,"ok",0.500
+scenario,"Spatial grid",100000,"INLA",10,3,"ok",0.657
+scenario,"Spatial grid",100000,"selinv",10,3,"ok",0.439
+scenario,"Spatial grid",100000,"selinv2011",1,3,"ok",0.422
+scenario,"Spatial grid",100000,"mgcv",4,3,"ok",1.029
+scenario,"Spatial grid",100000,"INLA",1,3,"ok",0.664
+scenario,"Spatial grid",100000,"TMB, diagonal",1,3,"ok",0.619
+scenario,"Spatial grid",100000,"TMB, diagonal",10,3,"ok",0.619
+scenario,"Spatial grid",100000,"selinv, pure Rust",1,3,"ok",0.426
+scenario,"Spatial grid",100000,"TMB",10,3,"ok",1.076
+scenario,"Spatial mesh (SPDE)",40000,"Matrix solve",10,1,"memory",NA
+scenario,"Spatial mesh (SPDE)",40000,"excursions, diagonal",1,1,"ok",0.733
+scenario,"Spatial mesh (SPDE)",40000,"excursions, diagonal",4,1,"ok",0.711
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",1,1,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"INLA",10,1,"ok",0.629
+scenario,"Spatial mesh (SPDE)",40000,"INLA",1,1,"ok",0.629
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",10,1,"ok",0.655
+scenario,"Spatial mesh (SPDE)",40000,"LMMsolver",1,1,"ok",0.627
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",10,1,"ok",0.623
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",10,1,"ok",0.286
+scenario,"Spatial mesh (SPDE)",40000,"dense inverse",1,1,"memory",NA
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",1,1,"ok",0.654
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",1,1,"ok",0.273
+scenario,"Spatial mesh (SPDE)",40000,"TMB",10,1,"ok",0.904
+scenario,"Spatial mesh (SPDE)",40000,"selinv",10,1,"ok",0.544
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",1,1,"ok",0.582
+scenario,"Spatial mesh (SPDE)",40000,"TMB",1,1,"ok",0.903
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",4,1,"ok",1.104
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",10,1,"ok",0.539
+scenario,"Spatial mesh (SPDE)",40000,"sparseinv",1,1,"ok",0.955
+scenario,"Spatial mesh (SPDE)",40000,"Matrix solve",1,1,"memory",NA
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",1,1,"ok",1.101
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",10,1,"ok",0.548
+scenario,"Spatial mesh (SPDE)",40000,"selinv",1,1,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",1,1,"ok",0.616
+scenario,"Spatial mesh (SPDE)",40000,"dense inverse",10,1,"memory",NA
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",1,2,"ok",0.654
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",1,2,"ok",1.099
+scenario,"Spatial mesh (SPDE)",40000,"INLA",10,2,"ok",0.629
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",1,2,"ok",0.616
+scenario,"Spatial mesh (SPDE)",40000,"selinv",10,2,"ok",0.547
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",1,2,"ok",0.582
+scenario,"Spatial mesh (SPDE)",40000,"INLA",1,2,"ok",0.629
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",10,2,"ok",0.547
+scenario,"Spatial mesh (SPDE)",40000,"LMMsolver",1,2,"ok",0.626
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",1,2,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"excursions, diagonal",4,2,"ok",0.733
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",10,2,"ok",0.550
+scenario,"Spatial mesh (SPDE)",40000,"TMB",10,2,"ok",0.904
+scenario,"Spatial mesh (SPDE)",40000,"TMB",1,2,"ok",0.903
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",10,2,"ok",0.620
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",10,2,"ok",0.655
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",10,2,"ok",0.287
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",4,2,"ok",1.100
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",1,2,"ok",0.272
+scenario,"Spatial mesh (SPDE)",40000,"selinv",1,2,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",10,3,"ok",0.290
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",4,3,"ok",1.099
+scenario,"Spatial mesh (SPDE)",40000,"TMB",1,3,"ok",0.903
+scenario,"Spatial mesh (SPDE)",40000,"excursions, diagonal",4,3,"ok",0.711
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",10,3,"ok",0.569
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",1,3,"ok",0.654
+scenario,"Spatial mesh (SPDE)",40000,"selinv2011",1,3,"ok",0.582
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",10,3,"ok",0.550
+scenario,"Spatial mesh (SPDE)",40000,"TMB",10,3,"ok",0.904
+scenario,"Spatial mesh (SPDE)",40000,"INLA",1,3,"ok",0.613
+scenario,"Spatial mesh (SPDE)",40000,"selinv",10,3,"ok",0.551
+scenario,"Spatial mesh (SPDE)",40000,"selinv",1,3,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"mgcv",1,3,"ok",1.099
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",10,3,"ok",0.622
+scenario,"Spatial mesh (SPDE)",40000,"TMB, diagonal",10,3,"ok",0.655
+scenario,"Spatial mesh (SPDE)",40000,"selinv, pure Rust",1,3,"ok",0.530
+scenario,"Spatial mesh (SPDE)",40000,"INLA",10,3,"ok",0.613
+scenario,"Spatial mesh (SPDE)",40000,"LMMsolver",1,3,"ok",0.626
+scenario,"Spatial mesh (SPDE)",40000,"selinv, diagonal",1,3,"ok",0.273
+scenario,"Spatial mesh (SPDE)",40000,"leftlooking",1,3,"ok",0.616
+scenario,"Space-time",12000,"selinv",10,1,"ok",0.802
+scenario,"Space-time",12000,"dense inverse",10,1,"ok",2.708
+scenario,"Space-time",12000,"selinv",1,1,"ok",0.875
+scenario,"Space-time",12000,"excursions, diagonal",4,1,"ok",0.674
+scenario,"Space-time",12000,"LMMsolver",1,1,"ok",0.864
+scenario,"Space-time",12000,"INLA",10,1,"ok",0.533
+scenario,"Space-time",12000,"selinv, pure Rust",1,1,"ok",0.761
+scenario,"Space-time",12000,"Matrix solve",1,1,"ok",3.988
+scenario,"Space-time",12000,"selinv, diagonal",1,1,"ok",0.486
+scenario,"Space-time",12000,"mgcv",1,1,"ok",0.896
+scenario,"Space-time",12000,"leftlooking",1,1,"ok",1.064
+scenario,"Space-time",12000,"selinv2011",1,1,"ok",0.949
+scenario,"Space-time",12000,"selinv, pure Rust",10,1,"ok",0.854
+scenario,"Space-time",12000,"selinv, diagonal",10,1,"ok",0.433
+scenario,"Space-time",12000,"TMB",1,1,"ok",0.883
+scenario,"Space-time",12000,"TMB, diagonal",10,1,"ok",0.649
+scenario,"Space-time",12000,"leftlooking",10,1,"ok",0.977
+scenario,"Space-time",12000,"TMB, diagonal",1,1,"ok",0.648
+scenario,"Space-time",12000,"selinv2011",10,1,"ok",0.906
+scenario,"Space-time",12000,"mgcv",4,1,"ok",0.898
+scenario,"Space-time",12000,"INLA",1,1,"ok",0.533
+scenario,"Space-time",12000,"Matrix solve",10,1,"ok",3.989
+scenario,"Space-time",12000,"excursions, diagonal",1,1,"ok",0.689
+scenario,"Space-time",12000,"sparseinv",1,1,"ok",1.433
+scenario,"Space-time",12000,"dense inverse",1,1,"ok",2.702
+scenario,"Space-time",12000,"TMB",10,1,"ok",0.885
+scenario,"Space-time",12000,"INLA",10,2,"ok",0.531
+scenario,"Space-time",12000,"leftlooking",10,2,"ok",0.977
+scenario,"Space-time",12000,"selinv",1,2,"ok",0.875
+scenario,"Space-time",12000,"selinv2011",10,2,"ok",1.239
+scenario,"Space-time",12000,"leftlooking",1,2,"ok",1.065
+scenario,"Space-time",12000,"selinv2011",1,2,"ok",0.949
+scenario,"Space-time",12000,"TMB",1,2,"ok",0.883
+scenario,"Space-time",12000,"TMB",10,2,"ok",0.885
+scenario,"Space-time",12000,"selinv, diagonal",1,2,"ok",0.486
+scenario,"Space-time",12000,"TMB, diagonal",10,2,"ok",0.648
+scenario,"Space-time",12000,"TMB, diagonal",1,2,"ok",0.648
+scenario,"Space-time",12000,"selinv",10,2,"ok",0.812
+scenario,"Space-time",12000,"INLA",1,2,"ok",0.527
+scenario,"Space-time",12000,"selinv, pure Rust",1,2,"ok",0.761
+scenario,"Space-time",12000,"selinv, diagonal",10,2,"ok",0.451
+scenario,"Space-time",12000,"selinv, pure Rust",10,2,"ok",0.833
+scenario,"Space-time",12000,"selinv2011",1,3,"ok",0.949
+scenario,"Space-time",12000,"selinv2011",10,3,"ok",1.244
+scenario,"Space-time",12000,"leftlooking",10,3,"ok",0.977
+scenario,"Space-time",12000,"TMB, diagonal",10,3,"ok",0.649
+scenario,"Space-time",12000,"selinv, pure Rust",10,3,"ok",0.828
+scenario,"Space-time",12000,"selinv",1,3,"ok",0.875
+scenario,"Space-time",12000,"selinv, pure Rust",1,3,"ok",0.761
+scenario,"Space-time",12000,"INLA",1,3,"ok",0.527
+scenario,"Space-time",12000,"selinv, diagonal",1,3,"ok",0.486
+scenario,"Space-time",12000,"selinv, diagonal",10,3,"ok",0.422
+scenario,"Space-time",12000,"INLA",10,3,"ok",0.531
+scenario,"Space-time",12000,"selinv",10,3,"ok",0.816
+scenario,"Space-time",12000,"TMB",1,3,"ok",0.881
+scenario,"Space-time",12000,"TMB, diagonal",1,3,"ok",0.648
+scenario,"Space-time",12000,"TMB",10,3,"ok",0.885
+scenario,"Space-time",12000,"leftlooking",1,3,"ok",1.065
+scenario,"3D field",27000,"Matrix solve",10,1,"memory",NA
+scenario,"3D field",27000,"excursions, diagonal",4,1,"ok",0.662
+scenario,"3D field",27000,"leftlooking",10,1,"ok",0.760
+scenario,"3D field",27000,"mgcv",4,1,"ok",1.010
+scenario,"3D field",27000,"leftlooking",1,1,"ok",0.808
+scenario,"3D field",27000,"INLA",1,1,"ok",0.555
+scenario,"3D field",27000,"TMB",1,1,"ok",0.879
+scenario,"3D field",27000,"TMB, diagonal",10,1,"ok",0.674
+scenario,"3D field",27000,"selinv2011",10,1,"ok",0.738
+scenario,"3D field",27000,"dense inverse",1,1,"memory",NA
+scenario,"3D field",27000,"selinv, pure Rust",1,1,"ok",0.609
+scenario,"3D field",27000,"selinv, diagonal",10,1,"ok",0.336
+scenario,"3D field",27000,"sparseinv",1,1,"ok",1.037
+scenario,"3D field",27000,"Matrix solve",1,1,"memory",NA
+scenario,"3D field",27000,"selinv, pure Rust",10,1,"ok",0.685
+scenario,"3D field",27000,"TMB",10,1,"ok",0.883
+scenario,"3D field",27000,"INLA",10,1,"ok",0.555
+scenario,"3D field",27000,"selinv",1,1,"ok",0.717
+scenario,"3D field",27000,"selinv2011",1,1,"ok",0.773
+scenario,"3D field",27000,"TMB, diagonal",1,1,"ok",0.673
+scenario,"3D field",27000,"selinv",10,1,"ok",0.672
+scenario,"3D field",27000,"dense inverse",10,1,"memory",NA
+scenario,"3D field",27000,"excursions, diagonal",1,1,"ok",0.662
+scenario,"3D field",27000,"selinv, diagonal",1,1,"ok",0.384
+scenario,"3D field",27000,"mgcv",1,1,"ok",1.007
+scenario,"3D field",27000,"LMMsolver",1,1,"ok",1.003
+scenario,"3D field",27000,"selinv, diagonal",1,2,"ok",0.384
+scenario,"3D field",27000,"INLA",10,2,"ok",0.555
+scenario,"3D field",27000,"selinv",10,2,"ok",0.667
+scenario,"3D field",27000,"selinv",1,2,"ok",0.718
+scenario,"3D field",27000,"selinv2011",10,2,"ok",0.736
+scenario,"3D field",27000,"selinv, pure Rust",1,2,"ok",0.609
+scenario,"3D field",27000,"selinv2011",1,2,"ok",0.773
+scenario,"3D field",27000,"LMMsolver",1,2,"ok",1.003
+scenario,"3D field",27000,"INLA",1,2,"ok",0.555
+scenario,"3D field",27000,"TMB",1,2,"ok",0.879
+scenario,"3D field",27000,"TMB, diagonal",1,2,"ok",0.673
+scenario,"3D field",27000,"leftlooking",10,2,"ok",0.776
+scenario,"3D field",27000,"leftlooking",1,2,"ok",0.808
+scenario,"3D field",27000,"TMB, diagonal",10,2,"ok",0.675
+scenario,"3D field",27000,"selinv, pure Rust",10,2,"ok",0.677
+scenario,"3D field",27000,"TMB",10,2,"ok",0.881
+scenario,"3D field",27000,"selinv, diagonal",10,2,"ok",0.376
+scenario,"3D field",27000,"selinv, diagonal",10,3,"ok",0.365
+scenario,"3D field",27000,"TMB, diagonal",1,3,"ok",0.673
+scenario,"3D field",27000,"TMB",10,3,"ok",0.882
+scenario,"3D field",27000,"INLA",1,3,"ok",0.555
+scenario,"3D field",27000,"LMMsolver",1,3,"ok",1.003
+scenario,"3D field",27000,"selinv, pure Rust",1,3,"ok",0.609
+scenario,"3D field",27000,"selinv, diagonal",1,3,"ok",0.384
+scenario,"3D field",27000,"selinv2011",10,3,"ok",0.736
+scenario,"3D field",27000,"TMB, diagonal",10,3,"ok",0.673
+scenario,"3D field",27000,"leftlooking",1,3,"ok",0.808
+scenario,"3D field",27000,"selinv2011",1,3,"ok",0.773
+scenario,"3D field",27000,"selinv, pure Rust",10,3,"ok",0.695
+scenario,"3D field",27000,"selinv",10,3,"ok",0.691
+scenario,"3D field",27000,"TMB",1,3,"ok",0.881
+scenario,"3D field",27000,"leftlooking",10,3,"ok",0.782
+scenario,"3D field",27000,"selinv",1,3,"ok",0.717
+scenario,"3D field",27000,"INLA",10,3,"ok",0.555
+scenario,"Social network",15000,"TMB, diagonal",10,1,"ok",0.579
+scenario,"Social network",15000,"sparseinv",1,1,"ok",0.651
+scenario,"Social network",15000,"excursions, diagonal",4,1,"ok",0.493
+scenario,"Social network",15000,"selinv",10,1,"ok",0.429
+scenario,"Social network",15000,"LMMsolver",1,1,"ok",0.476
+scenario,"Social network",15000,"INLA",10,1,"ok",0.628
+scenario,"Social network",15000,"TMB",1,1,"ok",0.757
+scenario,"Social network",15000,"TMB, diagonal",1,1,"ok",0.578
+scenario,"Social network",15000,"dense inverse",10,1,"ok",3.804
+scenario,"Social network",15000,"dense inverse",1,1,"ok",3.801
+scenario,"Social network",15000,"mgcv",1,1,"ok",0.652
+scenario,"Social network",15000,"leftlooking",10,1,"ok",0.579
+scenario,"Social network",15000,"selinv",1,1,"ok",0.479
+scenario,"Social network",15000,"selinv, diagonal",10,1,"ok",0.324
+scenario,"Social network",15000,"selinv, pure Rust",1,1,"ok",0.472
+scenario,"Social network",15000,"leftlooking",1,1,"ok",0.603
+scenario,"Social network",15000,"mgcv",4,1,"ok",0.653
+scenario,"Social network",15000,"selinv2011",10,1,"ok",0.453
+scenario,"Social network",15000,"TMB",10,1,"ok",0.759
+scenario,"Social network",15000,"Matrix solve",10,1,"ok",4.973
+scenario,"Social network",15000,"excursions, diagonal",1,1,"ok",0.500
+scenario,"Social network",15000,"selinv, diagonal",1,1,"ok",0.339
+scenario,"Social network",15000,"selinv, pure Rust",10,1,"ok",0.421
+scenario,"Social network",15000,"selinv2011",1,1,"ok",0.499
+scenario,"Social network",15000,"INLA",1,1,"ok",0.619
+scenario,"Social network",15000,"Matrix solve",1,1,"ok",4.973
+scenario,"Social network",15000,"selinv, diagonal",10,2,"ok",0.322
+scenario,"Social network",15000,"selinv, diagonal",1,2,"ok",0.338
+scenario,"Social network",15000,"leftlooking",1,2,"ok",0.602
+scenario,"Social network",15000,"selinv, pure Rust",10,2,"ok",0.422
+scenario,"Social network",15000,"selinv",10,2,"ok",0.434
+scenario,"Social network",15000,"TMB",1,2,"ok",0.757
+scenario,"Social network",15000,"selinv2011",1,2,"ok",0.500
+scenario,"Social network",15000,"selinv, pure Rust",1,2,"ok",0.471
+scenario,"Social network",15000,"selinv",1,2,"ok",0.479
+scenario,"Social network",15000,"excursions, diagonal",4,2,"ok",0.493
+scenario,"Social network",15000,"leftlooking",10,2,"ok",0.529
+scenario,"Social network",15000,"TMB, diagonal",10,2,"ok",0.580
+scenario,"Social network",15000,"selinv2011",10,2,"ok",0.453
+scenario,"Social network",15000,"TMB, diagonal",1,2,"ok",0.577
+scenario,"Social network",15000,"TMB",10,2,"ok",0.759
+scenario,"Social network",15000,"selinv, pure Rust",1,3,"ok",0.472
+scenario,"Social network",15000,"selinv",1,3,"ok",0.479
+scenario,"Social network",15000,"selinv",10,3,"ok",0.430
+scenario,"Social network",15000,"selinv2011",10,3,"ok",0.453
+scenario,"Social network",15000,"selinv2011",1,3,"ok",0.500
+scenario,"Social network",15000,"TMB, diagonal",10,3,"ok",0.579
+scenario,"Social network",15000,"selinv, diagonal",1,3,"ok",0.339
+scenario,"Social network",15000,"TMB, diagonal",1,3,"ok",0.578
+scenario,"Social network",15000,"TMB",10,3,"ok",0.759
+scenario,"Social network",15000,"TMB",1,3,"ok",0.758
+scenario,"Social network",15000,"selinv, diagonal",10,3,"ok",0.320
+scenario,"Social network",15000,"selinv, pure Rust",10,3,"ok",0.420
+scenario,"Social network",15000,"excursions, diagonal",4,3,"ok",0.502
+scenario,"Social network",15000,"leftlooking",10,3,"ok",0.536
+scenario,"Social network",15000,"leftlooking",1,3,"ok",0.602
+scenario,"World 1-degree cells (real)",15000,"INLA",10,1,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"leftlooking",10,1,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",1,1,"ok",0.293
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",1,1,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"TMB",1,1,"ok",0.249
+scenario,"World 1-degree cells (real)",15000,"dense inverse",1,1,"ok",3.927
+scenario,"World 1-degree cells (real)",15000,"selinv",1,1,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",1,1,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"leftlooking",1,1,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",1,1,"ok",0.177
+scenario,"World 1-degree cells (real)",15000,"mgcv",4,1,"ok",0.246
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",10,1,"ok",0.177
+scenario,"World 1-degree cells (real)",15000,"LMMsolver",1,1,"ok",0.286
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",1,1,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"selinv2011",10,1,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"selinv2011",1,1,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",4,1,"ok",0.298
+scenario,"World 1-degree cells (real)",15000,"selinv",10,1,"ok",0.195
+scenario,"World 1-degree cells (real)",15000,"INLA",1,1,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",10,1,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"dense inverse",10,1,"ok",3.930
+scenario,"World 1-degree cells (real)",15000,"TMB",10,1,"ok",0.249
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",10,1,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",10,1,"ok",0.195
+scenario,"World 1-degree cells (real)",15000,"mgcv",1,1,"ok",0.242
+scenario,"World 1-degree cells (real)",15000,"sparseinv",1,1,"ok",0.322
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",1,2,"ok",0.177
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",10,2,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",1,2,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"sparseinv",1,2,"ok",0.321
+scenario,"World 1-degree cells (real)",15000,"mgcv",1,2,"ok",0.242
+scenario,"World 1-degree cells (real)",15000,"INLA",1,2,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",4,2,"ok",0.298
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",10,2,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"selinv2011",10,2,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"selinv",1,2,"ok",0.195
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",1,2,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",1,2,"ok",0.293
+scenario,"World 1-degree cells (real)",15000,"leftlooking",10,2,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"leftlooking",1,2,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",1,2,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"TMB",1,2,"ok",0.280
+scenario,"World 1-degree cells (real)",15000,"selinv",10,2,"ok",0.195
+scenario,"World 1-degree cells (real)",15000,"INLA",10,2,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"selinv2011",1,2,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"TMB",10,2,"ok",0.250
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",10,2,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"LMMsolver",1,2,"ok",0.286
+scenario,"World 1-degree cells (real)",15000,"mgcv",4,2,"ok",0.246
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",10,2,"ok",0.177
+scenario,"World 1-degree cells (real)",15000,"leftlooking",1,3,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"selinv2011",10,3,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"sparseinv",1,3,"ok",0.322
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",1,3,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"leftlooking",10,3,"ok",0.201
+scenario,"World 1-degree cells (real)",15000,"TMB",1,3,"ok",0.280
+scenario,"World 1-degree cells (real)",15000,"LMMsolver",1,3,"ok",0.286
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",10,3,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"INLA",10,3,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"mgcv",1,3,"ok",0.242
+scenario,"World 1-degree cells (real)",15000,"selinv2011",1,3,"ok",0.189
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",4,3,"ok",0.298
+scenario,"World 1-degree cells (real)",15000,"excursions, diagonal",1,3,"ok",0.298
+scenario,"World 1-degree cells (real)",15000,"INLA",1,3,"ok",0.279
+scenario,"World 1-degree cells (real)",15000,"TMB",10,3,"ok",0.249
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",1,3,"ok",0.177
+scenario,"World 1-degree cells (real)",15000,"mgcv",4,3,"ok",0.243
+scenario,"World 1-degree cells (real)",15000,"selinv",10,3,"ok",0.195
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",1,3,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"selinv",1,3,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"Matrix solve",10,3,"ok",4.965
+scenario,"World 1-degree cells (real)",15000,"selinv, pure Rust",1,3,"ok",0.194
+scenario,"World 1-degree cells (real)",15000,"TMB, diagonal",10,3,"ok",0.230
+scenario,"World 1-degree cells (real)",15000,"selinv, diagonal",10,3,"ok",0.177
+large,"Irregular mesh",140000,"selinv",10,1,"ok",1.829
+large,"Irregular mesh",140000,"TMB, diagonal",10,1,"ok",1.433
+large,"Irregular mesh",140000,"selinv, pure Rust",1,1,"ok",1.752
+large,"Irregular mesh",140000,"selinv2011",1,1,"ok",1.858
+large,"Irregular mesh",140000,"TMB, diagonal",1,1,"ok",1.427
+large,"Irregular mesh",140000,"excursions, diagonal",1,1,"ok",2.032
+large,"Irregular mesh",140000,"leftlooking",1,1,"ok",2.167
+large,"Irregular mesh",140000,"TMB",10,1,"ok",2.959
+large,"Irregular mesh",140000,"excursions, diagonal",4,1,"ok",2.032
+large,"Irregular mesh",140000,"mgcv",4,1,"ok",3.102
+large,"Irregular mesh",140000,"INLA",10,1,"ok",2.282
+large,"Irregular mesh",140000,"leftlooking",10,1,"ok",2.185
+large,"Irregular mesh",140000,"selinv2011",10,1,"ok",1.872
+large,"Irregular mesh",140000,"INLA",1,1,"ok",2.226
+large,"Irregular mesh",140000,"selinv, diagonal",1,1,"ok",0.600
+large,"Irregular mesh",140000,"selinv, diagonal",10,1,"ok",0.703
+large,"Irregular mesh",140000,"selinv",1,1,"ok",1.750
+large,"Irregular mesh",140000,"mgcv",1,1,"ok",3.100
+large,"Irregular mesh",140000,"selinv, pure Rust",10,1,"ok",1.848
+large,"Irregular mesh",140000,"TMB",1,1,"ok",2.955
+large,"Irregular mesh",140000,"LMMsolver",1,1,"ok",1.341
+large,"Irregular mesh",140000,"TMB, diagonal",10,2,"ok",1.433
+large,"Irregular mesh",140000,"selinv, pure Rust",10,2,"ok",1.840
+large,"Irregular mesh",140000,"selinv, diagonal",10,2,"ok",0.722
+large,"Irregular mesh",140000,"selinv, diagonal",1,2,"ok",0.600
+large,"Irregular mesh",140000,"leftlooking",10,2,"ok",2.178
+large,"Irregular mesh",140000,"leftlooking",1,2,"ok",2.167
+large,"Irregular mesh",140000,"selinv2011",10,2,"ok",1.869
+large,"Irregular mesh",140000,"selinv",10,2,"ok",1.845
+large,"Irregular mesh",140000,"selinv",1,2,"ok",1.750
+large,"Irregular mesh",140000,"TMB",10,2,"ok",2.959
+large,"Irregular mesh",140000,"TMB",1,2,"ok",2.955
+large,"Irregular mesh",140000,"selinv, pure Rust",1,2,"ok",1.752
+large,"Irregular mesh",140000,"selinv2011",1,2,"ok",1.855
+large,"Irregular mesh",140000,"TMB, diagonal",1,2,"ok",1.430
+large,"Irregular mesh",140000,"selinv, pure Rust",1,3,"ok",1.752
+large,"Irregular mesh",140000,"selinv2011",10,3,"ok",1.873
+large,"Irregular mesh",140000,"selinv2011",1,3,"ok",1.855
+large,"Irregular mesh",140000,"selinv",1,3,"ok",1.750
+large,"Irregular mesh",140000,"selinv, diagonal",1,3,"ok",0.600
+large,"Irregular mesh",140000,"selinv, pure Rust",10,3,"ok",1.843
+large,"Irregular mesh",140000,"TMB",10,3,"ok",2.957
+large,"Irregular mesh",140000,"leftlooking",1,3,"ok",2.167
+large,"Irregular mesh",140000,"selinv, diagonal",10,3,"ok",0.712
+large,"Irregular mesh",140000,"selinv",10,3,"ok",1.833
+large,"Irregular mesh",140000,"TMB, diagonal",1,3,"ok",1.429
+large,"Irregular mesh",140000,"leftlooking",10,3,"ok",2.184
+large,"Irregular mesh",140000,"TMB, diagonal",10,3,"ok",1.433
+large,"Irregular mesh",140000,"TMB",1,3,"ok",2.955
+large,"Crossed effects",100000,"INLA",10,1,"ok",3.518
+large,"Crossed effects",100000,"selinv, diagonal",1,1,"ok",0.901
+large,"Crossed effects",100000,"LMMsolver",1,1,"timeout",0.978
+large,"Crossed effects",100000,"TMB",10,1,"ok",2.107
+large,"Crossed effects",100000,"selinv",1,1,"ok",1.528
+large,"Crossed effects",100000,"selinv2011",1,1,"ok",1.628
+large,"Crossed effects",100000,"leftlooking",1,1,"ok",1.982
+large,"Crossed effects",100000,"leftlooking",10,1,"ok",2.153
+large,"Crossed effects",100000,"mgcv",4,1,"ok",3.095
+large,"Crossed effects",100000,"selinv2011",10,1,"ok",1.581
+large,"Crossed effects",100000,"selinv, pure Rust",10,1,"ok",1.445
+large,"Crossed effects",100000,"excursions, diagonal",1,1,"ok",1.725
+large,"Crossed effects",100000,"selinv, diagonal",10,1,"ok",0.750
+large,"Crossed effects",100000,"TMB, diagonal",1,1,"ok",1.358
+large,"Crossed effects",100000,"INLA",1,1,"ok",3.533
+large,"Crossed effects",100000,"TMB",1,1,"ok",2.107
+large,"Crossed effects",100000,"excursions, diagonal",4,1,"ok",1.717
+large,"Crossed effects",100000,"selinv, pure Rust",1,1,"ok",1.081
+large,"Crossed effects",100000,"mgcv",1,1,"ok",3.093
+large,"Crossed effects",100000,"selinv",10,1,"ok",1.457
+large,"Crossed effects",100000,"TMB, diagonal",10,1,"ok",1.361
+large,"Crossed effects",100000,"selinv, diagonal",10,2,"ok",0.758
+large,"Crossed effects",100000,"leftlooking",1,2,"ok",1.983
+large,"Crossed effects",100000,"selinv",10,2,"ok",1.446
+large,"Crossed effects",100000,"selinv, pure Rust",10,2,"ok",1.445
+large,"Crossed effects",100000,"selinv",1,2,"ok",1.528
+large,"Crossed effects",100000,"selinv, diagonal",1,2,"ok",0.901
+large,"Crossed effects",100000,"leftlooking",10,2,"ok",2.075
+large,"Crossed effects",100000,"selinv",1,3,"ok",1.528
+large,"Crossed effects",100000,"leftlooking",1,3,"ok",1.982
+large,"Crossed effects",100000,"leftlooking",10,3,"ok",2.295
+large,"Crossed effects",100000,"selinv, diagonal",10,3,"ok",0.747
+large,"Crossed effects",100000,"selinv, diagonal",1,3,"ok",0.901
+large,"Crossed effects",100000,"selinv, pure Rust",10,3,"ok",1.451
+large,"Crossed effects",100000,"selinv",10,3,"ok",1.452
+large,"Chain + 1 dense row",1000000,"selinv2011",1,1,"ok",0.919
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",10,1,"ok",1.210
+large,"Chain + 1 dense row",1000000,"excursions, diagonal",4,1,"timeout",0.846
+large,"Chain + 1 dense row",1000000,"TMB",10,1,"ok",1.890
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",1,1,"ok",0.769
+large,"Chain + 1 dense row",1000000,"excursions, diagonal",1,1,"timeout",0.845
+large,"Chain + 1 dense row",1000000,"mgcv",4,1,"ok",1.067
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",1,1,"ok",1.209
+large,"Chain + 1 dense row",1000000,"selinv2011",10,1,"ok",0.919
+large,"Chain + 1 dense row",1000000,"LMMsolver",1,1,"timeout",1.122
+large,"Chain + 1 dense row",1000000,"TMB",1,1,"ok",1.890
+large,"Chain + 1 dense row",1000000,"leftlooking",1,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"mgcv",1,1,"ok",1.067
+large,"Chain + 1 dense row",1000000,"leftlooking",10,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv",10,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",10,1,"ok",0.769
+large,"Chain + 1 dense row",1000000,"INLA",10,1,"ok",4.390
+large,"Chain + 1 dense row",1000000,"selinv",1,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",10,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"INLA",1,1,"ok",4.390
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",1,1,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv2011",10,2,"ok",0.919
+large,"Chain + 1 dense row",1000000,"selinv2011",1,2,"ok",0.919
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",1,2,"ok",1.205
+large,"Chain + 1 dense row",1000000,"TMB",10,2,"ok",1.882
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",1,2,"ok",0.769
+large,"Chain + 1 dense row",1000000,"leftlooking",10,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",1,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"mgcv",1,2,"ok",0.986
+large,"Chain + 1 dense row",1000000,"selinv",10,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",10,2,"ok",1.205
+large,"Chain + 1 dense row",1000000,"selinv",1,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"mgcv",4,2,"ok",1.011
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",10,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"leftlooking",1,2,"ok",0.944
+large,"Chain + 1 dense row",1000000,"TMB",1,2,"ok",1.882
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",10,2,"ok",0.769
+large,"Chain + 1 dense row",1000000,"mgcv",1,3,"ok",0.986
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",1,3,"ok",0.769
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",1,3,"ok",1.205
+large,"Chain + 1 dense row",1000000,"selinv, diagonal",10,3,"ok",0.769
+large,"Chain + 1 dense row",1000000,"selinv2011",10,3,"ok",0.919
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",10,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"leftlooking",10,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"TMB, diagonal",10,3,"ok",1.205
+large,"Chain + 1 dense row",1000000,"leftlooking",1,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"TMB",1,3,"ok",1.882
+large,"Chain + 1 dense row",1000000,"selinv2011",1,3,"ok",0.919
+large,"Chain + 1 dense row",1000000,"selinv",1,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"selinv, pure Rust",1,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"mgcv",4,3,"ok",1.011
+large,"Chain + 1 dense row",1000000,"selinv",10,3,"ok",0.944
+large,"Chain + 1 dense row",1000000,"TMB",10,3,"ok",1.882
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",1,1,"ok",2.912
+large,"2D grid + 10 dense rows",1000000,"mgcv",4,1,"ok",6.648
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",10,1,"ok",3.141
+large,"2D grid + 10 dense rows",1000000,"TMB",10,1,"ok",7.061
+large,"2D grid + 10 dense rows",1000000,"INLA",10,1,"ok",6.523
+large,"2D grid + 10 dense rows",1000000,"selinv2011",10,1,"ok",5.255
+large,"2D grid + 10 dense rows",1000000,"selinv, pure Rust",10,1,"ok",7.386
+large,"2D grid + 10 dense rows",1000000,"selinv",1,1,"ok",5.915
+large,"2D grid + 10 dense rows",1000000,"selinv2011",1,1,"ok",4.216
+large,"2D grid + 10 dense rows",1000000,"excursions, diagonal",1,1,"timeout",0.002
+large,"2D grid + 10 dense rows",1000000,"TMB, diagonal",10,1,"ok",4.208
+large,"2D grid + 10 dense rows",1000000,"INLA",1,1,"ok",6.113
+large,"2D grid + 10 dense rows",1000000,"excursions, diagonal",4,1,"timeout",0.002
+large,"2D grid + 10 dense rows",1000000,"selinv, pure Rust",1,1,"ok",5.887
+large,"2D grid + 10 dense rows",1000000,"LMMsolver",1,1,"timeout",0.002
+large,"2D grid + 10 dense rows",1000000,"leftlooking",1,1,"ok",6.041
+large,"2D grid + 10 dense rows",1000000,"TMB, diagonal",1,1,"ok",4.205
+large,"2D grid + 10 dense rows",1000000,"TMB",1,1,"ok",7.056
+large,"2D grid + 10 dense rows",1000000,"leftlooking",10,1,"ok",5.182
+large,"2D grid + 10 dense rows",1000000,"selinv",10,1,"ok",7.342
+large,"2D grid + 10 dense rows",1000000,"mgcv",1,1,"ok",7.873
+large,"2D grid + 10 dense rows",1000000,"selinv2011",10,2,"ok",5.259
+large,"2D grid + 10 dense rows",1000000,"selinv",10,2,"ok",7.361
+large,"2D grid + 10 dense rows",1000000,"selinv, pure Rust",10,2,"ok",7.419
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",1,2,"ok",2.913
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",10,2,"ok",3.131
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",10,3,"ok",3.112
+large,"2D grid + 10 dense rows",1000000,"selinv, pure Rust",10,3,"ok",7.231
+large,"2D grid + 10 dense rows",1000000,"selinv, diagonal",1,3,"ok",2.912
+large,"2D grid + 10 dense rows",1000000,"selinv",10,3,"ok",7.347
+large,"2D grid + 10 dense rows",1000000,"selinv2011",10,3,"ok",5.256
+large,"Random graph, 3 per row",100000,"selinv, pure Rust",1,1,"ok",1.091
+large,"Random graph, 3 per row",100000,"selinv",1,1,"ok",1.709
+large,"Random graph, 3 per row",100000,"excursions, diagonal",4,1,"ok",1.461
+large,"Random graph, 3 per row",100000,"selinv, diagonal",10,1,"ok",0.986
+large,"Random graph, 3 per row",100000,"LMMsolver",1,1,"ok",1.577
+large,"Random graph, 3 per row",100000,"mgcv",4,1,"ok",2.736
+large,"Random graph, 3 per row",100000,"TMB, diagonal",10,1,"ok",1.744
+large,"Random graph, 3 per row",100000,"selinv, pure Rust",10,1,"ok",1.725
+large,"Random graph, 3 per row",100000,"INLA",10,1,"ok",5.072
+large,"Random graph, 3 per row",100000,"TMB",1,1,"ok",2.640
+large,"Random graph, 3 per row",100000,"selinv, diagonal",1,1,"ok",1.149
+large,"Random graph, 3 per row",100000,"selinv2011",10,1,"ok",1.580
+large,"Random graph, 3 per row",100000,"selinv",10,1,"ok",1.734
+large,"Random graph, 3 per row",100000,"excursions, diagonal",1,1,"ok",1.460
+large,"Random graph, 3 per row",100000,"mgcv",1,1,"ok",2.737
+large,"Random graph, 3 per row",100000,"leftlooking",1,1,"ok",2.046
+large,"Random graph, 3 per row",100000,"leftlooking",10,1,"ok",2.239
+large,"Random graph, 3 per row",100000,"TMB, diagonal",1,1,"ok",1.740
+large,"Random graph, 3 per row",100000,"INLA",1,1,"ok",5.074
+large,"Random graph, 3 per row",100000,"TMB",10,1,"ok",2.643
+large,"Random graph, 3 per row",100000,"selinv2011",1,1,"ok",1.546
+large,"Random graph, 3 per row",100000,"leftlooking",10,2,"ok",2.376
+large,"Random graph, 3 per row",100000,"selinv",1,2,"ok",1.708
+large,"Random graph, 3 per row",100000,"TMB",10,2,"ok",2.643
+large,"Random graph, 3 per row",100000,"TMB, diagonal",1,2,"ok",1.737
+large,"Random graph, 3 per row",100000,"selinv, diagonal",10,2,"ok",0.987
+large,"Random graph, 3 per row",100000,"selinv",10,2,"ok",1.735
+large,"Random graph, 3 per row",100000,"TMB",1,2,"ok",2.639
+large,"Random graph, 3 per row",100000,"leftlooking",1,2,"ok",2.045
+large,"Random graph, 3 per row",100000,"TMB, diagonal",10,2,"ok",1.744
+large,"Random graph, 3 per row",100000,"selinv, pure Rust",10,2,"ok",1.731
+large,"Random graph, 3 per row",100000,"selinv, diagonal",1,2,"ok",1.149
+large,"Random graph, 3 per row",100000,"TMB, diagonal",1,3,"ok",1.740
+large,"Random graph, 3 per row",100000,"selinv, diagonal",1,3,"ok",1.149
+large,"Random graph, 3 per row",100000,"selinv",10,3,"ok",1.735
+large,"Random graph, 3 per row",100000,"leftlooking",1,3,"ok",2.045
+large,"Random graph, 3 per row",100000,"selinv, pure Rust",10,3,"ok",1.727
+large,"Random graph, 3 per row",100000,"TMB",10,3,"ok",2.643
+large,"Random graph, 3 per row",100000,"selinv",1,3,"ok",1.708
+large,"Random graph, 3 per row",100000,"TMB",1,3,"ok",2.639
+large,"Random graph, 3 per row",100000,"TMB, diagonal",10,3,"ok",1.744
+large,"Random graph, 3 per row",100000,"leftlooking",10,3,"ok",2.404
+large,"Random graph, 3 per row",100000,"selinv, diagonal",10,3,"ok",0.987
+large,"Random graph, 4 per row",100000,"selinv, pure Rust",10,1,"ok",7.596
+large,"Random graph, 4 per row",100000,"selinv",1,1,"ok",7.228
+large,"Random graph, 4 per row",100000,"leftlooking",1,1,"ok",7.711
+large,"Random graph, 4 per row",100000,"TMB",1,1,"ok",8.144
+large,"Random graph, 4 per row",100000,"selinv, pure Rust",1,1,"ok",7.205
+large,"Random graph, 4 per row",100000,"LMMsolver",1,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"selinv2011",10,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"selinv",10,1,"ok",8.213
+large,"Random graph, 4 per row",100000,"leftlooking",10,1,"ok",9.483
+large,"Random graph, 4 per row",100000,"selinv2011",1,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"selinv, diagonal",1,1,"ok",4.070
+large,"Random graph, 4 per row",100000,"selinv, diagonal",10,1,"ok",4.665
+large,"Random graph, 4 per row",100000,"mgcv",4,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"TMB, diagonal",1,1,"ok",7.329
+large,"Random graph, 4 per row",100000,"TMB",10,1,"ok",10.636
+large,"Random graph, 4 per row",100000,"INLA",10,1,"timeout",0.290
+large,"Random graph, 4 per row",100000,"mgcv",1,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"TMB, diagonal",10,1,"ok",7.336
+large,"Random graph, 4 per row",100000,"INLA",1,1,"timeout",0.290
+large,"Random graph, 4 per row",100000,"excursions, diagonal",4,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"excursions, diagonal",1,1,"timeout",0.002
+size,"AR(1) chain",100,"excursions, diagonal",1,1,"ok",0.271
+size,"AR(1) chain",100,"selinv, diagonal",1,1,"ok",0.177
+size,"AR(1) chain",100,"dense inverse",1,1,"ok",0.173
+size,"AR(1) chain",100,"selinv2011",1,1,"ok",0.176
+size,"AR(1) chain",100,"INLA",1,1,"ok",0.271
+size,"AR(1) chain",100,"TMB",1,1,"ok",0.182
+size,"AR(1) chain",100,"mgcv",1,1,"ok",0.186
+size,"AR(1) chain",100,"TMB, diagonal",1,1,"ok",0.178
+size,"AR(1) chain",100,"selinv",1,1,"ok",0.177
+size,"AR(1) chain",100,"Matrix solve",1,1,"ok",0.177
+size,"AR(1) chain",100,"selinv, pure Rust",1,1,"ok",0.178
+size,"AR(1) chain",100,"sparseinv",1,1,"ok",0.254
+size,"AR(1) chain",100,"LMMsolver",1,1,"ok",0.252
+size,"AR(1) chain",100,"leftlooking",1,1,"ok",0.178
+size,"AR(1) chain",100,"selinv2011",1,2,"ok",0.176
+size,"AR(1) chain",100,"excursions, diagonal",1,2,"ok",0.271
+size,"AR(1) chain",100,"selinv, pure Rust",1,2,"ok",0.178
+size,"AR(1) chain",100,"INLA",1,2,"ok",0.271
+size,"AR(1) chain",100,"mgcv",1,2,"ok",0.186
+size,"AR(1) chain",100,"selinv",1,2,"ok",0.177
+size,"AR(1) chain",100,"sparseinv",1,2,"ok",0.254
+size,"AR(1) chain",100,"Matrix solve",1,2,"ok",0.177
+size,"AR(1) chain",100,"dense inverse",1,2,"ok",0.173
+size,"AR(1) chain",100,"leftlooking",1,2,"ok",0.176
+size,"AR(1) chain",100,"LMMsolver",1,2,"ok",0.252
+size,"AR(1) chain",100,"selinv, diagonal",1,2,"ok",0.176
+size,"AR(1) chain",100,"TMB",1,2,"ok",0.181
+size,"AR(1) chain",100,"TMB, diagonal",1,2,"ok",0.178
+size,"AR(1) chain",100,"mgcv",1,3,"ok",0.186
+size,"AR(1) chain",100,"Matrix solve",1,3,"ok",0.176
+size,"AR(1) chain",100,"sparseinv",1,3,"ok",0.253
+size,"AR(1) chain",100,"selinv2011",1,3,"ok",0.176
+size,"AR(1) chain",100,"TMB, diagonal",1,3,"ok",0.177
+size,"AR(1) chain",100,"dense inverse",1,3,"ok",0.173
+size,"AR(1) chain",100,"TMB",1,3,"ok",0.181
+size,"AR(1) chain",100,"selinv, diagonal",1,3,"ok",0.176
+size,"AR(1) chain",100,"selinv, pure Rust",1,3,"ok",0.176
+size,"AR(1) chain",100,"leftlooking",1,3,"ok",0.177
+size,"AR(1) chain",100,"excursions, diagonal",1,3,"ok",0.271
+size,"AR(1) chain",100,"LMMsolver",1,3,"ok",0.252
+size,"AR(1) chain",100,"selinv",1,3,"ok",0.177
+size,"AR(1) chain",100,"INLA",1,3,"ok",0.270
+size,"nested effects",100,"mgcv",1,1,"ok",0.186
+size,"nested effects",100,"selinv, diagonal",1,1,"ok",0.176
+size,"nested effects",100,"dense inverse",1,1,"ok",0.173
+size,"nested effects",100,"excursions, diagonal",1,1,"ok",0.271
+size,"nested effects",100,"TMB",1,1,"ok",0.181
+size,"nested effects",100,"LMMsolver",1,1,"ok",0.254
+size,"nested effects",100,"INLA",1,1,"ok",0.271
+size,"nested effects",100,"selinv",1,1,"ok",0.176
+size,"nested effects",100,"Matrix solve",1,1,"ok",0.177
+size,"nested effects",100,"sparseinv",1,1,"ok",0.255
+size,"nested effects",100,"TMB, diagonal",1,1,"ok",0.178
+size,"nested effects",100,"selinv, pure Rust",1,1,"ok",0.176
+size,"nested effects",100,"selinv2011",1,1,"ok",0.175
+size,"nested effects",100,"leftlooking",1,1,"ok",0.176
+size,"nested effects",100,"mgcv",1,2,"ok",0.186
+size,"nested effects",100,"leftlooking",1,2,"ok",0.175
+size,"nested effects",100,"sparseinv",1,2,"ok",0.255
+size,"nested effects",100,"Matrix solve",1,2,"ok",0.176
+size,"nested effects",100,"dense inverse",1,2,"ok",0.173
+size,"nested effects",100,"excursions, diagonal",1,2,"ok",0.272
+size,"nested effects",100,"selinv, pure Rust",1,2,"ok",0.176
+size,"nested effects",100,"selinv2011",1,2,"ok",0.175
+size,"nested effects",100,"LMMsolver",1,2,"ok",0.254
+size,"nested effects",100,"TMB",1,2,"ok",0.181
+size,"nested effects",100,"selinv",1,2,"ok",0.177
+size,"nested effects",100,"TMB, diagonal",1,2,"ok",0.178
+size,"nested effects",100,"selinv, diagonal",1,2,"ok",0.177
+size,"nested effects",100,"INLA",1,2,"ok",0.271
+size,"nested effects",100,"selinv, diagonal",1,3,"ok",0.176
+size,"nested effects",100,"INLA",1,3,"ok",0.271
+size,"nested effects",100,"Matrix solve",1,3,"ok",0.177
+size,"nested effects",100,"TMB, diagonal",1,3,"ok",0.178
+size,"nested effects",100,"selinv2011",1,3,"ok",0.176
+size,"nested effects",100,"selinv, pure Rust",1,3,"ok",0.177
+size,"nested effects",100,"leftlooking",1,3,"ok",0.176
+size,"nested effects",100,"TMB",1,3,"ok",0.179
+size,"nested effects",100,"excursions, diagonal",1,3,"ok",0.271
+size,"nested effects",100,"mgcv",1,3,"ok",0.186
+size,"nested effects",100,"dense inverse",1,3,"ok",0.173
+size,"nested effects",100,"selinv",1,3,"ok",0.178
+size,"nested effects",100,"sparseinv",1,3,"ok",0.255
+size,"nested effects",100,"LMMsolver",1,3,"ok",0.254
+size,"2D grid",100,"TMB, diagonal",1,1,"ok",0.176
+size,"2D grid",100,"selinv2011",1,1,"ok",0.173
+size,"2D grid",100,"TMB",1,1,"ok",0.179
+size,"2D grid",100,"mgcv",1,1,"ok",0.187
+size,"2D grid",100,"dense inverse",1,1,"ok",0.173
+size,"2D grid",100,"LMMsolver",1,1,"ok",0.253
+size,"2D grid",100,"selinv, pure Rust",1,1,"ok",0.175
+size,"2D grid",100,"selinv",1,1,"ok",0.174
+size,"2D grid",100,"INLA",1,1,"ok",0.271
+size,"2D grid",100,"excursions, diagonal",1,1,"ok",0.271
+size,"2D grid",100,"leftlooking",1,1,"ok",0.175
+size,"2D grid",100,"selinv, diagonal",1,1,"ok",0.174
+size,"2D grid",100,"Matrix solve",1,1,"ok",0.175
+size,"2D grid",100,"sparseinv",1,1,"ok",0.255
+size,"2D grid",100,"mgcv",1,2,"ok",0.187
+size,"2D grid",100,"sparseinv",1,2,"ok",0.255
+size,"2D grid",100,"excursions, diagonal",1,2,"ok",0.271
+size,"2D grid",100,"leftlooking",1,2,"ok",0.174
+size,"2D grid",100,"LMMsolver",1,2,"ok",0.253
+size,"2D grid",100,"selinv2011",1,2,"ok",0.173
+size,"2D grid",100,"selinv, diagonal",1,2,"ok",0.175
+size,"2D grid",100,"Matrix solve",1,2,"ok",0.174
+size,"2D grid",100,"selinv, pure Rust",1,2,"ok",0.176
+size,"2D grid",100,"selinv",1,2,"ok",0.174
+size,"2D grid",100,"INLA",1,2,"ok",0.271
+size,"2D grid",100,"TMB",1,2,"ok",0.179
+size,"2D grid",100,"TMB, diagonal",1,2,"ok",0.177
+size,"2D grid",100,"dense inverse",1,2,"ok",0.173
+size,"2D grid",100,"selinv, pure Rust",1,3,"ok",0.175
+size,"2D grid",100,"TMB, diagonal",1,3,"ok",0.176
+size,"2D grid",100,"leftlooking",1,3,"ok",0.175
+size,"2D grid",100,"Matrix solve",1,3,"ok",0.176
+size,"2D grid",100,"selinv, diagonal",1,3,"ok",0.174
+size,"2D grid",100,"TMB",1,3,"ok",0.179
+size,"2D grid",100,"LMMsolver",1,3,"ok",0.253
+size,"2D grid",100,"selinv",1,3,"ok",0.175
+size,"2D grid",100,"sparseinv",1,3,"ok",0.255
+size,"2D grid",100,"selinv2011",1,3,"ok",0.173
+size,"2D grid",100,"excursions, diagonal",1,3,"ok",0.271
+size,"2D grid",100,"mgcv",1,3,"ok",0.187
+size,"2D grid",100,"INLA",1,3,"ok",0.271
+size,"2D grid",100,"dense inverse",1,3,"ok",0.172
+size,"2D SPDE",100,"selinv",1,1,"ok",0.175
+size,"2D SPDE",100,"mgcv",1,1,"ok",0.188
+size,"2D SPDE",100,"dense inverse",1,1,"ok",0.173
+size,"2D SPDE",100,"excursions, diagonal",1,1,"ok",0.272
+size,"2D SPDE",100,"Matrix solve",1,1,"ok",0.174
+size,"2D SPDE",100,"TMB",1,1,"ok",0.181
+size,"2D SPDE",100,"TMB, diagonal",1,1,"ok",0.177
+size,"2D SPDE",100,"leftlooking",1,1,"ok",0.174
+size,"2D SPDE",100,"LMMsolver",1,1,"ok",0.256
+size,"2D SPDE",100,"selinv, pure Rust",1,1,"ok",0.175
+size,"2D SPDE",100,"sparseinv",1,1,"ok",0.257
+size,"2D SPDE",100,"INLA",1,1,"ok",0.271
+size,"2D SPDE",100,"selinv, diagonal",1,1,"ok",0.173
+size,"2D SPDE",100,"selinv2011",1,1,"ok",0.174
+size,"2D SPDE",100,"leftlooking",1,2,"ok",0.174
+size,"2D SPDE",100,"TMB, diagonal",1,2,"ok",0.177
+size,"2D SPDE",100,"Matrix solve",1,2,"ok",0.174
+size,"2D SPDE",100,"selinv, pure Rust",1,2,"ok",0.175
+size,"2D SPDE",100,"LMMsolver",1,2,"ok",0.256
+size,"2D SPDE",100,"selinv",1,2,"ok",0.174
+size,"2D SPDE",100,"INLA",1,2,"ok",0.271
+size,"2D SPDE",100,"excursions, diagonal",1,2,"ok",0.272
+size,"2D SPDE",100,"selinv, diagonal",1,2,"ok",0.174
+size,"2D SPDE",100,"dense inverse",1,2,"ok",0.173
+size,"2D SPDE",100,"selinv2011",1,2,"ok",0.173
+size,"2D SPDE",100,"sparseinv",1,2,"ok",0.257
+size,"2D SPDE",100,"TMB",1,2,"ok",0.180
+size,"2D SPDE",100,"mgcv",1,2,"ok",0.188
+size,"2D SPDE",100,"selinv",1,3,"ok",0.174
+size,"2D SPDE",100,"dense inverse",1,3,"ok",0.173
+size,"2D SPDE",100,"selinv2011",1,3,"ok",0.173
+size,"2D SPDE",100,"LMMsolver",1,3,"ok",0.256
+size,"2D SPDE",100,"sparseinv",1,3,"ok",0.258
+size,"2D SPDE",100,"excursions, diagonal",1,3,"ok",0.272
+size,"2D SPDE",100,"TMB",1,3,"ok",0.181
+size,"2D SPDE",100,"TMB, diagonal",1,3,"ok",0.177
+size,"2D SPDE",100,"selinv, diagonal",1,3,"ok",0.174
+size,"2D SPDE",100,"selinv, pure Rust",1,3,"ok",0.175
+size,"2D SPDE",100,"Matrix solve",1,3,"ok",0.175
+size,"2D SPDE",100,"leftlooking",1,3,"ok",0.174
+size,"2D SPDE",100,"INLA",1,3,"ok",0.271
+size,"2D SPDE",100,"mgcv",1,3,"ok",0.188
+size,"3D grid",100,"Matrix solve",1,1,"ok",0.174
+size,"3D grid",100,"selinv2011",1,1,"ok",0.173
+size,"3D grid",100,"excursions, diagonal",1,1,"ok",0.273
+size,"3D grid",100,"TMB",1,1,"ok",0.180
+size,"3D grid",100,"selinv, diagonal",1,1,"ok",0.173
+size,"3D grid",100,"leftlooking",1,1,"ok",0.174
+size,"3D grid",100,"mgcv",1,1,"ok",0.188
+size,"3D grid",100,"TMB, diagonal",1,1,"ok",0.177
+size,"3D grid",100,"LMMsolver",1,1,"ok",0.255
+size,"3D grid",100,"INLA",1,1,"ok",0.270
+size,"3D grid",100,"sparseinv",1,1,"ok",0.257
+size,"3D grid",100,"selinv, pure Rust",1,1,"ok",0.174
+size,"3D grid",100,"dense inverse",1,1,"ok",0.173
+size,"3D grid",100,"selinv",1,1,"ok",0.175
+size,"3D grid",100,"selinv",1,2,"ok",0.175
+size,"3D grid",100,"selinv2011",1,2,"ok",0.173
+size,"3D grid",100,"TMB",1,2,"ok",0.181
+size,"3D grid",100,"excursions, diagonal",1,2,"ok",0.272
+size,"3D grid",100,"dense inverse",1,2,"ok",0.173
+size,"3D grid",100,"INLA",1,2,"ok",0.271
+size,"3D grid",100,"TMB, diagonal",1,2,"ok",0.177
+size,"3D grid",100,"selinv, pure Rust",1,2,"ok",0.174
+size,"3D grid",100,"mgcv",1,2,"ok",0.188
+size,"3D grid",100,"selinv, diagonal",1,2,"ok",0.174
+size,"3D grid",100,"sparseinv",1,2,"ok",0.257
+size,"3D grid",100,"Matrix solve",1,2,"ok",0.175
+size,"3D grid",100,"LMMsolver",1,2,"ok",0.255
+size,"3D grid",100,"leftlooking",1,2,"ok",0.174
+size,"3D grid",100,"INLA",1,3,"ok",0.271
+size,"3D grid",100,"mgcv",1,3,"ok",0.188
+size,"3D grid",100,"selinv, diagonal",1,3,"ok",0.173
+size,"3D grid",100,"selinv",1,3,"ok",0.174
+size,"3D grid",100,"selinv2011",1,3,"ok",0.173
+size,"3D grid",100,"TMB",1,3,"ok",0.180
+size,"3D grid",100,"Matrix solve",1,3,"ok",0.174
+size,"3D grid",100,"TMB, diagonal",1,3,"ok",0.177
+size,"3D grid",100,"sparseinv",1,3,"ok",0.258
+size,"3D grid",100,"excursions, diagonal",1,3,"ok",0.272
+size,"3D grid",100,"dense inverse",1,3,"ok",0.173
+size,"3D grid",100,"selinv, pure Rust",1,3,"ok",0.174
+size,"3D grid",100,"leftlooking",1,3,"ok",0.174
+size,"3D grid",100,"LMMsolver",1,3,"ok",0.255
+size,"AR(1) chain",1000,"mgcv",1,1,"ok",0.191
+size,"AR(1) chain",1000,"excursions, diagonal",1,1,"ok",0.277
+size,"AR(1) chain",1000,"LMMsolver",1,1,"ok",0.262
+size,"AR(1) chain",1000,"selinv2011",1,1,"ok",0.175
+size,"AR(1) chain",1000,"INLA",1,1,"ok",0.271
+size,"AR(1) chain",1000,"TMB",1,1,"ok",0.191
+size,"AR(1) chain",1000,"dense inverse",1,1,"ok",0.234
+size,"AR(1) chain",1000,"leftlooking",1,1,"ok",0.175
+size,"AR(1) chain",1000,"Matrix solve",1,1,"ok",0.237
+size,"AR(1) chain",1000,"selinv, pure Rust",1,1,"ok",0.175
+size,"AR(1) chain",1000,"selinv",1,1,"ok",0.175
+size,"AR(1) chain",1000,"sparseinv",1,1,"ok",0.261
+size,"AR(1) chain",1000,"selinv, diagonal",1,1,"ok",0.175
+size,"AR(1) chain",1000,"TMB, diagonal",1,1,"ok",0.178
+size,"AR(1) chain",1000,"Matrix solve",1,2,"ok",0.237
+size,"AR(1) chain",1000,"LMMsolver",1,2,"ok",0.263
+size,"AR(1) chain",1000,"leftlooking",1,2,"ok",0.175
+size,"AR(1) chain",1000,"excursions, diagonal",1,2,"ok",0.275
+size,"AR(1) chain",1000,"dense inverse",1,2,"ok",0.234
+size,"AR(1) chain",1000,"mgcv",1,2,"ok",0.190
+size,"AR(1) chain",1000,"selinv",1,2,"ok",0.175
+size,"AR(1) chain",1000,"selinv2011",1,2,"ok",0.175
+size,"AR(1) chain",1000,"sparseinv",1,2,"ok",0.261
+size,"AR(1) chain",1000,"selinv, diagonal",1,2,"ok",0.175
+size,"AR(1) chain",1000,"TMB, diagonal",1,2,"ok",0.178
+size,"AR(1) chain",1000,"selinv, pure Rust",1,2,"ok",0.176
+size,"AR(1) chain",1000,"TMB",1,2,"ok",0.191
+size,"AR(1) chain",1000,"INLA",1,2,"ok",0.271
+size,"AR(1) chain",1000,"leftlooking",1,3,"ok",0.175
+size,"AR(1) chain",1000,"mgcv",1,3,"ok",0.191
+size,"AR(1) chain",1000,"TMB, diagonal",1,3,"ok",0.178
+size,"AR(1) chain",1000,"selinv, diagonal",1,3,"ok",0.175
+size,"AR(1) chain",1000,"excursions, diagonal",1,3,"ok",0.275
+size,"AR(1) chain",1000,"selinv",1,3,"ok",0.175
+size,"AR(1) chain",1000,"selinv2011",1,3,"ok",0.175
+size,"AR(1) chain",1000,"selinv, pure Rust",1,3,"ok",0.175
+size,"AR(1) chain",1000,"LMMsolver",1,3,"ok",0.263
+size,"AR(1) chain",1000,"INLA",1,3,"ok",0.271
+size,"AR(1) chain",1000,"sparseinv",1,3,"ok",0.261
+size,"AR(1) chain",1000,"TMB",1,3,"ok",0.191
+size,"AR(1) chain",1000,"dense inverse",1,3,"ok",0.234
+size,"AR(1) chain",1000,"Matrix solve",1,3,"ok",0.237
+size,"nested effects",1000,"leftlooking",1,1,"ok",0.175
+size,"nested effects",1000,"Matrix solve",1,1,"ok",0.237
+size,"nested effects",1000,"excursions, diagonal",1,1,"ok",0.277
+size,"nested effects",1000,"selinv2011",1,1,"ok",0.176
+size,"nested effects",1000,"selinv, pure Rust",1,1,"ok",0.176
+size,"nested effects",1000,"selinv",1,1,"ok",0.176
+size,"nested effects",1000,"TMB",1,1,"ok",0.185
+size,"nested effects",1000,"mgcv",1,1,"ok",0.194
+size,"nested effects",1000,"sparseinv",1,1,"ok",0.265
+size,"nested effects",1000,"dense inverse",1,1,"ok",0.234
+size,"nested effects",1000,"selinv, diagonal",1,1,"ok",0.176
+size,"nested effects",1000,"LMMsolver",1,1,"ok",0.258
+size,"nested effects",1000,"INLA",1,1,"ok",0.271
+size,"nested effects",1000,"TMB, diagonal",1,1,"ok",0.180
+size,"nested effects",1000,"TMB, diagonal",1,2,"ok",0.180
+size,"nested effects",1000,"TMB",1,2,"ok",0.185
+size,"nested effects",1000,"selinv, pure Rust",1,2,"ok",0.175
+size,"nested effects",1000,"mgcv",1,2,"ok",0.195
+size,"nested effects",1000,"Matrix solve",1,2,"ok",0.237
+size,"nested effects",1000,"excursions, diagonal",1,2,"ok",0.278
+size,"nested effects",1000,"leftlooking",1,2,"ok",0.175
+size,"nested effects",1000,"sparseinv",1,2,"ok",0.264
+size,"nested effects",1000,"selinv2011",1,2,"ok",0.176
+size,"nested effects",1000,"selinv, diagonal",1,2,"ok",0.175
+size,"nested effects",1000,"selinv",1,2,"ok",0.176
+size,"nested effects",1000,"dense inverse",1,2,"ok",0.234
+size,"nested effects",1000,"INLA",1,2,"ok",0.271
+size,"nested effects",1000,"LMMsolver",1,2,"ok",0.263
+size,"nested effects",1000,"excursions, diagonal",1,3,"ok",0.277
+size,"nested effects",1000,"Matrix solve",1,3,"ok",0.237
+size,"nested effects",1000,"TMB",1,3,"ok",0.185
+size,"nested effects",1000,"selinv, pure Rust",1,3,"ok",0.176
+size,"nested effects",1000,"selinv2011",1,3,"ok",0.176
+size,"nested effects",1000,"LMMsolver",1,3,"ok",0.258
+size,"nested effects",1000,"selinv, diagonal",1,3,"ok",0.176
+size,"nested effects",1000,"leftlooking",1,3,"ok",0.175
+size,"nested effects",1000,"mgcv",1,3,"ok",0.194
+size,"nested effects",1000,"sparseinv",1,3,"ok",0.265
+size,"nested effects",1000,"dense inverse",1,3,"ok",0.234
+size,"nested effects",1000,"INLA",1,3,"ok",0.271
+size,"nested effects",1000,"selinv",1,3,"ok",0.176
+size,"nested effects",1000,"TMB, diagonal",1,3,"ok",0.180
+size,"2D grid",1000,"TMB",1,1,"ok",0.194
+size,"2D grid",1000,"selinv, diagonal",1,1,"ok",0.174
+size,"2D grid",1000,"leftlooking",1,1,"ok",0.174
+size,"2D grid",1000,"LMMsolver",1,1,"ok",0.260
+size,"2D grid",1000,"dense inverse",1,1,"ok",0.236
+size,"2D grid",1000,"TMB, diagonal",1,1,"ok",0.177
+size,"2D grid",1000,"mgcv",1,1,"ok",0.191
+size,"2D grid",1000,"selinv",1,1,"ok",0.174
+size,"2D grid",1000,"Matrix solve",1,1,"ok",0.284
+size,"2D grid",1000,"selinv, pure Rust",1,1,"ok",0.174
+size,"2D grid",1000,"excursions, diagonal",1,1,"ok",0.272
+size,"2D grid",1000,"sparseinv",1,1,"ok",0.267
+size,"2D grid",1000,"selinv2011",1,1,"ok",0.174
+size,"2D grid",1000,"INLA",1,1,"ok",0.271
+size,"2D grid",1000,"TMB, diagonal",1,2,"ok",0.177
+size,"2D grid",1000,"selinv, pure Rust",1,2,"ok",0.173
+size,"2D grid",1000,"selinv2011",1,2,"ok",0.173
+size,"2D grid",1000,"TMB",1,2,"ok",0.194
+size,"2D grid",1000,"leftlooking",1,2,"ok",0.174
+size,"2D grid",1000,"Matrix solve",1,2,"ok",0.284
+size,"2D grid",1000,"INLA",1,2,"ok",0.271
+size,"2D grid",1000,"selinv, diagonal",1,2,"ok",0.173
+size,"2D grid",1000,"LMMsolver",1,2,"ok",0.265
+size,"2D grid",1000,"dense inverse",1,2,"ok",0.236
+size,"2D grid",1000,"excursions, diagonal",1,2,"ok",0.272
+size,"2D grid",1000,"selinv",1,2,"ok",0.174
+size,"2D grid",1000,"mgcv",1,2,"ok",0.195
+size,"2D grid",1000,"sparseinv",1,2,"ok",0.267
+size,"2D grid",1000,"TMB, diagonal",1,3,"ok",0.177
+size,"2D grid",1000,"selinv2011",1,3,"ok",0.173
+size,"2D grid",1000,"leftlooking",1,3,"ok",0.174
+size,"2D grid",1000,"excursions, diagonal",1,3,"ok",0.272
+size,"2D grid",1000,"sparseinv",1,3,"ok",0.267
+size,"2D grid",1000,"Matrix solve",1,3,"ok",0.284
+size,"2D grid",1000,"LMMsolver",1,3,"ok",0.265
+size,"2D grid",1000,"selinv",1,3,"ok",0.173
+size,"2D grid",1000,"INLA",1,3,"ok",0.271
+size,"2D grid",1000,"mgcv",1,3,"ok",0.195
+size,"2D grid",1000,"selinv, diagonal",1,3,"ok",0.174
+size,"2D grid",1000,"TMB",1,3,"ok",0.194
+size,"2D grid",1000,"dense inverse",1,3,"ok",0.236
+size,"2D grid",1000,"selinv, pure Rust",1,3,"ok",0.174
+size,"2D SPDE",1000,"sparseinv",1,1,"ok",0.275
+size,"2D SPDE",1000,"mgcv",1,1,"ok",0.216
+size,"2D SPDE",1000,"excursions, diagonal",1,1,"ok",0.273
+size,"2D SPDE",1000,"selinv2011",1,1,"ok",0.174
+size,"2D SPDE",1000,"TMB",1,1,"ok",0.203
+size,"2D SPDE",1000,"TMB, diagonal",1,1,"ok",0.177
+size,"2D SPDE",1000,"selinv, diagonal",1,1,"ok",0.174
+size,"2D SPDE",1000,"LMMsolver",1,1,"ok",0.282
+size,"2D SPDE",1000,"selinv, pure Rust",1,1,"ok",0.174
+size,"2D SPDE",1000,"INLA",1,1,"ok",0.271
+size,"2D SPDE",1000,"dense inverse",1,1,"ok",0.236
+size,"2D SPDE",1000,"Matrix solve",1,1,"ok",0.284
+size,"2D SPDE",1000,"selinv",1,1,"ok",0.174
+size,"2D SPDE",1000,"leftlooking",1,1,"ok",0.174
+size,"2D SPDE",1000,"leftlooking",1,2,"ok",0.174
+size,"2D SPDE",1000,"INLA",1,2,"ok",0.271
+size,"2D SPDE",1000,"LMMsolver",1,2,"ok",0.282
+size,"2D SPDE",1000,"mgcv",1,2,"ok",0.216
+size,"2D SPDE",1000,"selinv",1,2,"ok",0.174
+size,"2D SPDE",1000,"TMB",1,2,"ok",0.202
+size,"2D SPDE",1000,"selinv, diagonal",1,2,"ok",0.174
+size,"2D SPDE",1000,"dense inverse",1,2,"ok",0.236
+size,"2D SPDE",1000,"Matrix solve",1,2,"ok",0.284
+size,"2D SPDE",1000,"excursions, diagonal",1,2,"ok",0.273
+size,"2D SPDE",1000,"TMB, diagonal",1,2,"ok",0.177
+size,"2D SPDE",1000,"sparseinv",1,2,"ok",0.274
+size,"2D SPDE",1000,"selinv, pure Rust",1,2,"ok",0.174
+size,"2D SPDE",1000,"selinv2011",1,2,"ok",0.174
+size,"2D SPDE",1000,"sparseinv",1,3,"ok",0.275
+size,"2D SPDE",1000,"TMB",1,3,"ok",0.202
+size,"2D SPDE",1000,"LMMsolver",1,3,"ok",0.282
+size,"2D SPDE",1000,"dense inverse",1,3,"ok",0.236
+size,"2D SPDE",1000,"TMB, diagonal",1,3,"ok",0.177
+size,"2D SPDE",1000,"leftlooking",1,3,"ok",0.174
+size,"2D SPDE",1000,"Matrix solve",1,3,"ok",0.284
+size,"2D SPDE",1000,"selinv",1,3,"ok",0.174
+size,"2D SPDE",1000,"selinv, pure Rust",1,3,"ok",0.174
+size,"2D SPDE",1000,"selinv2011",1,3,"ok",0.174
+size,"2D SPDE",1000,"selinv, diagonal",1,3,"ok",0.174
+size,"2D SPDE",1000,"INLA",1,3,"ok",0.271
+size,"2D SPDE",1000,"mgcv",1,3,"ok",0.216
+size,"2D SPDE",1000,"excursions, diagonal",1,3,"ok",0.273
+size,"3D grid",1000,"mgcv",1,1,"ok",0.211
+size,"3D grid",1000,"dense inverse",1,1,"ok",0.234
+size,"3D grid",1000,"TMB",1,1,"ok",0.207
+size,"3D grid",1000,"sparseinv",1,1,"ok",0.261
+size,"3D grid",1000,"leftlooking",1,1,"ok",0.173
+size,"3D grid",1000,"TMB, diagonal",1,1,"ok",0.176
+size,"3D grid",1000,"excursions, diagonal",1,1,"ok",0.272
+size,"3D grid",1000,"selinv, pure Rust",1,1,"ok",0.173
+size,"3D grid",1000,"selinv2011",1,1,"ok",0.173
+size,"3D grid",1000,"Matrix solve",1,1,"ok",0.237
+size,"3D grid",1000,"selinv",1,1,"ok",0.174
+size,"3D grid",1000,"LMMsolver",1,1,"ok",0.262
+size,"3D grid",1000,"INLA",1,1,"ok",0.271
+size,"3D grid",1000,"selinv, diagonal",1,1,"ok",0.174
+size,"3D grid",1000,"selinv",1,2,"ok",0.173
+size,"3D grid",1000,"selinv2011",1,2,"ok",0.173
+size,"3D grid",1000,"INLA",1,2,"ok",0.271
+size,"3D grid",1000,"sparseinv",1,2,"ok",0.261
+size,"3D grid",1000,"Matrix solve",1,2,"ok",0.237
+size,"3D grid",1000,"selinv, diagonal",1,2,"ok",0.174
+size,"3D grid",1000,"TMB, diagonal",1,2,"ok",0.177
+size,"3D grid",1000,"leftlooking",1,2,"ok",0.174
+size,"3D grid",1000,"mgcv",1,2,"ok",0.211
+size,"3D grid",1000,"LMMsolver",1,2,"ok",0.262
+size,"3D grid",1000,"excursions, diagonal",1,2,"ok",0.272
+size,"3D grid",1000,"dense inverse",1,2,"ok",0.234
+size,"3D grid",1000,"selinv, pure Rust",1,2,"ok",0.173
+size,"3D grid",1000,"TMB",1,2,"ok",0.206
+size,"3D grid",1000,"Matrix solve",1,3,"ok",0.237
+size,"3D grid",1000,"LMMsolver",1,3,"ok",0.262
+size,"3D grid",1000,"leftlooking",1,3,"ok",0.174
+size,"3D grid",1000,"sparseinv",1,3,"ok",0.261
+size,"3D grid",1000,"excursions, diagonal",1,3,"ok",0.272
+size,"3D grid",1000,"mgcv",1,3,"ok",0.211
+size,"3D grid",1000,"selinv2011",1,3,"ok",0.174
+size,"3D grid",1000,"selinv, diagonal",1,3,"ok",0.174
+size,"3D grid",1000,"selinv",1,3,"ok",0.174
+size,"3D grid",1000,"selinv, pure Rust",1,3,"ok",0.173
+size,"3D grid",1000,"TMB, diagonal",1,3,"ok",0.176
+size,"3D grid",1000,"dense inverse",1,3,"ok",0.234
+size,"3D grid",1000,"INLA",1,3,"ok",0.271
+size,"3D grid",1000,"TMB",1,3,"ok",0.207
+size,"AR(1) chain",10000,"selinv, pure Rust",10,1,"ok",0.173
+size,"AR(1) chain",10000,"INLA",10,1,"ok",0.271
+size,"AR(1) chain",10000,"selinv, diagonal",1,1,"ok",0.173
+size,"AR(1) chain",10000,"mgcv",1,1,"ok",0.211
+size,"AR(1) chain",10000,"dense inverse",1,1,"ok",1.802
+size,"AR(1) chain",10000,"TMB",10,1,"ok",0.218
+size,"AR(1) chain",10000,"TMB, diagonal",10,1,"ok",0.192
+size,"AR(1) chain",10000,"excursions, diagonal",4,1,"ok",0.276
+size,"AR(1) chain",10000,"leftlooking",10,1,"ok",0.173
+size,"AR(1) chain",10000,"Matrix solve",1,1,"ok",6.311
+size,"AR(1) chain",10000,"INLA",1,1,"ok",0.271
+size,"AR(1) chain",10000,"mgcv",4,1,"ok",0.211
+size,"AR(1) chain",10000,"leftlooking",1,1,"ok",0.173
+size,"AR(1) chain",10000,"TMB",1,1,"ok",0.218
+size,"AR(1) chain",10000,"dense inverse",10,1,"ok",1.810
+size,"AR(1) chain",10000,"TMB, diagonal",1,1,"ok",0.192
+size,"AR(1) chain",10000,"selinv",10,1,"ok",0.173
+size,"AR(1) chain",10000,"sparseinv",1,1,"ok",0.287
+size,"AR(1) chain",10000,"selinv2011",10,1,"ok",0.173
+size,"AR(1) chain",10000,"excursions, diagonal",1,1,"ok",0.292
+size,"AR(1) chain",10000,"selinv2011",1,1,"ok",0.173
+size,"AR(1) chain",10000,"selinv, pure Rust",1,1,"ok",0.173
+size,"AR(1) chain",10000,"Matrix solve",10,1,"ok",6.798
+size,"AR(1) chain",10000,"selinv, diagonal",10,1,"ok",0.173
+size,"AR(1) chain",10000,"selinv",1,1,"ok",0.173
+size,"AR(1) chain",10000,"LMMsolver",1,1,"ok",0.284
+size,"AR(1) chain",10000,"mgcv",4,2,"ok",0.211
+size,"AR(1) chain",10000,"selinv",1,2,"ok",0.173
+size,"AR(1) chain",10000,"TMB, diagonal",1,2,"ok",0.192
+size,"AR(1) chain",10000,"Matrix solve",10,2,"ok",6.799
+size,"AR(1) chain",10000,"mgcv",1,2,"ok",0.211
+size,"AR(1) chain",10000,"selinv2011",10,2,"ok",0.173
+size,"AR(1) chain",10000,"TMB, diagonal",10,2,"ok",0.192
+size,"AR(1) chain",10000,"leftlooking",10,2,"ok",0.173
+size,"AR(1) chain",10000,"sparseinv",1,2,"ok",0.286
+size,"AR(1) chain",10000,"selinv",10,2,"ok",0.173
+size,"AR(1) chain",10000,"selinv, diagonal",10,2,"ok",0.173
+size,"AR(1) chain",10000,"INLA",10,2,"ok",0.271
+size,"AR(1) chain",10000,"excursions, diagonal",4,2,"ok",0.276
+size,"AR(1) chain",10000,"selinv, diagonal",1,2,"ok",0.173
+size,"AR(1) chain",10000,"TMB",10,2,"ok",0.218
+size,"AR(1) chain",10000,"INLA",1,2,"ok",0.271
+size,"AR(1) chain",10000,"excursions, diagonal",1,2,"ok",0.292
+size,"AR(1) chain",10000,"selinv2011",1,2,"ok",0.173
+size,"AR(1) chain",10000,"TMB",1,2,"ok",0.218
+size,"AR(1) chain",10000,"LMMsolver",1,2,"ok",0.285
+size,"AR(1) chain",10000,"selinv, pure Rust",1,2,"ok",0.173
+size,"AR(1) chain",10000,"Matrix solve",1,2,"ok",6.799
+size,"AR(1) chain",10000,"leftlooking",1,2,"ok",0.173
+size,"AR(1) chain",10000,"selinv, pure Rust",10,2,"ok",0.173
+size,"AR(1) chain",10000,"selinv2011",10,3,"ok",0.173
+size,"AR(1) chain",10000,"selinv, pure Rust",10,3,"ok",0.173
+size,"AR(1) chain",10000,"leftlooking",10,3,"ok",0.173
+size,"AR(1) chain",10000,"selinv, diagonal",1,3,"ok",0.173
+size,"AR(1) chain",10000,"selinv, diagonal",10,3,"ok",0.173
+size,"AR(1) chain",10000,"Matrix solve",10,3,"ok",6.799
+size,"AR(1) chain",10000,"mgcv",1,3,"ok",0.211
+size,"AR(1) chain",10000,"selinv",10,3,"ok",0.173
+size,"AR(1) chain",10000,"Matrix solve",1,3,"ok",6.799
+size,"AR(1) chain",10000,"mgcv",4,3,"ok",0.216
+size,"AR(1) chain",10000,"INLA",10,3,"ok",0.271
+size,"AR(1) chain",10000,"selinv",1,3,"ok",0.173
+size,"AR(1) chain",10000,"TMB",10,3,"ok",0.218
+size,"AR(1) chain",10000,"TMB",1,3,"ok",0.218
+size,"AR(1) chain",10000,"excursions, diagonal",1,3,"ok",0.292
+size,"AR(1) chain",10000,"LMMsolver",1,3,"ok",0.285
+size,"AR(1) chain",10000,"TMB, diagonal",1,3,"ok",0.192
+size,"AR(1) chain",10000,"leftlooking",1,3,"ok",0.173
+size,"AR(1) chain",10000,"TMB, diagonal",10,3,"ok",0.192
+size,"AR(1) chain",10000,"selinv2011",1,3,"ok",0.173
+size,"AR(1) chain",10000,"INLA",1,3,"ok",0.271
+size,"AR(1) chain",10000,"selinv, pure Rust",1,3,"ok",0.173
+size,"AR(1) chain",10000,"excursions, diagonal",4,3,"ok",0.276
+size,"AR(1) chain",10000,"sparseinv",1,3,"ok",0.286
+size,"nested effects",10000,"dense inverse",1,1,"ok",1.803
+size,"nested effects",10000,"excursions, diagonal",4,1,"ok",0.276
+size,"nested effects",10000,"mgcv",1,1,"ok",0.224
+size,"nested effects",10000,"mgcv",4,1,"ok",0.224
+size,"nested effects",10000,"INLA",10,1,"ok",0.271
+size,"nested effects",10000,"Matrix solve",1,1,"ok",6.802
+size,"nested effects",10000,"selinv, pure Rust",1,1,"ok",0.173
+size,"nested effects",10000,"Matrix solve",10,1,"ok",6.802
+size,"nested effects",10000,"sparseinv",1,1,"ok",0.286
+size,"nested effects",10000,"leftlooking",1,1,"ok",0.173
+size,"nested effects",10000,"LMMsolver",1,1,"ok",0.264
+size,"nested effects",10000,"selinv2011",10,1,"ok",0.173
+size,"nested effects",10000,"selinv, pure Rust",10,1,"ok",0.174
+size,"nested effects",10000,"selinv, diagonal",1,1,"ok",0.173
+size,"nested effects",10000,"TMB, diagonal",1,1,"ok",0.192
+size,"nested effects",10000,"excursions, diagonal",1,1,"ok",0.272
+size,"nested effects",10000,"selinv, diagonal",10,1,"ok",0.173
+size,"nested effects",10000,"dense inverse",10,1,"ok",1.811
+size,"nested effects",10000,"selinv2011",1,1,"ok",0.173
+size,"nested effects",10000,"TMB",10,1,"ok",0.212
+size,"nested effects",10000,"selinv",1,1,"ok",0.173
+size,"nested effects",10000,"TMB",1,1,"ok",0.212
+size,"nested effects",10000,"TMB, diagonal",10,1,"ok",0.192
+size,"nested effects",10000,"selinv",10,1,"ok",0.173
+size,"nested effects",10000,"INLA",1,1,"ok",0.271
+size,"nested effects",10000,"leftlooking",10,1,"ok",0.173
+size,"nested effects",10000,"INLA",10,2,"ok",0.271
+size,"nested effects",10000,"TMB, diagonal",10,2,"ok",0.192
+size,"nested effects",10000,"sparseinv",1,2,"ok",0.286
+size,"nested effects",10000,"leftlooking",1,2,"ok",0.173
+size,"nested effects",10000,"INLA",1,2,"ok",0.271
+size,"nested effects",10000,"excursions, diagonal",1,2,"ok",0.272
+size,"nested effects",10000,"selinv2011",10,2,"ok",0.173
+size,"nested effects",10000,"selinv",1,2,"ok",0.173
+size,"nested effects",10000,"excursions, diagonal",4,2,"ok",0.276
+size,"nested effects",10000,"selinv, diagonal",10,2,"ok",0.173
+size,"nested effects",10000,"LMMsolver",1,2,"ok",0.264
+size,"nested effects",10000,"TMB",10,2,"ok",0.212
+size,"nested effects",10000,"selinv2011",1,2,"ok",0.173
+size,"nested effects",10000,"Matrix solve",10,2,"ok",6.802
+size,"nested effects",10000,"selinv, pure Rust",10,2,"ok",0.174
+size,"nested effects",10000,"TMB",1,2,"ok",0.212
+size,"nested effects",10000,"mgcv",1,2,"ok",0.223
+size,"nested effects",10000,"Matrix solve",1,2,"ok",6.802
+size,"nested effects",10000,"mgcv",4,2,"ok",0.224
+size,"nested effects",10000,"selinv",10,2,"ok",0.173
+size,"nested effects",10000,"selinv, pure Rust",1,2,"ok",0.173
+size,"nested effects",10000,"selinv, diagonal",1,2,"ok",0.173
+size,"nested effects",10000,"TMB, diagonal",1,2,"ok",0.192
+size,"nested effects",10000,"leftlooking",10,2,"ok",0.173
+size,"nested effects",10000,"selinv, diagonal",1,3,"ok",0.173
+size,"nested effects",10000,"excursions, diagonal",1,3,"ok",0.272
+size,"nested effects",10000,"excursions, diagonal",4,3,"ok",0.276
+size,"nested effects",10000,"Matrix solve",1,3,"ok",6.802
+size,"nested effects",10000,"TMB, diagonal",10,3,"ok",0.192
+size,"nested effects",10000,"INLA",1,3,"ok",0.271
+size,"nested effects",10000,"leftlooking",10,3,"ok",0.173
+size,"nested effects",10000,"leftlooking",1,3,"ok",0.173
+size,"nested effects",10000,"TMB",1,3,"ok",0.212
+size,"nested effects",10000,"selinv",10,3,"ok",0.173
+size,"nested effects",10000,"INLA",10,3,"ok",0.271
+size,"nested effects",10000,"TMB",10,3,"ok",0.212
+size,"nested effects",10000,"mgcv",1,3,"ok",0.224
+size,"nested effects",10000,"selinv2011",1,3,"ok",0.173
+size,"nested effects",10000,"mgcv",4,3,"ok",0.224
+size,"nested effects",10000,"selinv",1,3,"ok",0.173
+size,"nested effects",10000,"sparseinv",1,3,"ok",0.286
+size,"nested effects",10000,"selinv, pure Rust",1,3,"ok",0.173
+size,"nested effects",10000,"LMMsolver",1,3,"ok",0.264
+size,"nested effects",10000,"Matrix solve",10,3,"ok",6.802
+size,"nested effects",10000,"selinv2011",10,3,"ok",0.173
+size,"nested effects",10000,"selinv, diagonal",10,3,"ok",0.173
+size,"nested effects",10000,"TMB, diagonal",1,3,"ok",0.192
+size,"nested effects",10000,"selinv, pure Rust",10,3,"ok",0.173
+size,"2D grid",10000,"selinv",1,1,"ok",0.181
+size,"2D grid",10000,"selinv, pure Rust",1,1,"ok",0.181
+size,"2D grid",10000,"excursions, diagonal",4,1,"ok",0.289
+size,"2D grid",10000,"mgcv",1,1,"ok",0.248
+size,"2D grid",10000,"TMB, diagonal",1,1,"ok",0.237
+size,"2D grid",10000,"leftlooking",10,1,"ok",0.181
+size,"2D grid",10000,"leftlooking",1,1,"ok",0.181
+size,"2D grid",10000,"selinv2011",1,1,"ok",0.182
+size,"2D grid",10000,"INLA",1,1,"ok",0.271
+size,"2D grid",10000,"Matrix solve",10,1,"ok",6.796
+size,"2D grid",10000,"selinv2011",10,1,"ok",0.183
+size,"2D grid",10000,"TMB",1,1,"ok",0.244
+size,"2D grid",10000,"selinv, pure Rust",10,1,"ok",0.181
+size,"2D grid",10000,"TMB",10,1,"ok",0.244
+size,"2D grid",10000,"dense inverse",1,1,"ok",1.802
+size,"2D grid",10000,"INLA",10,1,"ok",0.271
+size,"2D grid",10000,"selinv, diagonal",10,1,"ok",0.173
+size,"2D grid",10000,"selinv, diagonal",1,1,"ok",0.173
+size,"2D grid",10000,"excursions, diagonal",1,1,"ok",0.289
+size,"2D grid",10000,"mgcv",4,1,"ok",0.248
+size,"2D grid",10000,"selinv",10,1,"ok",0.181
+size,"2D grid",10000,"LMMsolver",1,1,"ok",0.283
+size,"2D grid",10000,"Matrix solve",1,1,"ok",6.796
+size,"2D grid",10000,"sparseinv",1,1,"ok",0.297
+size,"2D grid",10000,"dense inverse",10,1,"ok",1.810
+size,"2D grid",10000,"TMB, diagonal",10,1,"ok",0.238
+size,"2D grid",10000,"excursions, diagonal",1,2,"ok",0.289
+size,"2D grid",10000,"TMB",1,2,"ok",0.244
+size,"2D grid",10000,"TMB, diagonal",10,2,"ok",0.237
+size,"2D grid",10000,"TMB, diagonal",1,2,"ok",0.237
+size,"2D grid",10000,"selinv2011",1,2,"ok",0.183
+size,"2D grid",10000,"selinv, diagonal",1,2,"ok",0.173
+size,"2D grid",10000,"selinv2011",10,2,"ok",0.182
+size,"2D grid",10000,"selinv",10,2,"ok",0.181
+size,"2D grid",10000,"leftlooking",1,2,"ok",0.181
+size,"2D grid",10000,"excursions, diagonal",4,2,"ok",0.289
+size,"2D grid",10000,"sparseinv",1,2,"ok",0.297
+size,"2D grid",10000,"Matrix solve",10,2,"ok",6.796
+size,"2D grid",10000,"mgcv",4,2,"ok",0.253
+size,"2D grid",10000,"selinv",1,2,"ok",0.181
+size,"2D grid",10000,"TMB",10,2,"ok",0.244
+size,"2D grid",10000,"LMMsolver",1,2,"ok",0.283
+size,"2D grid",10000,"mgcv",1,2,"ok",0.248
+size,"2D grid",10000,"selinv, diagonal",10,2,"ok",0.173
+size,"2D grid",10000,"Matrix solve",1,2,"ok",6.796
+size,"2D grid",10000,"INLA",10,2,"ok",0.271
+size,"2D grid",10000,"INLA",1,2,"ok",0.271
+size,"2D grid",10000,"leftlooking",10,2,"ok",0.181
+size,"2D grid",10000,"selinv, pure Rust",1,2,"ok",0.181
+size,"2D grid",10000,"selinv, pure Rust",10,2,"ok",0.181
+size,"2D grid",10000,"TMB",10,3,"ok",0.244
+size,"2D grid",10000,"selinv, diagonal",10,3,"ok",0.173
+size,"2D grid",10000,"INLA",1,3,"ok",0.271
+size,"2D grid",10000,"selinv, diagonal",1,3,"ok",0.173
+size,"2D grid",10000,"mgcv",4,3,"ok",0.248
+size,"2D grid",10000,"TMB",1,3,"ok",0.244
+size,"2D grid",10000,"Matrix solve",10,3,"ok",6.796
+size,"2D grid",10000,"selinv, pure Rust",1,3,"ok",0.181
+size,"2D grid",10000,"selinv2011",10,3,"ok",0.183
+size,"2D grid",10000,"sparseinv",1,3,"ok",0.298
+size,"2D grid",10000,"selinv",1,3,"ok",0.181
+size,"2D grid",10000,"selinv, pure Rust",10,3,"ok",0.181
+size,"2D grid",10000,"LMMsolver",1,3,"ok",0.282
+size,"2D grid",10000,"TMB, diagonal",10,3,"ok",0.238
+size,"2D grid",10000,"mgcv",1,3,"ok",0.248
+size,"2D grid",10000,"excursions, diagonal",1,3,"ok",0.289
+size,"2D grid",10000,"leftlooking",1,3,"ok",0.181
+size,"2D grid",10000,"leftlooking",10,3,"ok",0.181
+size,"2D grid",10000,"TMB, diagonal",1,3,"ok",0.237
+size,"2D grid",10000,"selinv",10,3,"ok",0.181
+size,"2D grid",10000,"selinv2011",1,3,"ok",0.183
+size,"2D grid",10000,"Matrix solve",1,3,"ok",6.796
+size,"2D grid",10000,"excursions, diagonal",4,3,"ok",0.289
+size,"2D grid",10000,"INLA",10,3,"ok",0.271
+size,"2D SPDE",10000,"excursions, diagonal",4,1,"ok",0.338
+size,"2D SPDE",10000,"selinv, pure Rust",10,1,"ok",0.228
+size,"2D SPDE",10000,"INLA",1,1,"ok",0.279
+size,"2D SPDE",10000,"leftlooking",10,1,"ok",0.240
+size,"2D SPDE",10000,"sparseinv",1,1,"ok",0.387
+size,"2D SPDE",10000,"selinv",10,1,"ok",0.228
+size,"2D SPDE",10000,"dense inverse",1,1,"ok",1.802
+size,"2D SPDE",10000,"Matrix solve",1,1,"ok",6.806
+size,"2D SPDE",10000,"Matrix solve",10,1,"ok",6.806
+size,"2D SPDE",10000,"selinv2011",10,1,"ok",0.225
+size,"2D SPDE",10000,"excursions, diagonal",1,1,"ok",0.338
+size,"2D SPDE",10000,"leftlooking",1,1,"ok",0.236
+size,"2D SPDE",10000,"TMB",10,1,"ok",0.311
+size,"2D SPDE",10000,"mgcv",1,1,"ok",0.338
+size,"2D SPDE",10000,"LMMsolver",1,1,"ok",0.302
+size,"2D SPDE",10000,"INLA",10,1,"ok",0.279
+size,"2D SPDE",10000,"dense inverse",10,1,"ok",1.810
+size,"2D SPDE",10000,"selinv",1,1,"ok",0.224
+size,"2D SPDE",10000,"TMB, diagonal",1,1,"ok",0.281
+size,"2D SPDE",10000,"TMB",1,1,"ok",0.311
+size,"2D SPDE",10000,"TMB, diagonal",10,1,"ok",0.282
+size,"2D SPDE",10000,"selinv, diagonal",1,1,"ok",0.180
+size,"2D SPDE",10000,"selinv, diagonal",10,1,"ok",0.185
+size,"2D SPDE",10000,"selinv2011",1,1,"ok",0.214
+size,"2D SPDE",10000,"mgcv",4,1,"ok",0.338
+size,"2D SPDE",10000,"selinv, pure Rust",1,1,"ok",0.224
+size,"2D SPDE",10000,"selinv",10,2,"ok",0.228
+size,"2D SPDE",10000,"selinv, pure Rust",10,2,"ok",0.227
+size,"2D SPDE",10000,"TMB",10,2,"ok",0.311
+size,"2D SPDE",10000,"selinv2011",10,2,"ok",0.226
+size,"2D SPDE",10000,"INLA",1,2,"ok",0.279
+size,"2D SPDE",10000,"selinv, diagonal",1,2,"ok",0.180
+size,"2D SPDE",10000,"selinv, pure Rust",1,2,"ok",0.224
+size,"2D SPDE",10000,"selinv",1,2,"ok",0.224
+size,"2D SPDE",10000,"INLA",10,2,"ok",0.279
+size,"2D SPDE",10000,"mgcv",1,2,"ok",0.332
+size,"2D SPDE",10000,"LMMsolver",1,2,"ok",0.302
+size,"2D SPDE",10000,"selinv, diagonal",10,2,"ok",0.185
+size,"2D SPDE",10000,"excursions, diagonal",1,2,"ok",0.338
+size,"2D SPDE",10000,"TMB",1,2,"ok",0.310
+size,"2D SPDE",10000,"selinv2011",1,2,"ok",0.214
+size,"2D SPDE",10000,"Matrix solve",1,2,"ok",6.806
+size,"2D SPDE",10000,"leftlooking",1,2,"ok",0.236
+size,"2D SPDE",10000,"TMB, diagonal",1,2,"ok",0.281
+size,"2D SPDE",10000,"Matrix solve",10,2,"ok",6.806
+size,"2D SPDE",10000,"excursions, diagonal",4,2,"ok",0.330
+size,"2D SPDE",10000,"mgcv",4,2,"ok",0.332
+size,"2D SPDE",10000,"sparseinv",1,2,"ok",0.387
+size,"2D SPDE",10000,"leftlooking",10,2,"ok",0.239
+size,"2D SPDE",10000,"TMB, diagonal",10,2,"ok",0.282
+size,"2D SPDE",10000,"excursions, diagonal",4,3,"ok",0.330
+size,"2D SPDE",10000,"Matrix solve",10,3,"ok",6.806
+size,"2D SPDE",10000,"selinv2011",10,3,"ok",0.225
+size,"2D SPDE",10000,"mgcv",4,3,"ok",0.332
+size,"2D SPDE",10000,"excursions, diagonal",1,3,"ok",0.338
+size,"2D SPDE",10000,"leftlooking",10,3,"ok",0.239
+size,"2D SPDE",10000,"selinv",10,3,"ok",0.228
+size,"2D SPDE",10000,"mgcv",1,3,"ok",0.331
+size,"2D SPDE",10000,"INLA",1,3,"ok",0.279
+size,"2D SPDE",10000,"TMB",10,3,"ok",0.311
+size,"2D SPDE",10000,"Matrix solve",1,3,"ok",6.806
+size,"2D SPDE",10000,"TMB",1,3,"ok",0.311
+size,"2D SPDE",10000,"selinv2011",1,3,"ok",0.214
+size,"2D SPDE",10000,"selinv, pure Rust",10,3,"ok",0.227
+size,"2D SPDE",10000,"selinv, diagonal",10,3,"ok",0.185
+size,"2D SPDE",10000,"selinv, pure Rust",1,3,"ok",0.224
+size,"2D SPDE",10000,"INLA",10,3,"ok",0.279
+size,"2D SPDE",10000,"LMMsolver",1,3,"ok",0.302
+size,"2D SPDE",10000,"selinv, diagonal",1,3,"ok",0.180
+size,"2D SPDE",10000,"sparseinv",1,3,"ok",0.387
+size,"2D SPDE",10000,"selinv",1,3,"ok",0.224
+size,"2D SPDE",10000,"TMB, diagonal",10,3,"ok",0.282
+size,"2D SPDE",10000,"leftlooking",1,3,"ok",0.236
+size,"2D SPDE",10000,"TMB, diagonal",1,3,"ok",0.282
+size,"3D grid",10000,"leftlooking",10,1,"ok",0.302
+size,"3D grid",10000,"mgcv",1,1,"ok",0.480
+size,"3D grid",10000,"selinv, diagonal",1,1,"ok",0.191
+size,"3D grid",10000,"selinv2011",10,1,"ok",0.279
+size,"3D grid",10000,"sparseinv",1,1,"ok",0.467
+size,"3D grid",10000,"TMB",10,1,"ok",0.514
+size,"3D grid",10000,"leftlooking",1,1,"ok",0.289
+size,"3D grid",10000,"TMB, diagonal",10,1,"ok",0.365
+size,"3D grid",10000,"TMB, diagonal",1,1,"ok",0.364
+size,"3D grid",10000,"selinv",1,1,"ok",0.263
+size,"3D grid",10000,"selinv, diagonal",10,1,"ok",0.208
+size,"3D grid",10000,"excursions, diagonal",1,1,"ok",0.381
+size,"3D grid",10000,"selinv, pure Rust",1,1,"ok",0.265
+size,"3D grid",10000,"LMMsolver",1,1,"ok",0.394
+size,"3D grid",10000,"mgcv",4,1,"ok",0.480
+size,"3D grid",10000,"selinv2011",1,1,"ok",0.262
+size,"3D grid",10000,"excursions, diagonal",4,1,"ok",0.382
+size,"3D grid",10000,"TMB",1,1,"ok",0.513
+size,"3D grid",10000,"INLA",10,1,"ok",0.271
+size,"3D grid",10000,"dense inverse",10,1,"ok",2.022
+size,"3D grid",10000,"Matrix solve",10,1,"ok",2.877
+size,"3D grid",10000,"Matrix solve",1,1,"ok",2.877
+size,"3D grid",10000,"selinv, pure Rust",10,1,"ok",0.273
+size,"3D grid",10000,"selinv",10,1,"ok",0.271
+size,"3D grid",10000,"dense inverse",1,1,"ok",2.017
+size,"3D grid",10000,"INLA",1,1,"ok",0.271
+size,"3D grid",10000,"TMB",10,2,"ok",0.514
+size,"3D grid",10000,"selinv, diagonal",1,2,"ok",0.191
+size,"3D grid",10000,"TMB, diagonal",10,2,"ok",0.365
+size,"3D grid",10000,"selinv2011",10,2,"ok",0.276
+size,"3D grid",10000,"INLA",1,2,"ok",0.271
+size,"3D grid",10000,"excursions, diagonal",1,2,"ok",0.381
+size,"3D grid",10000,"selinv",1,2,"ok",0.262
+size,"3D grid",10000,"TMB, diagonal",1,2,"ok",0.364
+size,"3D grid",10000,"selinv, diagonal",10,2,"ok",0.207
+size,"3D grid",10000,"mgcv",4,2,"ok",0.481
+size,"3D grid",10000,"TMB",1,2,"ok",0.513
+size,"3D grid",10000,"INLA",10,2,"ok",0.270
+size,"3D grid",10000,"selinv, pure Rust",1,2,"ok",0.263
+size,"3D grid",10000,"selinv2011",1,2,"ok",0.262
+size,"3D grid",10000,"leftlooking",1,2,"ok",0.289
+size,"3D grid",10000,"mgcv",1,2,"ok",0.480
+size,"3D grid",10000,"selinv, pure Rust",10,2,"ok",0.278
+size,"3D grid",10000,"selinv",10,2,"ok",0.277
+size,"3D grid",10000,"leftlooking",10,2,"ok",0.302
+size,"3D grid",10000,"LMMsolver",1,2,"ok",0.394
+size,"3D grid",10000,"excursions, diagonal",4,2,"ok",0.382
+size,"3D grid",10000,"leftlooking",10,3,"ok",0.301
+size,"3D grid",10000,"selinv2011",1,3,"ok",0.262
+size,"3D grid",10000,"leftlooking",1,3,"ok",0.289
+size,"3D grid",10000,"mgcv",4,3,"ok",0.480
+size,"3D grid",10000,"INLA",1,3,"ok",0.271
+size,"3D grid",10000,"selinv2011",10,3,"ok",0.272
+size,"3D grid",10000,"TMB, diagonal",10,3,"ok",0.365
+size,"3D grid",10000,"selinv",1,3,"ok",0.262
+size,"3D grid",10000,"selinv",10,3,"ok",0.277
+size,"3D grid",10000,"selinv, diagonal",1,3,"ok",0.191
+size,"3D grid",10000,"TMB, diagonal",1,3,"ok",0.364
+size,"3D grid",10000,"LMMsolver",1,3,"ok",0.394
+size,"3D grid",10000,"INLA",10,3,"ok",0.271
+size,"3D grid",10000,"selinv, diagonal",10,3,"ok",0.207
+size,"3D grid",10000,"excursions, diagonal",4,3,"ok",0.381
+size,"3D grid",10000,"excursions, diagonal",1,3,"ok",0.381
+size,"3D grid",10000,"mgcv",1,3,"ok",0.464
+size,"3D grid",10000,"TMB",10,3,"ok",0.516
+size,"3D grid",10000,"selinv, pure Rust",1,3,"ok",0.265
+size,"3D grid",10000,"TMB",1,3,"ok",0.516
+size,"3D grid",10000,"selinv, pure Rust",10,3,"ok",0.279
+size,"AR(1) chain",100000,"dense inverse",1,1,"memory",NA
+size,"AR(1) chain",100000,"dense inverse",10,1,"memory",NA
+size,"AR(1) chain",100000,"Matrix solve",10,1,"memory",NA
+size,"AR(1) chain",100000,"Matrix solve",1,1,"memory",NA
+size,"AR(1) chain",100000,"sparseinv",1,1,"ok",0.311
+size,"AR(1) chain",100000,"sparseinv",1,2,"ok",0.316
+size,"AR(1) chain",100000,"sparseinv",1,3,"ok",0.312
+size,"nested effects",100000,"Matrix solve",1,1,"memory",NA
+size,"nested effects",100000,"dense inverse",10,1,"memory",NA
+size,"nested effects",100000,"sparseinv",1,1,"ok",0.381
+size,"nested effects",100000,"dense inverse",1,1,"memory",NA
+size,"nested effects",100000,"Matrix solve",10,1,"memory",NA
+size,"nested effects",100000,"sparseinv",1,2,"ok",0.381
+size,"nested effects",100000,"sparseinv",1,3,"ok",0.381
+size,"2D grid",100000,"dense inverse",1,1,"memory",NA
+size,"2D grid",100000,"sparseinv",1,1,"ok",0.774
+size,"2D grid",100000,"dense inverse",10,1,"memory",NA
+size,"2D grid",100000,"Matrix solve",10,1,"memory",NA
+size,"2D grid",100000,"Matrix solve",1,1,"memory",NA
+size,"2D SPDE",100000,"dense inverse",10,1,"memory",NA
+size,"2D SPDE",100000,"Matrix solve",1,1,"memory",NA
+size,"2D SPDE",100000,"Matrix solve",10,1,"memory",NA
+size,"2D SPDE",100000,"dense inverse",1,1,"memory",NA
+size,"2D SPDE",100000,"sparseinv",1,1,"ok",1.773
+size,"3D grid",100000,"Matrix solve",1,1,"memory",NA
+size,"3D grid",100000,"dense inverse",10,1,"memory",NA
+size,"3D grid",100000,"dense inverse",1,1,"memory",NA
+size,"3D grid",100000,"sparseinv",1,1,"timeout",0.002
+size,"3D grid",100000,"Matrix solve",10,1,"memory",NA
+size,"AR(1) chain",1000000,"Matrix solve",1,1,"memory",NA
+size,"AR(1) chain",1000000,"Matrix solve",10,1,"memory",NA
+size,"AR(1) chain",1000000,"dense inverse",1,1,"memory",NA
+size,"AR(1) chain",1000000,"sparseinv",1,1,"ok",0.879
+size,"AR(1) chain",1000000,"dense inverse",10,1,"memory",NA
+size,"AR(1) chain",1000000,"sparseinv",1,2,"ok",0.878
+size,"AR(1) chain",1000000,"sparseinv",1,3,"ok",0.879
+size,"nested effects",1000000,"Matrix solve",1,1,"memory",NA
+size,"nested effects",1000000,"sparseinv",1,1,"ok",1.362
+size,"nested effects",1000000,"dense inverse",10,1,"memory",NA
+size,"nested effects",1000000,"Matrix solve",10,1,"memory",NA
+size,"nested effects",1000000,"dense inverse",1,1,"memory",NA
+size,"nested effects",1000000,"sparseinv",1,2,"ok",1.362
+size,"nested effects",1000000,"sparseinv",1,3,"ok",1.362
+size,"2D grid",1000000,"dense inverse",1,1,"memory",NA
+size,"2D grid",1000000,"sparseinv",1,1,"ok",4.285
+size,"2D grid",1000000,"Matrix solve",10,1,"memory",NA
+size,"2D grid",1000000,"dense inverse",10,1,"memory",NA
+size,"2D grid",1000000,"Matrix solve",1,1,"memory",NA
+size,"2D SPDE",1000000,"sparseinv",1,1,"timeout",0.002
+size,"2D SPDE",1000000,"dense inverse",10,1,"memory",NA
+size,"2D SPDE",1000000,"Matrix solve",10,1,"memory",NA
+size,"2D SPDE",1000000,"Matrix solve",1,1,"memory",NA
+size,"2D SPDE",1000000,"dense inverse",1,1,"memory",NA
+size,"2D SPDE",1000000,"selinv, diagonal",1,2,"ok",2.441
+size,"2D SPDE",1000000,"TMB, diagonal",10,2,"ok",6.441
+size,"2D SPDE",1000000,"TMB",10,2,"ok",6.556
+size,"2D SPDE",1000000,"TMB",1,2,"ok",7.748
+size,"2D SPDE",1000000,"TMB, diagonal",1,2,"ok",7.067
+size,"2D SPDE",1000000,"selinv",10,2,"ok",8.002
+size,"2D SPDE",1000000,"selinv",1,2,"ok",7.897
+size,"2D SPDE",1000000,"selinv",10,3,"ok",8.110
+size,"2D SPDE",1000000,"selinv, diagonal",1,3,"ok",2.442
+size,"2D SPDE",1000000,"selinv",1,3,"ok",7.902
+size,"2D SPDE",1000000,"TMB",10,3,"ok",6.431
+size,"2D SPDE",1000000,"TMB, diagonal",10,3,"ok",7.070
+size,"2D SPDE",1000000,"TMB, diagonal",1,3,"ok",7.067
+size,"2D SPDE",1000000,"TMB",1,3,"ok",7.661
+density,"random, n = 2000",0.001,"dense inverse",1,1,"ok",0.298
+density,"random, n = 2000",0.001,"INLA",1,1,"ok",0.271
+density,"random, n = 2000",0.001,"selinv, pure Rust",1,1,"ok",0.175
+density,"random, n = 2000",0.001,"TMB",10,1,"ok",0.178
+density,"random, n = 2000",0.001,"leftlooking",1,1,"ok",0.175
+density,"random, n = 2000",0.001,"sparseinv",1,1,"ok",0.260
+density,"random, n = 2000",0.001,"dense inverse",10,1,"ok",0.299
+density,"random, n = 2000",0.001,"LMMsolver",1,1,"ok",0.264
+density,"random, n = 2000",0.001,"selinv",1,1,"ok",0.175
+density,"random, n = 2000",0.001,"Matrix solve",1,1,"ok",0.173
+density,"random, n = 2000",0.001,"selinv",10,1,"ok",0.175
+density,"random, n = 2000",0.001,"selinv, pure Rust",10,1,"ok",0.175
+density,"random, n = 2000",0.001,"INLA",10,1,"ok",0.271
+density,"random, n = 2000",0.001,"TMB",1,1,"ok",0.178
+density,"random, n = 2000",0.001,"excursions, diagonal",4,1,"ok",0.272
+density,"random, n = 2000",0.001,"leftlooking",10,1,"ok",0.175
+density,"random, n = 2000",0.001,"selinv2011",1,1,"ok",0.174
+density,"random, n = 2000",0.001,"TMB, diagonal",10,1,"ok",0.178
+density,"random, n = 2000",0.001,"excursions, diagonal",1,1,"ok",0.273
+density,"random, n = 2000",0.001,"selinv2011",10,1,"ok",0.174
+density,"random, n = 2000",0.001,"TMB, diagonal",1,1,"ok",0.177
+density,"random, n = 2000",0.001,"Matrix solve",10,1,"ok",0.173
+density,"random, n = 2000",0.001,"selinv, diagonal",1,1,"ok",0.174
+density,"random, n = 2000",0.001,"selinv, diagonal",10,1,"ok",0.180
+density,"random, n = 2000",0.001,"mgcv",4,1,"ok",0.189
+density,"random, n = 2000",0.001,"mgcv",1,1,"ok",0.191
+density,"random, n = 2000",0.001,"selinv",10,2,"ok",0.175
+density,"random, n = 2000",0.001,"TMB, diagonal",10,2,"ok",0.178
+density,"random, n = 2000",0.001,"selinv2011",1,2,"ok",0.174
+density,"random, n = 2000",0.001,"mgcv",4,2,"ok",0.189
+density,"random, n = 2000",0.001,"dense inverse",10,2,"ok",0.299
+density,"random, n = 2000",0.001,"mgcv",1,2,"ok",0.191
+density,"random, n = 2000",0.001,"INLA",10,2,"ok",0.271
+density,"random, n = 2000",0.001,"sparseinv",1,2,"ok",0.260
+density,"random, n = 2000",0.001,"Matrix solve",10,2,"ok",0.173
+density,"random, n = 2000",0.001,"dense inverse",1,2,"ok",0.298
+density,"random, n = 2000",0.001,"selinv2011",10,2,"ok",0.174
+density,"random, n = 2000",0.001,"LMMsolver",1,2,"ok",0.264
+density,"random, n = 2000",0.001,"TMB",1,2,"ok",0.178
+density,"random, n = 2000",0.001,"TMB, diagonal",1,2,"ok",0.178
+density,"random, n = 2000",0.001,"selinv, diagonal",10,2,"ok",0.174
+density,"random, n = 2000",0.001,"selinv, pure Rust",1,2,"ok",0.175
+density,"random, n = 2000",0.001,"Matrix solve",1,2,"ok",0.173
+density,"random, n = 2000",0.001,"excursions, diagonal",1,2,"ok",0.274
+density,"random, n = 2000",0.001,"TMB",10,2,"ok",0.178
+density,"random, n = 2000",0.001,"selinv, diagonal",1,2,"ok",0.174
+density,"random, n = 2000",0.001,"leftlooking",1,2,"ok",0.174
+density,"random, n = 2000",0.001,"excursions, diagonal",4,2,"ok",0.272
+density,"random, n = 2000",0.001,"selinv, pure Rust",10,2,"ok",0.175
+density,"random, n = 2000",0.001,"leftlooking",10,2,"ok",0.175
+density,"random, n = 2000",0.001,"INLA",1,2,"ok",0.271
+density,"random, n = 2000",0.001,"selinv",1,2,"ok",0.175
+density,"random, n = 2000",0.001,"selinv",1,3,"ok",0.175
+density,"random, n = 2000",0.001,"LMMsolver",1,3,"ok",0.265
+density,"random, n = 2000",0.001,"excursions, diagonal",1,3,"ok",0.274
+density,"random, n = 2000",0.001,"TMB",1,3,"ok",0.178
+density,"random, n = 2000",0.001,"selinv2011",10,3,"ok",0.174
+density,"random, n = 2000",0.001,"leftlooking",10,3,"ok",0.175
+density,"random, n = 2000",0.001,"selinv, pure Rust",10,3,"ok",0.175
+density,"random, n = 2000",0.001,"excursions, diagonal",4,3,"ok",0.272
+density,"random, n = 2000",0.001,"Matrix solve",10,3,"ok",0.174
+density,"random, n = 2000",0.001,"dense inverse",1,3,"ok",0.297
+density,"random, n = 2000",0.001,"leftlooking",1,3,"ok",0.175
+density,"random, n = 2000",0.001,"selinv, pure Rust",1,3,"ok",0.175
+density,"random, n = 2000",0.001,"Matrix solve",1,3,"ok",0.176
+density,"random, n = 2000",0.001,"INLA",10,3,"ok",0.271
+density,"random, n = 2000",0.001,"mgcv",1,3,"ok",0.190
+density,"random, n = 2000",0.001,"TMB, diagonal",10,3,"ok",0.178
+density,"random, n = 2000",0.001,"INLA",1,3,"ok",0.271
+density,"random, n = 2000",0.001,"selinv",10,3,"ok",0.175
+density,"random, n = 2000",0.001,"dense inverse",10,3,"ok",0.299
+density,"random, n = 2000",0.001,"sparseinv",1,3,"ok",0.261
+density,"random, n = 2000",0.001,"mgcv",4,3,"ok",0.189
+density,"random, n = 2000",0.001,"TMB",10,3,"ok",0.178
+density,"random, n = 2000",0.001,"selinv, diagonal",1,3,"ok",0.174
+density,"random, n = 2000",0.001,"selinv2011",1,3,"ok",0.174
+density,"random, n = 2000",0.001,"selinv, diagonal",10,3,"ok",0.174
+density,"random, n = 2000",0.001,"TMB, diagonal",1,3,"ok",0.178
+density,"random, n = 2000",0.002,"sparseinv",1,1,"ok",0.257
+density,"random, n = 2000",0.002,"TMB, diagonal",10,1,"ok",0.201
+density,"random, n = 2000",0.002,"leftlooking",1,1,"ok",0.174
+density,"random, n = 2000",0.002,"mgcv",4,1,"ok",0.214
+density,"random, n = 2000",0.002,"selinv, pure Rust",10,1,"ok",0.174
+density,"random, n = 2000",0.002,"TMB, diagonal",1,1,"ok",0.185
+density,"random, n = 2000",0.002,"Matrix solve",10,1,"ok",0.501
+density,"random, n = 2000",0.002,"INLA",1,1,"ok",0.271
+density,"random, n = 2000",0.002,"LMMsolver",1,1,"ok",0.252
+density,"random, n = 2000",0.002,"INLA",10,1,"ok",0.271
+density,"random, n = 2000",0.002,"selinv, pure Rust",1,1,"ok",0.174
+density,"random, n = 2000",0.002,"selinv",10,1,"ok",0.174
+density,"random, n = 2000",0.002,"selinv, diagonal",1,1,"ok",0.174
+density,"random, n = 2000",0.002,"mgcv",1,1,"ok",0.212
+density,"random, n = 2000",0.002,"Matrix solve",1,1,"ok",0.501
+density,"random, n = 2000",0.002,"TMB",1,1,"ok",0.215
+density,"random, n = 2000",0.002,"selinv, diagonal",10,1,"ok",0.173
+density,"random, n = 2000",0.002,"excursions, diagonal",4,1,"ok",0.278
+density,"random, n = 2000",0.002,"dense inverse",10,1,"ok",0.300
+density,"random, n = 2000",0.002,"dense inverse",1,1,"ok",0.298
+density,"random, n = 2000",0.002,"selinv",1,1,"ok",0.174
+density,"random, n = 2000",0.002,"leftlooking",10,1,"ok",0.174
+density,"random, n = 2000",0.002,"excursions, diagonal",1,1,"ok",0.273
+density,"random, n = 2000",0.002,"TMB",10,1,"ok",0.216
+density,"random, n = 2000",0.002,"selinv2011",10,1,"ok",0.174
+density,"random, n = 2000",0.002,"selinv2011",1,1,"ok",0.173
+density,"random, n = 2000",0.002,"mgcv",4,2,"ok",0.214
+density,"random, n = 2000",0.002,"Matrix solve",1,2,"ok",0.501
+density,"random, n = 2000",0.002,"sparseinv",1,2,"ok",0.257
+density,"random, n = 2000",0.002,"TMB, diagonal",10,2,"ok",0.186
+density,"random, n = 2000",0.002,"selinv",10,2,"ok",0.174
+density,"random, n = 2000",0.002,"LMMsolver",1,2,"ok",0.254
+density,"random, n = 2000",0.002,"TMB",10,2,"ok",0.216
+density,"random, n = 2000",0.002,"selinv, diagonal",10,2,"ok",0.173
+density,"random, n = 2000",0.002,"excursions, diagonal",1,2,"ok",0.273
+density,"random, n = 2000",0.002,"INLA",1,2,"ok",0.271
+density,"random, n = 2000",0.002,"leftlooking",1,2,"ok",0.175
+density,"random, n = 2000",0.002,"selinv, pure Rust",1,2,"ok",0.175
+density,"random, n = 2000",0.002,"leftlooking",10,2,"ok",0.174
+density,"random, n = 2000",0.002,"Matrix solve",10,2,"ok",0.503
+density,"random, n = 2000",0.002,"dense inverse",1,2,"ok",0.299
+density,"random, n = 2000",0.002,"selinv2011",1,2,"ok",0.174
+density,"random, n = 2000",0.002,"INLA",10,2,"ok",0.271
+density,"random, n = 2000",0.002,"TMB, diagonal",1,2,"ok",0.185
+density,"random, n = 2000",0.002,"TMB",1,2,"ok",0.215
+density,"random, n = 2000",0.002,"mgcv",1,2,"ok",0.211
+density,"random, n = 2000",0.002,"excursions, diagonal",4,2,"ok",0.278
+density,"random, n = 2000",0.002,"selinv2011",10,2,"ok",0.173
+density,"random, n = 2000",0.002,"selinv, pure Rust",10,2,"ok",0.174
+density,"random, n = 2000",0.002,"selinv, diagonal",1,2,"ok",0.174
+density,"random, n = 2000",0.002,"dense inverse",10,2,"ok",0.301
+density,"random, n = 2000",0.002,"selinv",1,2,"ok",0.174
+density,"random, n = 2000",0.002,"leftlooking",1,3,"ok",0.174
+density,"random, n = 2000",0.002,"Matrix solve",1,3,"ok",0.501
+density,"random, n = 2000",0.002,"selinv, pure Rust",1,3,"ok",0.173
+density,"random, n = 2000",0.002,"LMMsolver",1,3,"ok",0.252
+density,"random, n = 2000",0.002,"excursions, diagonal",4,3,"ok",0.278
+density,"random, n = 2000",0.002,"selinv, pure Rust",10,3,"ok",0.174
+density,"random, n = 2000",0.002,"leftlooking",10,3,"ok",0.174
+density,"random, n = 2000",0.002,"selinv2011",10,3,"ok",0.173
+density,"random, n = 2000",0.002,"dense inverse",1,3,"ok",0.298
+density,"random, n = 2000",0.002,"mgcv",4,3,"ok",0.215
+density,"random, n = 2000",0.002,"TMB",1,3,"ok",0.215
+density,"random, n = 2000",0.002,"dense inverse",10,3,"ok",0.301
+density,"random, n = 2000",0.002,"selinv2011",1,3,"ok",0.176
+density,"random, n = 2000",0.002,"TMB, diagonal",1,3,"ok",0.185
+density,"random, n = 2000",0.002,"excursions, diagonal",1,3,"ok",0.273
+density,"random, n = 2000",0.002,"INLA",10,3,"ok",0.271
+density,"random, n = 2000",0.002,"TMB, diagonal",10,3,"ok",0.186
+density,"random, n = 2000",0.002,"INLA",1,3,"ok",0.272
+density,"random, n = 2000",0.002,"selinv",1,3,"ok",0.173
+density,"random, n = 2000",0.002,"sparseinv",1,3,"ok",0.258
+density,"random, n = 2000",0.002,"Matrix solve",10,3,"ok",0.503
+density,"random, n = 2000",0.002,"mgcv",1,3,"ok",0.211
+density,"random, n = 2000",0.002,"selinv, diagonal",1,3,"ok",0.175
+density,"random, n = 2000",0.002,"selinv, diagonal",10,3,"ok",0.174
+density,"random, n = 2000",0.002,"TMB",10,3,"ok",0.216
+density,"random, n = 2000",0.002,"selinv",10,3,"ok",0.176
+scenario,"Time series, AR(1)",100000,"sparseinv",1,1,"ok",0.311
+scenario,"Time series, AR(1)",100000,"dense inverse",10,1,"memory",NA
+scenario,"Time series, AR(1)",100000,"Matrix solve",10,1,"memory",NA
+scenario,"Time series, AR(1)",100000,"Matrix solve",1,1,"memory",NA
+scenario,"Time series, AR(1)",100000,"dense inverse",1,1,"memory",NA
+scenario,"Time series, AR(1)",100000,"sparseinv",1,2,"ok",0.314
+scenario,"Time series, AR(1)",100000,"sparseinv",1,3,"ok",0.312
+scenario,"Smooth trend (RW2)",100000,"Matrix solve",10,1,"memory",NA
+scenario,"Smooth trend (RW2)",100000,"dense inverse",1,1,"memory",NA
+scenario,"Smooth trend (RW2)",100000,"sparseinv",1,1,"ok",0.342
+scenario,"Smooth trend (RW2)",100000,"Matrix solve",1,1,"memory",NA
+scenario,"Smooth trend (RW2)",100000,"dense inverse",10,1,"memory",NA
+scenario,"Smooth trend (RW2)",100000,"sparseinv",1,2,"ok",0.342
+scenario,"Smooth trend (RW2)",100000,"sparseinv",1,3,"ok",0.342
+scenario,"Nested random effects",100000,"Matrix solve",1,1,"memory",NA
+scenario,"Nested random effects",100000,"sparseinv",1,1,"ok",0.389
+scenario,"Nested random effects",100000,"dense inverse",10,1,"memory",NA
+scenario,"Nested random effects",100000,"dense inverse",1,1,"memory",NA
+scenario,"Nested random effects",100000,"Matrix solve",10,1,"memory",NA
+scenario,"Nested random effects",100000,"sparseinv",1,2,"ok",0.386
+scenario,"Nested random effects",100000,"sparseinv",1,3,"ok",0.381
+scenario,"Crossed random effects",20000,"Matrix solve",10,2,"ok",4.469
+scenario,"Crossed random effects",20000,"Matrix solve",1,2,"ok",7.352
+scenario,"Crossed random effects",20000,"Matrix solve",1,3,"ok",7.691
+scenario,"Crossed random effects",20000,"Matrix solve",10,3,"ok",8.096
+scenario,"Spatial grid",100000,"dense inverse",10,1,"memory",NA
+scenario,"Spatial grid",100000,"Matrix solve",10,1,"memory",NA
+scenario,"Spatial grid",100000,"sparseinv",1,1,"ok",0.777
+scenario,"Spatial grid",100000,"Matrix solve",1,1,"memory",NA
+scenario,"Spatial grid",100000,"dense inverse",1,1,"memory",NA
+scenario,"US counties (real)",3100,"dense inverse",10,1,"ok",0.437
+scenario,"US counties (real)",3100,"selinv, diagonal",10,1,"ok",0.176
+scenario,"US counties (real)",3100,"TMB, diagonal",10,1,"ok",0.178
+scenario,"US counties (real)",3100,"Matrix solve",1,1,"ok",1.175
+scenario,"US counties (real)",3100,"mgcv",4,1,"ok",0.202
+scenario,"US counties (real)",3100,"selinv, pure Rust",10,1,"ok",0.177
+scenario,"US counties (real)",3100,"selinv2011",1,1,"ok",0.174
+scenario,"US counties (real)",3100,"selinv2011",10,1,"ok",0.174
+scenario,"US counties (real)",3100,"dense inverse",1,1,"ok",0.435
+scenario,"US counties (real)",3100,"Matrix solve",10,1,"ok",1.175
+scenario,"US counties (real)",3100,"LMMsolver",1,1,"ok",0.279
+scenario,"US counties (real)",3100,"mgcv",1,1,"ok",0.217
+scenario,"US counties (real)",3100,"leftlooking",10,1,"ok",0.174
+scenario,"US counties (real)",3100,"selinv, pure Rust",1,1,"ok",0.174
+scenario,"US counties (real)",3100,"selinv",1,1,"ok",0.174
+scenario,"US counties (real)",3100,"leftlooking",1,1,"ok",0.174
+scenario,"US counties (real)",3100,"sparseinv",1,1,"ok",0.285
+scenario,"US counties (real)",3100,"INLA",10,1,"ok",0.271
+scenario,"US counties (real)",3100,"excursions, diagonal",4,1,"ok",0.279
+scenario,"US counties (real)",3100,"TMB",1,1,"ok",0.204
+scenario,"US counties (real)",3100,"INLA",1,1,"ok",0.271
+scenario,"US counties (real)",3100,"excursions, diagonal",1,1,"ok",0.279
+scenario,"US counties (real)",3100,"selinv",10,1,"ok",0.174
+scenario,"US counties (real)",3100,"TMB",10,1,"ok",0.214
+scenario,"US counties (real)",3100,"selinv, diagonal",1,1,"ok",0.175
+scenario,"US counties (real)",3100,"TMB, diagonal",1,1,"ok",0.181
+scenario,"US counties (real)",3100,"selinv, diagonal",1,2,"ok",0.174
+scenario,"US counties (real)",3100,"LMMsolver",1,2,"ok",0.280
+scenario,"US counties (real)",3100,"selinv, pure Rust",1,2,"ok",0.174
+scenario,"US counties (real)",3100,"excursions, diagonal",4,2,"ok",0.276
+scenario,"US counties (real)",3100,"TMB, diagonal",10,2,"ok",0.180
+scenario,"US counties (real)",3100,"leftlooking",1,2,"ok",0.176
+scenario,"US counties (real)",3100,"INLA",1,2,"ok",0.271
+scenario,"US counties (real)",3100,"TMB",1,2,"ok",0.204
+scenario,"US counties (real)",3100,"mgcv",1,2,"ok",0.216
+scenario,"US counties (real)",3100,"selinv",1,2,"ok",0.174
+scenario,"US counties (real)",3100,"mgcv",4,2,"ok",0.217
+scenario,"US counties (real)",3100,"leftlooking",10,2,"ok",0.174
+scenario,"US counties (real)",3100,"INLA",10,2,"ok",0.271
+scenario,"US counties (real)",3100,"selinv2011",1,2,"ok",0.174
+scenario,"US counties (real)",3100,"sparseinv",1,2,"ok",0.284
+scenario,"US counties (real)",3100,"dense inverse",10,2,"ok",0.436
+scenario,"US counties (real)",3100,"Matrix solve",10,2,"ok",1.175
+scenario,"US counties (real)",3100,"Matrix solve",1,2,"ok",1.175
+scenario,"US counties (real)",3100,"dense inverse",1,2,"ok",0.435
+scenario,"US counties (real)",3100,"TMB",10,2,"ok",0.204
+scenario,"US counties (real)",3100,"selinv, diagonal",10,2,"ok",0.174
+scenario,"US counties (real)",3100,"excursions, diagonal",1,2,"ok",0.279
+scenario,"US counties (real)",3100,"selinv",10,2,"ok",0.179
+scenario,"US counties (real)",3100,"TMB, diagonal",1,2,"ok",0.181
+scenario,"US counties (real)",3100,"selinv, pure Rust",10,2,"ok",0.174
+scenario,"US counties (real)",3100,"selinv2011",10,2,"ok",0.174
+scenario,"US counties (real)",3100,"selinv, diagonal",10,3,"ok",0.174
+scenario,"US counties (real)",3100,"selinv, pure Rust",1,3,"ok",0.174
+scenario,"US counties (real)",3100,"dense inverse",1,3,"ok",0.435
+scenario,"US counties (real)",3100,"excursions, diagonal",4,3,"ok",0.279
+scenario,"US counties (real)",3100,"dense inverse",10,3,"ok",0.436
+scenario,"US counties (real)",3100,"selinv2011",1,3,"ok",0.174
+scenario,"US counties (real)",3100,"selinv",10,3,"ok",0.174
+scenario,"US counties (real)",3100,"TMB, diagonal",1,3,"ok",0.181
+scenario,"US counties (real)",3100,"mgcv",1,3,"ok",0.216
+scenario,"US counties (real)",3100,"selinv, diagonal",1,3,"ok",0.174
+scenario,"US counties (real)",3100,"INLA",1,3,"ok",0.271
+scenario,"US counties (real)",3100,"selinv",1,3,"ok",0.174
+scenario,"US counties (real)",3100,"TMB, diagonal",10,3,"ok",0.181
+scenario,"US counties (real)",3100,"TMB",10,3,"ok",0.204
+scenario,"US counties (real)",3100,"Matrix solve",10,3,"ok",1.175
+scenario,"US counties (real)",3100,"selinv, pure Rust",10,3,"ok",0.174
+scenario,"US counties (real)",3100,"excursions, diagonal",1,3,"ok",0.276
+scenario,"US counties (real)",3100,"Matrix solve",1,3,"ok",1.175
+scenario,"US counties (real)",3100,"mgcv",4,3,"ok",0.217
+scenario,"US counties (real)",3100,"sparseinv",1,3,"ok",0.285
+scenario,"US counties (real)",3100,"LMMsolver",1,3,"ok",0.292
+scenario,"US counties (real)",3100,"leftlooking",1,3,"ok",0.176
+scenario,"US counties (real)",3100,"INLA",10,3,"ok",0.272
+scenario,"US counties (real)",3100,"leftlooking",10,3,"ok",0.177
+scenario,"US counties (real)",3100,"TMB",1,3,"ok",0.204
+scenario,"US counties (real)",3100,"selinv2011",10,3,"ok",0.174
+large,"Irregular mesh",140000,"sparseinv",1,1,"ok",3.409
+large,"Irregular mesh",140000,"dense inverse",10,1,"memory",NA
+large,"Irregular mesh",140000,"Matrix solve",1,1,"memory",NA
+large,"Irregular mesh",140000,"dense inverse",1,1,"memory",NA
+large,"Irregular mesh",140000,"Matrix solve",10,1,"memory",NA
+large,"Crossed effects",100000,"dense inverse",1,1,"memory",NA
+large,"Crossed effects",100000,"dense inverse",10,1,"memory",NA
+large,"Crossed effects",100000,"Matrix solve",1,1,"memory",NA
+large,"Crossed effects",100000,"sparseinv",1,1,"timeout",0.002
+large,"Crossed effects",100000,"Matrix solve",10,1,"memory",NA
+large,"Chain + 1 dense row",1000000,"Matrix solve",10,1,"memory",NA
+large,"Chain + 1 dense row",1000000,"Matrix solve",1,1,"memory",NA
+large,"Chain + 1 dense row",1000000,"sparseinv",1,1,"ok",1.058
+large,"Chain + 1 dense row",1000000,"dense inverse",1,1,"memory",NA
+large,"Chain + 1 dense row",1000000,"dense inverse",10,1,"memory",NA
+large,"Chain + 1 dense row",1000000,"sparseinv",1,2,"ok",1.058
+large,"Chain + 1 dense row",1000000,"sparseinv",1,3,"ok",1.060
+large,"2D grid + 10 dense rows",1000000,"Matrix solve",1,1,"memory",NA
+large,"2D grid + 10 dense rows",1000000,"dense inverse",10,1,"memory",NA
+large,"2D grid + 10 dense rows",1000000,"Matrix solve",10,1,"memory",NA
+large,"2D grid + 10 dense rows",1000000,"sparseinv",1,1,"timeout",0.002
+large,"2D grid + 10 dense rows",1000000,"dense inverse",1,1,"memory",NA
+large,"Random graph, 3 per row",100000,"dense inverse",10,1,"memory",NA
+large,"Random graph, 3 per row",100000,"sparseinv",1,1,"timeout",0.002
+large,"Random graph, 3 per row",100000,"dense inverse",1,1,"memory",NA
+large,"Random graph, 3 per row",100000,"Matrix solve",10,1,"memory",NA
+large,"Random graph, 3 per row",100000,"Matrix solve",1,1,"memory",NA
+large,"Random graph, 4 per row",100000,"Matrix solve",1,1,"memory",NA
+large,"Random graph, 4 per row",100000,"Matrix solve",10,1,"memory",NA
+large,"Random graph, 4 per row",100000,"sparseinv",1,1,"timeout",0.002
+large,"Random graph, 4 per row",100000,"dense inverse",1,1,"memory",NA
+large,"Random graph, 4 per row",100000,"dense inverse",10,1,"memory",NA
+large,"Random graph, 4 per row",100000,"selinv",1,2,"ok",5.594
+large,"Random graph, 4 per row",100000,"TMB",10,2,"ok",6.731
+large,"Random graph, 4 per row",100000,"selinv, diagonal",1,2,"ok",4.071
+large,"Random graph, 4 per row",100000,"TMB, diagonal",10,2,"ok",7.335
+large,"Random graph, 4 per row",100000,"selinv",10,2,"ok",8.232
+large,"Random graph, 4 per row",100000,"TMB",1,2,"ok",8.147
+large,"Random graph, 4 per row",100000,"selinv, diagonal",10,2,"ok",4.685
+large,"Random graph, 4 per row",100000,"TMB, diagonal",1,2,"ok",7.044
+large,"Random graph, 4 per row",100000,"selinv",10,3,"ok",7.824
+large,"Random graph, 4 per row",100000,"selinv, diagonal",1,3,"ok",4.070
+large,"Random graph, 4 per row",100000,"selinv, diagonal",10,3,"ok",4.686
+large,"Random graph, 4 per row",100000,"selinv",1,3,"ok",7.228
+large,"Random graph, 4 per row",100000,"TMB, diagonal",1,3,"ok",7.332
+large,"Random graph, 4 per row",100000,"TMB",1,3,"ok",7.768
+large,"Random graph, 4 per row",100000,"TMB",10,3,"ok",9.741
+large,"Random graph, 4 per row",100000,"TMB, diagonal",10,3,"ok",7.335

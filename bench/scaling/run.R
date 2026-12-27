@@ -4,6 +4,8 @@
 # stopped; delete them to start afresh. Progress is written to <out>.log.
 a <- commandArgs(TRUE); out <- if (length(a)) a[1] else "bench/results/full.csv"
 np <- if (length(a) > 1) as.integer(a[2]) else 3L
+repeated <- c("Crossed random effects: Matrix solve", outer(c("Random graph, 4 per row", "2D SPDE"), c("selinv", "TMB", "selinv, diagonal", "TMB, diagonal"),
+  paste, sep = ": ")) # slow, but measured in all processes because the first results were doubtful
 limit <- 60; setup <- 10; ram <- 10e9 # seconds per call, seconds for everything else, bytes per process
 suppressMessages(library(Matrix)); .libPaths(c(".Rlib", .libPaths()))
 source("bench/scaling/cases.R"); source("bench/scaling/methods.R")
@@ -39,10 +41,9 @@ for (k in seq_len(nrow(cases))) {
     s <- read.csv(status, stringsAsFactors = FALSE); mine <- s$part == part & s$family == family & s$method == m & s$cores == cores
     if (any(mine & s$value == value & s$process == p)) next                                   # done earlier
     if (any(mine & s$value == value & s$status != "ok")) next                                 # did not work the first time
-    if (part == "size" && any(mine & s$value < value & s$status %in% c("timeout", "memory", "skipped"))) { record(part, family, value, m, cores, p, "skipped"); next }
-    if (n >= large_n && isTRUE(methods[[m]]$small)) { record(part, family, value, m, cores, p, "left out"); next }
     need <- methods[[m]]$memory; if (!is.null(need) && need(n) > ram) { record(part, family, value, m, cores, p, "memory"); next }
-    if (p > 1) { d <- read.csv(out); if (any(d$part == part & d$family == family & d$value == value & d$method == m & d$cores == cores & d$seconds > 2)) next } # one process if slow
+    if (part == "size" && any(mine & s$value < value & s$status %in% c("timeout", "memory", "skipped"))) { record(part, family, value, m, cores, p, "skipped"); next }
+    if (p > 1 && !paste(family, m, sep = ": ") %in% repeated) { d <- read.csv(out); if (any(d$part == part & d$family == family & d$value == value & d$method == m & d$cores == cores & d$seconds > 2)) next } # one process if slow
     run(part, family, value, m, cores, p)
   }
   say(sprintf("%d of %d cases done: %s, %s, %s (%.0f minutes so far)", k, nrow(cases), part, family, format(value, scientific = FALSE, big.mark = ","), as.numeric(difftime(Sys.time(), start, units = "mins"))))
