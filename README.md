@@ -7,8 +7,10 @@ forming the dense inverse. A typical use is marginal variances from a sparse
 precision matrix.
 
 The method is the supernodal algorithm of Lin, Yang, Meza, Lu, Ying and E,
-*SelInv*, ACM TOMS 37(4):40, 2011. It targets macOS only: the dense kernels come from
-Apple's Accelerate.
+*SelInv*, ACM TOMS 37(4):40, 2011.
+
+It runs on macOS, Linux and Windows (64-bit). On a Mac the dense kernels come from Apple's
+Accelerate; everywhere else they are pure Rust, so no BLAS or other library is needed.
 
 ## Use
 
@@ -34,11 +36,21 @@ let d = z.diag();
 |---|---|
 | Rust tests | `cargo test --release` |
 | R tests | `R CMD build r/selinv`, then `R CMD check --no-manual` on the tarball |
-| Install the R package | `R CMD INSTALL r/selinv` (needs Rust; the first build downloads two crates and their dependencies) |
+| Install the R package | `R CMD INSTALL r/selinv` (needs Rust 1.80 or later, no internet) |
 | Copy core changes into the R package | `tools/sync-r.sh` |
-| All benchmarks, about 30 minutes | `bench/run-all.sh` |
+| Benchmarks | `bench/run-all.sh` (30 minutes), `Rscript bench/scaling/run.R` (over an hour) |
 
 ## Is it faster?
+
+**See [docs/PERFORMANCE.md](docs/PERFORMANCE.md)** for ten methods compared as n grows from 100 to
+1,000,000 and as the share of nonzeros grows, and [docs/METHODS.md](docs/METHODS.md) for a survey
+of the methods that exist. In short: at n = 1,000,000 with a few nonzeros per row selinv takes
+0.2 to 3.4 s, 1.7 to 3.6 times less than TMB, the closest competitor; for matrices with several
+percent nonzeros a dense inverse is better; for large 3D problems give it a better elimination order.
+
+![Time against n for five kinds of sparse matrix](docs/figures/scaling-n.png)
+
+The rest of this section is a closer comparison with TMB and with other algorithms.
 
 Measured on an Apple M5 (macOS 27.3, R 4.6.0) following a protocol drawn from the
 benchmarking literature: [bench/METHODOLOGY.md](bench/METHODOLOGY.md). Each R problem ran in
@@ -128,7 +140,7 @@ tables. The baselines in Rust were written for this project.
 
 ## Accuracy and limits
 
-* **Tests:** 72 Rust tests over about 10,000 matrices in 23 structural families, and about
+* **Tests:** 73 Rust tests over about 10,000 matrices in 23 structural families, and about
   2,650 R checks: every matrix class, statistical models with known answers, real data, and
   agreement with TMB, sparseinv, mgcv and nlme. In the benchmark every method agrees with
   independent refined solves to 5e-12 or better, selinv to 7e-13.
@@ -144,6 +156,8 @@ tables. The baselines in Rust were written for this project.
 * A factor larger than physical memory is an error. Ctrl-C works, but waits for the
   dense operation in progress (seconds on very large problems).
 * Real matrices only; the paper also covers complex symmetric ones.
+* Tests run on macOS, Linux (x86 and ARM) and Windows; on macOS before 13.3 the pure-Rust kernels
+  are used automatically, and `SELINV_PORTABLE=1` selects them on any Mac.
 * `R CMD check` gives one warning: Rust's standard library contains a call to `abort`.
 
 ## Layout
@@ -155,10 +169,12 @@ tables. The baselines in Rust were written for this project.
 | `src/inverse.rs` | selected inversion, Algorithms 3 and 4 |
 | `src/entries.rs` | entries at requested positions |
 | `src/sched.rs` | parallel tree traversal |
+| `src/dense/` | dense kernels: Accelerate and pure Rust |
 | `src/baseline.rs` | methods to compare with |
 | `tests/` | Rust tests |
 | `r/selinv/` | R package (contains a copy of `src/`) |
 | `bench/` | benchmark scripts and results |
+| `docs/` | performance page, survey of methods |
 
 ## Licence
 
