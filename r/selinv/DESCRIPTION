@@ -1,0 +1,17 @@
+Package: selinv
+Title: Fast Selected Inversion of Sparse Symmetric Matrices
+Version: 0.1.0
+Authors@R: person("Vinh", "Pham", role = c("aut", "cre"), email = "maintainer@example.com")
+Description: Computes the entries of the inverse of a sparse symmetric matrix
+    that lie on the sparsity pattern of its Cholesky (or LDL') factor, including
+    the whole diagonal, without forming the dense inverse. Implements the
+    supernodal 'SelInv' algorithm of Lin et al. (2011)
+    <doi:10.1145/1916461.1916464> in Rust.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: Matrix, methods
+Suggests: mgcv, nlme, sparseinv, spam, testthat (>= 3.0.0), TMB
+OS_type: unix
+SystemRequirements: macOS 13.3 or later, Cargo (Rust's package manager), rustc
+Config/testthat/edition: 3

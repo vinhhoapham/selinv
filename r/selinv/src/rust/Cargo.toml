@@ -1,0 +1,20 @@
+[package]
+name = "selinvr"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+# A copy of the core crate, kept in sync by tools/sync-r.sh so that the R package
+# is self-contained.
+selinv = { path = "selinv" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+
+[workspace]

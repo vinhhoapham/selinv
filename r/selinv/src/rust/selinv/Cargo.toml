@@ -1,0 +1,14 @@
+[package]
+name = "selinv"
+version = "0.1.0"
+edition = "2021"
+description = "Supernodal selected inversion of sparse symmetric matrices (Lin et al., ACM TOMS 37(4), 2011)"
+license = "MIT"
+
+[lib]
+name = "selinv"
+
+[dependencies]
+amd = "0.2.2"
+rayon = "1.10"
+

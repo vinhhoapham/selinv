@@ -1,0 +1,7 @@
+target/
+.Rlib/
+*.o
+*.so
+*.Rcheck/
+*.tar.gz
+.DS_Store

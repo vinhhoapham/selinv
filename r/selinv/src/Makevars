@@ -1,0 +1,19 @@
+RUST_DIR = rust
+LIBDIR = $(RUST_DIR)/target/release
+STATLIB = $(LIBDIR)/libselinvr.a
+PKG_LIBS = $(STATLIB) -framework Accelerate
+
+all: $(SHLIB)
+$(SHLIB): $(STATLIB)
+
+# Always ask cargo; it is a no-op when nothing changed. The recipe must belong to
+# $(STATLIB) itself, otherwise make 3.81 (macOS) does not relink $(SHLIB).
+.PHONY: all FORCE
+FORCE:
+$(STATLIB): FORCE
+	@export PATH="$$HOME/.cargo/bin:$$PATH"; unset CARGO_BUILD_TARGET; \
+	command -v cargo >/dev/null || { echo "selinv needs Rust: install it from https://rustup.rs"; exit 1; }; \
+	cargo build --release --locked --lib --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
+
+clean:
+	rm -rf $(SHLIB) $(OBJECTS) $(RUST_DIR)/target
