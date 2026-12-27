@@ -14,6 +14,9 @@
 //! ```
 
 pub mod baseline;
+#[cfg(not(target_pointer_width = "64"))]
+compile_error!("selinv needs a 64-bit platform");
+
 #[path = "dense/mod.rs"]
 pub mod blas;
 pub mod gen;

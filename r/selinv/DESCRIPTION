@@ -8,9 +8,10 @@ Description: Computes the entries of the inverse of a sparse symmetric matrix
     supernodal 'SelInv' algorithm of Lin et al. (2011)
     <doi:10.1145/1916461.1916464> in Rust.
 License: MIT + file LICENSE
+Copyright: see inst/COPYRIGHTS for the bundled Rust crates
 Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports: Matrix, methods
 Suggests: mgcv, nlme, sparseinv, spam, testthat (>= 3.0.0), TMB
-SystemRequirements: Cargo (Rust's package manager), rustc >= 1.77
+SystemRequirements: Cargo (Rust's package manager), rustc >= 1.80
 Config/testthat/edition: 3

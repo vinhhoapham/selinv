@@ -15,7 +15,9 @@ err <- NA
 if (proc == 1L) { # refined solves for a few columns: independent of every method compared
   n <- nrow(Q0); set.seed(1); cols <- sort(sample(n, min(n, 3))); ch <- Cholesky(fresh(), super = TRUE)
   x <- vapply(cols, function(j) { b <- numeric(n); b[j] <- 1; x <- as.vector(solve(ch, b)); x <- x + as.vector(solve(ch, b - as.vector(Q0 %*% x))); x[j] }, 0)
-  err <- max(abs(diagonal(m, Z, fresh())[cols] - x) / abs(x))
+  d <- diagonal(m, Z, fresh())
+  err <- max(abs(d[cols] - x) / abs(x))
+  if (startsWith(m, "Monte Carlo")) { e <- as.numeric(sparse_inv_diag(fresh())); err <- sqrt(mean((d / e - 1)^2)) } # RMS over all entries
 }
 nnz <- 2 * length(Q0@x) - nrow(Q0)
 write.table(data.frame(part, family, value, n = nrow(Q0), nnz, density = nnz / nrow(Q0)^2, method = m, process = proc, seconds = median(t), error = err),

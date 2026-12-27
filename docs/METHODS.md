@@ -63,7 +63,7 @@ Notation: n = dimension, L = Cholesky factor, k = number of samples/probes, b/a 
 | BLUPF90 | FSPAK or YAMS (`OPTION use_yams`); Monte Carlo REML / iterative programs suggested when it does not fit | [V, R15] |
 | DMU | DMUAI uses FSPAK (sparse) or LAPACK (dense); DMU4 needs all non-zeros in memory; DMU5 is PCG | [V, R28] |
 | ASReml | Average-information REML with sparse matrix methods; selected inverse surely used but no page describing it was opened | [M] |
-| mgcv | Reference manual has no mention of a sparse inverse subset; mostly dense/discretised algebra | [V] absence, [M] rest |
+| mgcv | Has an internal, undocumented inverse subset (`mgcv:::isa`, simplicial), found in the installed package | [V] |
 | spam | `solve`/`chol2inv` give the inverse; manual mentions no partial inverse. LGPL-2 or BSD-3 | [V] |
 | Matrix | Manual has no hit for "sparse inverse" or "selected inverse"; `chol2inv` gives a full inverse in a sparse class | [V] |
 | GPBoost (Apache-2.0, C++/R/Python, Dec 2026) | Vecchia-Laplace: CG + simulation for predictive variances, often > 10x faster than Lanczos at equal RMSE | [V, R22] |

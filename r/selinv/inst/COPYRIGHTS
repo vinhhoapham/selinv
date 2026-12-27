@@ -1,0 +1,13 @@
+The package bundles these Rust crates in src/rust/vendor.tar.gz, each under its own licence:
+
+amd 0.2.2: BSD-3-Clause. Authors: see repository. https://github.com/rwl/amd_order/
+autocfg 1.5.2: Apache-2.0 OR MIT. Authors: Josh Stone. https://github.com/cuviper/autocfg
+crossbeam-deque 0.8.8: MIT OR Apache-2.0. Authors: see repository. https://github.com/crossbeam-rs/crossbeam
+crossbeam-epoch 0.9.21: MIT OR Apache-2.0. Authors: see repository. https://github.com/crossbeam-rs/crossbeam
+crossbeam-utils 0.8.23: MIT OR Apache-2.0. Authors: see repository. https://github.com/crossbeam-rs/crossbeam
+either 1.19.0: MIT OR Apache-2.0. Authors: see repository. https://github.com/rayon-rs/either
+matrixmultiply 0.3.11: MIT/Apache-2.0. Authors: bluss, R. Janis Goldschmidt. https://github.com/bluss/matrixmultiply/
+num-traits 0.2.19: MIT OR Apache-2.0. Authors: The Rust Project Developers. https://github.com/rust-num/num-traits
+rawpointer 0.2.1: MIT/Apache-2.0. Authors: bluss. https://github.com/bluss/rawpointer/
+rayon 1.12.0: MIT OR Apache-2.0. Authors: see repository. https://github.com/rayon-rs/rayon
+rayon-core 1.13.0: MIT OR Apache-2.0. Authors: see repository. https://github.com/rayon-rs/rayon

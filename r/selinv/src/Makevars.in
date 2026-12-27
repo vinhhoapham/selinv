@@ -1,19 +1,26 @@
-# Generated from Makevars.in by configure.
-RUST_DIR = rust
-LIBDIR = $(RUST_DIR)/target/release
+# Generated from Makevars.in by configure (configure.win on Windows).
+TARGET = @TARGET@
+LIBDIR = rust/target/$(TARGET)/release
 STATLIB = $(LIBDIR)/libselinvr.a
 PKG_LIBS = $(STATLIB) @NATIVE_LIBS@
 
 all: $(SHLIB)
 $(SHLIB): $(STATLIB)
 
-# Always ask cargo; it is a no-op when nothing changed. The recipe must belong to
-# $(STATLIB) itself, otherwise make 3.81 (macOS) does not relink $(SHLIB).
+# Dependencies come from vendor.tar.gz, so no internet access is needed, and a private
+# CARGO_HOME leaves the user's cargo configuration and cache alone.
+# Always ask cargo; it is quick when nothing changed. The recipe must belong to
+# $(STATLIB) itself, otherwise make 3.81 (macOS) does not relink $(SHLIB); `touch` does
+# the same when cargo brings back an older build.
 .PHONY: all FORCE
 FORCE:
 $(STATLIB): FORCE
-	@export PATH="$$PATH:$$HOME/.cargo/bin"; unset CARGO_BUILD_TARGET; \
-	cargo build --release --locked --lib @FEATURES@ --manifest-path $(RUST_DIR)/Cargo.toml --target-dir $(RUST_DIR)/target
+	@export PATH="$$PATH:@CARGO_BIN@"; export CARGO_HOME="`pwd`/rust/.cargo-home"; \
+	unset CARGO_BUILD_TARGET CARGO_TARGET_DIR; cd rust && \
+	if [ ! -d vendor ] || [ vendor.tar.gz -nt vendor ]; then rm -rf vendor && tar -xzf vendor.tar.gz && touch vendor; fi && \
+	cargo build -j 2 --release --offline --locked --lib --target $(TARGET) @FEATURES@ \
+	  --config 'source.crates-io.replace-with="vendored"' --config 'source.vendored.directory="vendor"'
+	@touch $(STATLIB)
 
 clean:
-	rm -rf $(SHLIB) $(OBJECTS) $(RUST_DIR)/target
+	rm -rf $(SHLIB) $(OBJECTS) rust/target rust/vendor rust/.cargo-home

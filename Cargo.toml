@@ -2,6 +2,7 @@
 name = "selinv"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.80"
 description = "Supernodal selected inversion of sparse symmetric matrices (Lin et al., ACM TOMS 37(4), 2011)"
 license = "MIT"
 

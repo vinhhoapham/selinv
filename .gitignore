@@ -6,4 +6,7 @@ target/
 *.tar.gz
 .DS_Store
 r/selinv/src/Makevars
+r/selinv/src/Makevars.win
+r/selinv/src/rust/vendor/
+r/selinv/src/rust/.cargo-home/
 *.dll

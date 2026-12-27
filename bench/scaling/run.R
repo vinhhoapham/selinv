@@ -4,15 +4,20 @@ a <- commandArgs(TRUE); np <- if (length(a)) as.integer(a[1]) else 6L
 out <- if (length(a) > 1) a[2] else "bench/results/scaling-r.csv"
 limit <- 60; ram <- 10e9 # seconds per call, bytes per process
 suppressMessages(library(Matrix)); source("bench/scaling/problems.R"); source("bench/scaling/methods.R")
+cases <- cases[cases$part == "density" | cases$value <= as.numeric(Sys.getenv("SCALING_MAX_N", "Inf")), ]
 if (file.exists(out)) file.remove(out)
 status <- sub("csv$", "status.csv", out); cat("part,family,value,method,status,peak_gb\n", file = status)
 Sys.setenv(VECLIB_MAXIMUM_THREADS = "1", OMP_NUM_THREADS = "1")
+# Peak memory of every process; the first one also does the accuracy check, so the
+# report uses the smallest value.
+peaks <- sub("csv$", "memory.csv", out); cat("part,family,value,method,process,peak_gb\n", file = peaks)
 mac <- Sys.info()[["sysname"]] == "Darwin"
 run <- function(args) { # returns exit status and peak memory; the limit covers building the case too
   err <- tempfile(); base <- if (mac) "bench/rscript-accelerate.sh" else "Rscript"
   cmd <- c(if (mac) c("-l") else c("-v"), "timeout", as.character(limit + 30), base, "bench/scaling/worker.R", shQuote(args))
   st <- system2("/usr/bin/time", cmd, stdout = FALSE, stderr = err); l <- readLines(err, warn = FALSE)
   k <- grep("maximum resident|Maximum resident", l, value = TRUE); peak <- as.numeric(gsub("[^0-9]", "", k[1])) * if (mac) 1 else 1024
+  if (st == 0) cat(sprintf("%s,\"%s\",%s,\"%s\",%s,%.3f\n", args[1], args[2], args[3], args[4], args[5], peak / 1e9), file = peaks, append = TRUE)
   list(status = st, peak = peak / 1e9, message = paste(tail(grep("Error|error|cannot", l, value = TRUE), 1), collapse = ""))
 }
 set.seed(20261227); dead <- character()

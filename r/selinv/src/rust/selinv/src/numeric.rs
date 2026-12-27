@@ -58,21 +58,47 @@ fn query_memory() -> Option<usize> {
 
 #[cfg(windows)]
 fn query_memory() -> Option<usize> {
+    #[repr(C)]
+    struct MemoryStatusEx {
+        length: u32,
+        load: u32,
+        /// Total and available bytes of: physical memory, page file, address space.
+        sizes: [u64; 7],
+    }
     #[link(name = "kernel32")]
     extern "system" {
-        fn GetPhysicallyInstalledSystemMemory(kilobytes: *mut u64) -> i32;
+        fn GlobalMemoryStatusEx(status: *mut MemoryStatusEx) -> i32;
     }
-    let mut kb = 0u64;
-    // Safety: writes one u64.
-    let ok = unsafe { GetPhysicallyInstalledSystemMemory(&mut kb) } != 0;
-    ok.then(|| (kb as usize).saturating_mul(1024))
+    let mut s = MemoryStatusEx { length: std::mem::size_of::<MemoryStatusEx>() as u32, load: 0, sizes: [0; 7] };
+    // Safety: `s` has the documented layout and announces its size.
+    let ok = unsafe { GlobalMemoryStatusEx(&mut s) } != 0;
+    ok.then_some(s.sizes[0] as usize)
 }
 
 #[cfg(not(any(target_os = "macos", windows)))]
 fn query_memory() -> Option<usize> {
     let text = std::fs::read_to_string("/proc/meminfo").ok()?;
     let line = text.lines().find(|l| l.starts_with("MemTotal:"))?;
-    line.split_whitespace().nth(1)?.parse::<usize>().ok()?.checked_mul(1024)
+    let total = line.split_whitespace().nth(1)?.parse::<usize>().ok()?.checked_mul(1024)?;
+    // Containers and batch jobs can have less: cgroup v2, then v1 ("max" fails to parse).
+    let limit = ["/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"]
+        .iter()
+        .find_map(|f| std::fs::read_to_string(f).ok()?.trim().parse::<usize>().ok());
+    Some(limit.map_or(total, |l| l.min(total)))
+}
+
+/// A zeroed vector, or `None` instead of aborting the process if memory runs out.
+fn zeroed(len: usize) -> Option<Vec<f64>> {
+    if len == 0 {
+        return Some(Vec::new());
+    }
+    let layout = std::alloc::Layout::array::<f64>(len).ok()?;
+    // Safety: non-zero size; all-zero bytes are a valid f64; length and capacity match
+    // the allocation, which comes from the global allocator as Vec requires.
+    unsafe {
+        let p = std::alloc::alloc_zeroed(layout) as *mut f64;
+        (!p.is_null()).then(|| Vec::from_raw_parts(p, len, len))
+    }
 }
 
 /// Grow-only buffer access; contents are unspecified.
@@ -267,8 +293,8 @@ impl Factor {
         if bytes > physical_memory() {
             return Err(Error::TooLarge(bytes));
         }
-        let mut val = vec![0.0; sym.val_ptr[ns]];
-        let mut d = if kind == FactorKind::Ldlt { vec![0.0; d_ptr[ns]] } else { Vec::new() };
+        let mut val = zeroed(sym.val_ptr[ns]).ok_or(Error::TooLarge(bytes))?;
+        let mut d = zeroed(if kind == FactorKind::Ldlt { d_ptr[ns] } else { 0 }).ok_or(Error::TooLarge(bytes))?;
         let mut stats = vec![0.0; 2 * ns];
         let (vs, ds, st) = (Shared::new(&mut val), Shared::new(&mut d), Shared::new(&mut stats));
 

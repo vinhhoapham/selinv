@@ -1,3 +1,5 @@
-library(testthat)
-library(selinv)
-test_check("selinv")
+if (requireNamespace("testthat", quietly = TRUE)) {
+  library(testthat)
+  library(selinv)
+  test_check("selinv")
+}

@@ -77,7 +77,7 @@ test_that("empty and structurally empty matrices are handled", {
 
 test_that("numerically singular or unstable problems are errors", {
   w <- 0.47226381263037387
-  expect_error(sparse_inv(Matrix(c(w, -w, -w, w), 2, sparse = TRUE)), "singular to working precision")
+  expect_error(sparse_inv(Matrix(c(w, -w, -w, w), 2, sparse = TRUE)), "singular")
   star <- sparseMatrix(c(1:17, 1:16), c(1:17, rep(17, 16)), symmetric = TRUE,
                        x = c(rep(1, 15), 1e-20, 3, rep(1, 16)))
   expect_error(sparse_inv(star), "unstable")

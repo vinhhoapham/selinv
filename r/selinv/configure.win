@@ -1,0 +1,25 @@
+#!/bin/sh
+# R on Windows uses a GNU-type toolchain, whatever rustc's default target is.
+cargo_bin="`cygpath "$USERPROFILE" 2>/dev/null || echo "$HOME"`/.cargo/bin"
+PATH="$PATH:$cargo_bin"; export PATH
+need() { # need <message>: stop with advice
+  echo "" >&2; echo "selinv cannot be built from source: $1" >&2
+  echo "Rust 1.80 or later is required, see https://rustup.rs" >&2; exit 1
+}
+command -v cargo >/dev/null 2>&1 || need "cargo was not found."
+command -v rustc >/dev/null 2>&1 || need "rustc was not found."
+echo "using `cargo --version`"; echo "using `rustc --version`"
+minor=`rustc --version | sed -n 's/^rustc 1\.\([0-9]*\)\..*/\1/p'`
+[ -z "$minor" ] || [ "$minor" -ge 80 ] || need "this Rust is too old."
+
+arch=`"${R_HOME}/bin${R_ARCH_BIN}/Rscript.exe" -e 'cat(R.version$arch)' 2>/dev/null`
+case "$arch" in
+  aarch64) target=aarch64-pc-windows-gnullvm ;;
+  *) target=x86_64-pc-windows-gnu ;;
+esac
+if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed | grep -q "$target"; then
+  need "the Rust target $target is missing; run: rustup target add $target"
+fi
+libs="-lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lkernel32"
+sed -e "s|@NATIVE_LIBS@|$libs|" -e "s|@FEATURES@||" -e "s|@TARGET@|$target|" \
+    -e "s|@CARGO_BIN@|$cargo_bin|" src/Makevars.in > src/Makevars.win
