@@ -11,6 +11,8 @@
 
 #![allow(clippy::too_many_arguments)]
 
+use rayon::iter::{IndexedParallelIterator, IntoParallelIterator, ParallelIterator};
+
 #[cfg(all(target_os = "macos", not(feature = "portable")))]
 #[path = "accelerate.rs"]
 mod backend;
@@ -19,20 +21,107 @@ mod backend;
 mod backend;
 
 pub(crate) use backend::BlasThreading;
-pub use backend::{syrk_lower, sytrf_lower, sytri_lower};
+pub use backend::{sytrf_lower, sytri_lower};
+pub(crate) use backend::SECONDS_PER_FLOP;
 
-use crate::sched::stopped;
-use backend::{LEAF, POTRF_LEAF};
+use crate::sched::{on_worker, stopped};
+use backend::{LEAF, PAR_FLOPS, POTRF_LEAF};
 
 /// Name of the dense backend compiled in.
 pub const BACKEND: &str = if cfg!(all(target_os = "macos", not(feature = "portable"))) { "Accelerate" } else { "portable (pure Rust)" };
+
+/// Pointers handed to parallel pieces. Every piece writes its own part of the output
+/// and only reads the inputs, which nobody writes meanwhile.
+#[derive(Clone, Copy)]
+struct Mut(*mut f64);
+#[derive(Clone, Copy)]
+struct Ref(*const f64);
+unsafe impl Send for Mut {}
+unsafe impl Sync for Mut {}
+unsafe impl Send for Ref {}
+unsafe impl Sync for Ref {}
+impl Mut {
+    /// (A method, so that closures capture the wrapper and not the bare pointer.)
+    unsafe fn at(self, offset: usize) -> *mut f64 {
+        self.0.add(offset)
+    }
+}
+impl Ref {
+    unsafe fn at(self, offset: usize) -> *const f64 {
+        self.0.add(offset)
+    }
+}
+
+/// Whether an operation of this size should be split between threads.
+fn split(flops: f64) -> bool {
+    flops > PAR_FLOPS && on_worker()
+}
 
 /// C <- alpha op(A) op(B) + beta C
 pub unsafe fn gemm(ta: bool, tb: bool, m: usize, n: usize, k: usize, alpha: f64, a: *const f64, lda: usize, b: *const f64, ldb: usize, beta: f64, c: *mut f64, ldc: usize) {
     if m == 0 || n == 0 {
         return;
     }
+    if split(2.0 * m as f64 * n as f64 * k as f64) && m.max(n) >= 32 {
+        // Halve the output along its longer side, on a multiple of the kernels' tile size.
+        let (a, b, c) = (Ref(a), Ref(b), Mut(c));
+        if n >= m {
+            let h = (n / 2).next_multiple_of(8);
+            let skip = if tb { h } else { h * ldb };
+            rayon::join(
+                || gemm(ta, tb, m, h, k, alpha, a.at(0), lda, b.at(0), ldb, beta, c.at(0), ldc),
+                || gemm(ta, tb, m, n - h, k, alpha, a.at(0), lda, b.at(skip), ldb, beta, c.at(h * ldc), ldc),
+            );
+        } else {
+            let h = (m / 2).next_multiple_of(8);
+            let skip = if ta { h * lda } else { h };
+            rayon::join(
+                || gemm(ta, tb, h, n, k, alpha, a.at(0), lda, b.at(0), ldb, beta, c.at(0), ldc),
+                || gemm(ta, tb, m - h, n, k, alpha, a.at(skip), lda, b.at(0), ldb, beta, c.at(h), ldc),
+            );
+        }
+        return;
+    }
     backend::gemm(ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
+}
+
+/// Lower triangle of C <- alpha A A' + beta C, A is n x k. The upper one is untouched.
+pub unsafe fn syrk_lower(n: usize, k: usize, alpha: f64, a: *const f64, lda: usize, beta: f64, c: *mut f64, ldc: usize) {
+    if split(n as f64 * n as f64 * k as f64) && n >= 64 {
+        let h = (n / 2).next_multiple_of(8);
+        let (a, c) = (Ref(a), Mut(c));
+        rayon::join(
+            || gemm(false, true, n - h, h, k, alpha, a.at(h), lda, a.at(0), lda, beta, c.at(h), ldc),
+            || {
+                rayon::join(
+                    || syrk_lower(h, k, alpha, a.at(0), lda, beta, c.at(0), ldc),
+                    || syrk_lower(n - h, k, alpha, a.at(h), lda, beta, c.at(h * (ldc + 1)), ldc),
+                )
+            },
+        );
+        return;
+    }
+    backend::syrk_lower(n, k, alpha, a, lda, beta, c, ldc)
+}
+
+/// Lower trapezoid (i >= j) of C <- alpha A B + beta C, where A is m x k, B is k x n and
+/// m >= n. For products known to be symmetric in their top n rows, such as L D L'.
+pub unsafe fn gemm_lower(m: usize, n: usize, k: usize, alpha: f64, a: *const f64, lda: usize, b: *const f64, ldb: usize, beta: f64, c: *mut f64, ldc: usize) {
+    if n <= 16 {
+        let mut top = [0.0f64; 256];
+        gemm(false, false, n, n, k, alpha, a, lda, b, ldb, 0.0, top.as_mut_ptr(), n);
+        for j in 0..n {
+            for i in j..n {
+                let v = c.add(i + j * ldc);
+                *v = top[i + j * n] + if beta == 0.0 { 0.0 } else { beta * *v };
+            }
+        }
+        return gemm(false, false, m - n, n, k, alpha, a.add(n), lda, b, ldb, beta, c.add(n), ldc);
+    }
+    let h = (n / 2).next_multiple_of(8);
+    gemm_lower(h, h, k, alpha, a, lda, b, ldb, beta, c, ldc);
+    gemm(false, false, m - h, h, k, alpha, a.add(h), lda, b, ldb, beta, c.add(h), ldc);
+    gemm_lower(m - h, n - h, k, alpha, a.add(h), lda, b.add(h * ldb), ldb, beta, c.add(h * (ldc + 1)), ldc);
 }
 
 /// B <- B inv(L) (`trans=false`) or B inv(L') (`trans=true`); B is m x n
@@ -42,6 +131,16 @@ pub unsafe fn trsm_right_lower(trans: bool, m: usize, n: usize, l: *const f64, l
     }
     if n <= SMALL && m <= 4 * SMALL {
         return small_trsm(trans, m, n, l, ldl, b, ldb);
+    }
+    if split(m as f64 * n as f64 * n as f64) && m >= 64 {
+        // Rows of B are independent of each other.
+        let h = (m / 2).next_multiple_of(8);
+        let (l, b) = (Ref(l), Mut(b));
+        rayon::join(
+            || trsm_right_lower(trans, h, n, l.at(0), ldl, b.at(0), ldb),
+            || trsm_right_lower(trans, m - h, n, l.at(0), ldl, b.at(h), ldb),
+        );
+        return;
     }
     if n > LEAF {
         if n > BIG && stopped() {
@@ -101,8 +200,13 @@ pub unsafe fn inverse_from_cholesky(n: usize, a: *mut f64, lda: usize, work: &mu
     let h = n / 2;
     let r = n - h;
     trsm_right_lower(false, r, h, a, lda, a.add(h), lda); // L21 inv(L11)
-    inverse_from_cholesky(r, a.add(h * (lda + 1)), lda, work);
-    inverse_from_cholesky(h, a, lda, work);
+    if split((n as f64).powi(3) / 4.0) {
+        let a = Mut(a); // the two diagonal blocks are disjoint
+        rayon::join(|| inverse_from_cholesky(r, a.at(h * (lda + 1)), lda, &mut Vec::new()), || inverse_from_cholesky(h, a.at(0), lda, work));
+    } else {
+        inverse_from_cholesky(r, a.add(h * (lda + 1)), lda, work);
+        inverse_from_cholesky(h, a, lda, work);
+    }
     complete_inverse(h, r, a, lda, work);
 }
 
@@ -210,6 +314,15 @@ unsafe fn complete_inverse(h: usize, r: usize, a: *mut f64, lda: usize, work: &m
 /// Largest indefinite block inverted without splitting.
 const LDLT_LEAF: usize = 48;
 
+/// Run `strip(start)` for start = 0, nb, 2 nb, ... < n, in parallel if n is large.
+fn for_strips(n: usize, nb: usize, strip: &(dyn Fn(usize) + Sync)) {
+    if n >= 768 && on_worker() {
+        (0..n.div_ceil(nb)).into_par_iter().with_min_len(2).for_each(|k| strip(k * nb));
+    } else {
+        (0..n).step_by(nb).for_each(strip);
+    }
+}
+
 /// Blocks wider than this check for interruption while they are processed.
 const BIG: usize = 1024;
 
@@ -273,7 +386,11 @@ unsafe fn small_inverse(n: usize, a: *mut f64, lda: usize) {
 /// Copy the strict lower triangle onto the upper one, cache-blocked.
 pub unsafe fn mirror_lower(n: usize, a: *mut f64, ld: usize) {
     const NB: usize = 32;
-    for jj in (0..n).step_by(NB) {
+    let a = Mut(a);
+    // Columns jj.. of the lower triangle and rows jj.. of the upper one: disjoint for
+    // different jj.
+    let strip = |jj: usize| {
+        let a = a.at(0);
         for ii in (jj..n).step_by(NB) {
             for j in jj..(jj + NB).min(n) {
                 for i in ii.max(j + 1)..(ii + NB).min(n) {
@@ -281,13 +398,18 @@ pub unsafe fn mirror_lower(n: usize, a: *mut f64, ld: usize) {
                 }
             }
         }
-    }
+    };
+    for_strips(n, NB, &strip);
 }
 
 /// Replace a nearly symmetric matrix by its symmetric part.
 pub unsafe fn symmetrize(n: usize, a: *mut f64, ld: usize) {
     const NB: usize = 32;
-    for jj in (0..n).step_by(NB) {
+    let a = Mut(a);
+    // Columns jj.. of the lower triangle and rows jj.. of the upper one: disjoint for
+    // different jj.
+    let strip = |jj: usize| {
+        let a = a.at(0);
         for ii in (jj..n).step_by(NB) {
             for j in jj..(jj + NB).min(n) {
                 for i in ii.max(j + 1)..(ii + NB).min(n) {
@@ -297,5 +419,6 @@ pub unsafe fn symmetrize(n: usize, a: *mut f64, ld: usize) {
                 }
             }
         }
-    }
+    };
+    for_strips(n, NB, &strip);
 }

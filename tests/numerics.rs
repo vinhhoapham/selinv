@@ -651,3 +651,28 @@ fn large_dense_indefinite_blocks() {
         }
     }
 }
+
+/// Growth inside a supernode, which only the product of backward error and condition number
+/// reveals: the result without pivoting has a relative error of 8e-4.
+#[test]
+fn growth_without_pivoting_is_an_error() {
+    let a = SymCsc::from_lower_triplets(3, &[(0, 0, 9e-7), (1, 0, -4.0), (2, 0, 4.0), (1, 1, 4.0), (2, 1, -2.0), (2, 2, 7e-7)]);
+    assert!(matches!(selected_inverse(&a, &Options::selinv2011()), Err(Error::Unstable(_))));
+    let z = selected_inverse(&a, &Options::default()).unwrap();
+    assert!((z.get(0, 0).unwrap() / 270270.1 - 1.0).abs() < 1e-5);
+}
+
+/// Rows connected to everything must not make an ordering quadratic.
+#[test]
+fn orderings_handle_dense_rows() {
+    let n = 200_000u32;
+    let mut t: Vec<_> = (0..n).map(|i| (i, i, if i < 3 { 2.0 * n as f64 } else { 8.0 })).collect();
+    t.extend((0..3).flat_map(|j| (j + 1..n).map(move |i| (i, j, 1.0))));
+    let a = SymCsc::from_lower_triplets(n as usize, &t);
+    for ordering in [Ordering::Mmd, Ordering::NestedDissection, Ordering::Auto] {
+        let t0 = std::time::Instant::now();
+        let z = selected_inverse(&a, &Options { ordering: ordering.clone(), ..Default::default() }).unwrap();
+        assert!(z.symbolic().nnz_l() < 5 * n as usize, "{ordering:?}");
+        assert!(t0.elapsed().as_secs_f64() < 5.0, "{ordering:?} took {:?}", t0.elapsed()); // was minutes
+    }
+}

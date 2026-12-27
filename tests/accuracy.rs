@@ -56,7 +56,7 @@ fn matches_dense_inverse_for_every_configuration() {
         let tol = if name == "helmholtz" { 1e-7 } else { 1e-10 };
         for ordering in [Ordering::Amd, Ordering::Natural] {
             for relax in [Relax::default(), Relax::none()] {
-                for kernel in [Kernel::Auto, Kernel::Scalar, Kernel::Gather, Kernel::BlockInPlace] {
+                for kernel in [Kernel::Auto, Kernel::Scalar, Kernel::Gather, Kernel::BlockInPlace, Kernel::LeftLooking] {
                     for method in [Method::Auto, Method::Ldlt] {
                         for threads in [1, 4] {
                             let o = Options { ordering: ordering.clone(), relax, method, kernel, threads };
@@ -218,7 +218,7 @@ fn asymmetric_input_is_rejected_despite_a_huge_entry() {
 }
 
 #[test]
-fn parallel_equals_sequential_bitwise() {
+fn parallel_is_reproducible_and_agrees_with_sequential() {
     let mut star: Vec<_> = (0..200_000u32).map(|i| (i, i, 5.0)).collect();
     star.extend((0..199_999u32).map(|i| (199_999, i, 0.001)));
     let cases = [
@@ -229,9 +229,18 @@ fn parallel_equals_sequential_bitwise() {
         gen::random(300_000, 0.0, 1.0, false, 1), // forest of single nodes
     ];
     for a in &cases {
-        let want = selected_inverse(a, &Options::default()).unwrap().to_csc(false);
+        let run = |threads| selected_inverse(a, &Options { threads, ..Default::default() }).unwrap().to_csc(false);
+        let want = run(1);
         for threads in [2, 7, usize::MAX] {
-            assert!(selected_inverse(a, &Options { threads, ..Default::default() }).unwrap().to_csc(false) == want);
+            // Large operations are split differently for different thread counts, which
+            // changes the last digits; for a given count nothing may depend on timing.
+            let got = run(threads);
+            assert!(got == run(threads), "{threads} threads: not reproducible");
+            assert_eq!((&got.colptr, &got.rowidx), (&want.colptr, &want.rowidx));
+            let top = want.values.iter().fold(0.0f64, |m, v| m.max(v.abs()));
+            for (x, y) in got.values.iter().zip(&want.values) {
+                assert!((x - y).abs() <= 1e-12 * top, "{threads} threads: {x} {y}");
+            }
         }
     }
 }
@@ -242,4 +251,45 @@ fn oversized_factor_is_an_error() {
     let relax = Relax { enabled: true, cols: [usize::MAX; 3], zeros: [1.0; 3] };
     let r = selected_inverse(&a, &Options { relax, ordering: Ordering::Natural, ..Default::default() });
     assert!(matches!(r, Err(Error::TooLarge(_))));
+}
+
+#[test]
+fn original_selinv_configuration_matches_dense_inverse() {
+    let mut refused = 0;
+    for (name, a, spd) in problems() {
+        let dense = dense_inverse(&a, spd).unwrap();
+        for ordering in [Ordering::Mmd, Ordering::Natural] {
+            for relax in [Relax::none(), Relax::default()] {
+                for kernel in [Kernel::BlockInPlace, Kernel::Auto] {
+                    for threads in [1, 4] {
+                        let o = Options { ordering: ordering.clone(), relax, kernel, threads, ..Options::selinv2011() };
+                        // Without any pivoting a strongly indefinite matrix may be refused.
+                        if name == "helmholtz" && selected_inverse(&a, &o).is_err() {
+                            refused += 1;
+                            continue;
+                        }
+                        check(&format!("{name} {o:?}"), &a, &o, &dense, if name == "helmholtz" { 1e-7 } else { 1e-10 });
+                    }
+                }
+            }
+        }
+    }
+    println!("helmholtz: refused {refused} of 16 configurations");
+    // Larger problems, where supernodes are wide and the work is split between threads.
+    for a in [gen::laplace3d(22, 22, 22, 0.05), gen::fem3d(9, 9, 9, 3, 1), gen::spde2d(70, 70, 0.2)] {
+        let want = selected_inverse(&a, &Options::default()).unwrap();
+        let sym = Arc::new(Symbolic::analyze(&a, &Ordering::Mmd, Relax::none()).unwrap());
+        for threads in [1, 6] {
+            let f = Factor::new(sym.clone(), &a, Method::LdlNoPivot, threads).unwrap();
+            assert_eq!((f.kind(), f.negative_pivots()), (FactorKind::Ldlt, 0));
+            assert!((f.log_abs_det() - want.log_abs_det()).abs() < 1e-9 * want.log_abs_det().abs());
+            assert!(f.backward_error(&a) < 1e-13);
+            for kernel in [Kernel::BlockInPlace, Kernel::Auto, Kernel::LeftLooking] {
+                let z = f.clone().selected_inverse(kernel, threads).unwrap();
+                for (x, y) in z.diag().iter().zip(want.diag()) {
+                    assert!((x - y).abs() < 1e-11 * y, "{x} {y}");
+                }
+            }
+        }
+    }
 }

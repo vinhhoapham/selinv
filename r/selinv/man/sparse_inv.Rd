@@ -9,11 +9,11 @@
   pattern of \code{A}, without forming the dense inverse.
 }
 \usage{
-sparse_inv(A, pattern = c("L", "A"), method = c("auto", "cholesky", "ldlt"),
+sparse_inv(A, pattern = c("L", "A"), method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"),
            perm = NULL, threads = 1L, relax = TRUE)
-sparse_inv_diag(A, method = c("auto", "cholesky", "ldlt"), perm = NULL,
+sparse_inv_diag(A, method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"), perm = NULL,
                 threads = 1L, relax = TRUE)
-sparse_inv_at(A, i, j = NULL, method = c("auto", "cholesky", "ldlt"),
+sparse_inv_at(A, i, j = NULL, method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"),
               perm = NULL, threads = 1L, relax = TRUE)
 }
 \arguments{
@@ -25,11 +25,22 @@ sparse_inv_at(A, i, j = NULL, method = c("auto", "cholesky", "ldlt"),
     repeated positions are allowed. All are checked before anything is computed. Names, logicals, factors and data
     frames are not accepted.}
   \item{method}{\code{"auto"} tries Cholesky and falls back to LDL' if \code{A}
-    is not positive definite.}
+    is not positive definite. \code{"selinv2011"} follows the original SelInv
+    program step by step: multiple minimum degree ordering, exact supernodes, the
+    LDL' factorization of Ng and Peyton without pivoting, and Algorithm 4 of the
+    paper. Rows with very many nonzeros are ordered last, which the original does not do.
+    It gives the same results, usually more slowly, ignores \code{relax}, and refuses
+    more indefinite matrices as unstable.
+    \code{"leftlooking"} is the task-parallel algorithm of Jacquelin et al. (2016)
+    after the default factorization; it needs twice the memory, and with several
+    threads the last digits can vary from run to run.}
   \item{perm}{optional fill-reducing permutation of \code{1:nrow(A)}; the
-    default is approximate minimum degree.}
-  \item{threads}{maximal number of threads. Small problems always use one.
-    Several threads help most for large two-dimensional problems.}
+    default is approximate minimum degree, or nested dissection where that
+    promises much less work (large 3D problems, for example).}
+  \item{threads}{maximal number of threads. Small problems always use one. For a
+    given number of threads results are reproducible; between different numbers
+    they can differ in the last digits, and a badly conditioned matrix close to the
+    limits of the accuracy checks may be accepted with one number and refused with another.}
   \item{relax}{merge similar supernodes. Usually faster; adds some entries to
     \code{pattern = "L"}.}
 }
@@ -61,6 +72,17 @@ sparse_inv_at(A, i, j = NULL, method = c("auto", "cholesky", "ldlt"),
   algorithm for selected inversion of a sparse symmetric matrix. \emph{ACM
   Transactions on Mathematical Software} \bold{37}(4), 40.
   \doi{10.1145/1916461.1916464}
+
+  Jacquelin, M., Lin, L., Jia, W., Zhao, Y. and Yang, C. (2016) A left-looking
+  selected inversion algorithm and task parallelism on shared memory systems.
+  \emph{arXiv:1604.02528}.
+
+  Ng, E. and Peyton, B. (1993) Block sparse Cholesky algorithms on advanced
+  uniprocessor computers. \emph{SIAM Journal on Scientific Computing} \bold{14}(5),
+  1034--1056. \doi{10.1137/0914063}
+
+  Liu, J. W. H. (1985) Modification of the minimum-degree algorithm by multiple
+  elimination. \emph{ACM Transactions on Mathematical Software} \bold{11}(2), 141--153.
 }
 \examples{
 library(Matrix)

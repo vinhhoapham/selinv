@@ -35,7 +35,7 @@ pub fn selected_entries(
     if let Some(k) = at.iter().position(|&(i, j)| i.max(j) as usize >= n) {
         return Err(Error::InvalidInput(format!("requested position {} is outside the matrix", k + 1)));
     }
-    let sym = Symbolic::analyze(a, &opts.ordering, opts.relax)?;
+    let sym = Symbolic::analyze_threaded(a, &opts.ordering, opts.relax, opts.threads)?;
     let mut missing: Vec<(u32, u32)> =
         at.iter().map(|&(i, j)| (i.max(j), i.min(j))).filter(|&(i, j)| sym.position(i as usize, j as usize).is_none()).collect();
     missing.sort_unstable();
@@ -141,8 +141,8 @@ fn augment(a: &SymCsc, base: &Symbolic, extra: &[(u32, u32)], opts: &Options) ->
     let b = SymCsc::from_lower_triplets(a.n(), &t);
     // Ordering can cost more than everything else, so keep the one we have if it still fits.
     let mut sym = Symbolic::analyze(&b, &Ordering::Given(base.perm().to_vec()), opts.relax)?;
-    if opts.ordering == Ordering::Amd && seconds(&sym) > 1.5 * seconds(base) {
-        let fresh = Symbolic::analyze(&b, &Ordering::Amd, opts.relax)?;
+    if !matches!(opts.ordering, Ordering::Given(_) | Ordering::Natural) && seconds(&sym) > 1.5 * seconds(base) {
+        let fresh = Symbolic::analyze_threaded(&b, &opts.ordering, opts.relax, opts.threads)?;
         if seconds(&fresh) < seconds(&sym) {
             sym = fresh;
         }

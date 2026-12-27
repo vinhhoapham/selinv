@@ -1,43 +1,49 @@
-# Rscript bench/scaling/run.R [processes] [out.csv] : see README for what is measured.
-# Goes from small to large, so that a method over the limit is not tried on larger cases.
-a <- commandArgs(TRUE); np <- if (length(a)) as.integer(a[1]) else 6L
-out <- if (length(a) > 1) a[2] else "bench/results/scaling-r.csv"
-limit <- 60; ram <- 10e9 # seconds per call, bytes per process
-suppressMessages(library(Matrix)); source("bench/scaling/problems.R"); source("bench/scaling/methods.R")
-cases <- cases[cases$part == "density" | cases$value <= as.numeric(Sys.getenv("SCALING_MAX_N", "Inf")), ]
-if (file.exists(out)) file.remove(out)
-status <- sub("csv$", "status.csv", out); cat("part,family,value,method,status,peak_gb\n", file = status)
-Sys.setenv(VECLIB_MAXIMUM_THREADS = "1", OMP_NUM_THREADS = "1")
-# Peak memory of every process; the first one also does the accuracy check, so the
-# report uses the smallest value.
-peaks <- sub("csv$", "memory.csv", out); cat("part,family,value,method,process,peak_gb\n", file = peaks)
+# The full benchmark: every method on every case, on one core and on several.
+#   Rscript bench/scaling/run.R <out.csv> [processes] [part ...]
+# Runs strictly one process at a time. Continues where an earlier run into the same files
+# stopped; delete them to start afresh. Progress is written to <out>.log.
+a <- commandArgs(TRUE); out <- if (length(a)) a[1] else "bench/results/full.csv"
+np <- if (length(a) > 1) as.integer(a[2]) else 3L
+limit <- 60; setup <- 10; ram <- 10e9 # seconds per call, seconds for everything else, bytes per process
+suppressMessages(library(Matrix)); .libPaths(c(".Rlib", .libPaths()))
+source("bench/scaling/cases.R"); source("bench/scaling/methods.R")
+cases <- all_cases; if (length(a) > 2) cases <- cases[cases$part %in% a[-(1:2)], ]
+# In every part from small to large, so that a method over the limit is not tried again on
+# a larger case of the same family.
+cases <- cases[order(match(cases$part, c("size", "density", "scenario", "large")), ifelse(cases$part == "size", cases$value, 0)), ]
+status <- sub("csv$", "status.csv", out); log <- sub("csv$", "log", out)
+if (!file.exists(status)) cat("part,family,value,method,cores,process,status,peak_gb\n", file = status)
+say <- function(...) cat(format(Sys.time(), "%H:%M:%S"), ..., "\n", file = log, append = TRUE)
 mac <- Sys.info()[["sysname"]] == "Darwin"
-run <- function(args) { # returns exit status and peak memory; the limit covers building the case too
+run <- function(part, family, value, m, cores, p) {
+  env <- c(VECLIB_MAXIMUM_THREADS = "1", OMP_NUM_THREADS = as.character(cores)); if (cores > 1) env[names(methods[[m]]$env)] <- methods[[m]]$env
   err <- tempfile(); base <- if (mac) "bench/rscript-accelerate.sh" else "Rscript"
-  cmd <- c(if (mac) c("-l") else c("-v"), "timeout", as.character(limit + 30), base, "bench/scaling/worker.R", shQuote(args))
-  st <- system2("/usr/bin/time", cmd, stdout = FALSE, stderr = err); l <- readLines(err, warn = FALSE)
-  k <- grep("maximum resident|Maximum resident", l, value = TRUE); peak <- as.numeric(gsub("[^0-9]", "", k[1])) * if (mac) 1 else 1024
-  if (st == 0) cat(sprintf("%s,\"%s\",%s,\"%s\",%s,%.3f\n", args[1], args[2], args[3], args[4], args[5], peak / 1e9), file = peaks, append = TRUE)
-  list(status = st, peak = peak / 1e9, message = paste(tail(grep("Error|error|cannot", l, value = TRUE), 1), collapse = ""))
+  args <- c(part, family, format(value, scientific = FALSE), m, cores, p, out)
+  st <- system2("/usr/bin/time", c(if (mac) "-l" else "-v", "timeout", limit + setup, base, "bench/scaling/worker.R", shQuote(args)),
+                stdout = FALSE, stderr = err, env = paste0(names(env), "=", env))
+  l <- readLines(err, warn = FALSE); peak <- as.numeric(gsub("[^0-9]", "", grep("aximum resident", l, value = TRUE)[1])) * if (mac) 1e-9 else 1024e-9
+  text <- if (st == 0) "ok" else if (st == 124) "timeout" else paste("failed:", paste(tail(grep("rror|cannot", l, value = TRUE), 1), collapse = ""))
+  record(part, family, value, m, cores, p, text, peak); text
 }
-set.seed(20261227); dead <- character()
-note <- function(k, m, s, peak = NA) cat(sprintf("%s,\"%s\",%g,\"%s\",\"%s\",%.2f\n", cases$part[k], cases$family[k], cases$value[k], m, gsub("[\",]", " ", s), peak), file = status, append = TRUE)
-for (k in order(cases$part != "size", cases$value)) {
+record <- function(part, family, value, m, cores, p, text, peak = NA)
+  cat(sprintf("%s,\"%s\",%s,\"%s\",%d,%d,\"%s\",%.3f\n", part, family, format(value, scientific = FALSE), m, as.integer(cores), as.integer(p), gsub("[\",]", " ", text), peak), file = status, append = TRUE)
+set.seed(20261227); start <- Sys.time()
+for (k in seq_len(nrow(cases))) {
   part <- cases$part[k]; family <- cases$family[k]; value <- cases$value[k]
-  jobs <- expand.grid(m = names(methods), p = seq_len(np), stringsAsFactors = FALSE)
-  first <- jobs[jobs$p == 1, ]; ok <- character()
-  for (m in sample(first$m)) { # one process each decides who takes part here
-    key <- paste(part, family, m); need <- if (is.null(methods[[m]]$memory)) 0 else methods[[m]]$memory(if (part == "size") value else 2000)
-    if (key %in% dead) { note(k, m, "not tried: over the limit at a smaller size"); next }
-    if (need > ram) { note(k, m, "memory"); dead <- c(dead, key); next }
-    r <- run(c(part, family, format(value, scientific = FALSE), m, 1, out))
-    if (r$status == 0) { ok <- c(ok, m); note(k, m, "ok", r$peak) }
-    else { note(k, m, if (r$status == 124) sprintf("over %d s", limit) else paste("failed:", r$message), r$peak); dead <- c(dead, key) }
-    if (r$status == 0) { d <- read.csv(out); s <- tail(d$seconds, 1); if (s > limit) dead <- c(dead, key) }
+  n <- as.numeric(system2("Rscript", c("bench/scaling/prepare.R", shQuote(c(part, family, format(value, scientific = FALSE)))), stdout = TRUE))
+  jobs <- do.call(rbind, lapply(names(methods), function(m) data.frame(m, cores = c(1, if (!(part == "size" && value < 1e4)) methods[[m]]$multi)))) # tiny problems never use threads
+  jobs <- merge(jobs, data.frame(p = seq_len(np)))
+  jobs <- jobs[order(jobs$p, runif(nrow(jobs))), ]
+  for (j in seq_len(nrow(jobs))) {
+    m <- jobs$m[j]; cores <- jobs$cores[j]; p <- jobs$p[j]
+    s <- read.csv(status, stringsAsFactors = FALSE); mine <- s$part == part & s$family == family & s$method == m & s$cores == cores
+    if (any(mine & s$value == value & s$process == p)) next                                   # done earlier
+    if (any(mine & s$value == value & s$status != "ok")) next                                 # did not work the first time
+    if (part == "size" && any(mine & s$value < value & s$status %in% c("timeout", "memory", "skipped"))) { record(part, family, value, m, cores, p, "skipped"); next }
+    if (n >= large_n && isTRUE(methods[[m]]$small)) { record(part, family, value, m, cores, p, "left out"); next }
+    need <- methods[[m]]$memory; if (!is.null(need) && need(n) > ram) { record(part, family, value, m, cores, p, "memory"); next }
+    if (p > 1) { d <- read.csv(out); if (any(d$part == part & d$family == family & d$value == value & d$method == m & d$cores == cores & d$seconds > 2)) next } # one process if slow
+    run(part, family, value, m, cores, p)
   }
-  d <- read.csv(out); slow <- d$method[d$part == part & d$family == family & d$value == value & d$seconds > 5]
-  rest <- jobs[jobs$p > 1 & jobs$m %in% ok, ]
-  rest <- rest[!(rest$m %in% slow & rest$p > 1), ]                                  # over 5 s: one process
-  rest <- rest[rest$m %in% c("selinv", "selinv, 4 threads", "selinv, pure Rust", "TMB") | rest$p <= 3, ] # the others: three
-  for (q in sample(nrow(rest))) run(c(part, family, format(value, scientific = FALSE), rest$m[q], rest$p[q], out))
+  say(sprintf("%d of %d cases done: %s, %s, %s (%.0f minutes so far)", k, nrow(cases), part, family, format(value, scientific = FALSE, big.mark = ","), as.numeric(difftime(Sys.time(), start, units = "mins"))))
 }

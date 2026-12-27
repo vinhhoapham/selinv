@@ -86,6 +86,11 @@ const L: *const c_char = b"L\0".as_ptr() as *const c_char;
 pub const LEAF: usize = 128;
 /// Largest Cholesky factorization done in one call.
 pub const POTRF_LEAF: usize = 1024;
+/// Operations above this many flops are split between threads. The matrix units are
+/// fast and shared by the cores, so only large pieces are worth it.
+pub const PAR_FLOPS: f64 = 1e8;
+/// Rough time per operation on large blocks (for choosing an ordering).
+pub const SECONDS_PER_FLOP: f64 = 0.7e-11;
 
 pub unsafe fn gemm(ta: bool, tb: bool, m: usize, n: usize, k: usize, alpha: f64, a: *const f64, lda: usize, b: *const f64, ldb: usize, beta: f64, c: *mut f64, ldc: usize) {
     cblas_dgemm(COL, if ta { TR } else { NO }, if tb { TR } else { NO }, m as _, n as _, k as _, alpha, a, lda as _, b, ldb as _, beta, c, ldc as _)

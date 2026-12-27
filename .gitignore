@@ -11,3 +11,4 @@ r/selinv/src/rust/vendor/
 r/selinv/src/rust/.cargo-home/
 *.dll
 !r/selinv/src/rust/vendor.tar.gz
+bench/.cache/

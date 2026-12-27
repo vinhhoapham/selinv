@@ -5,6 +5,10 @@
 /// plain loops.
 pub const LEAF: usize = super::SMALL;
 pub const POTRF_LEAF: usize = 16;
+/// Operations above this many flops (about 0.1 ms) are split between threads.
+pub const PAR_FLOPS: f64 = 4e6;
+/// Rough time per operation on large blocks (for choosing an ordering).
+pub const SECONDS_PER_FLOP: f64 = 2.5e-11;
 
 /// Nothing to control: these kernels never start threads.
 pub struct BlasThreading;
@@ -69,7 +73,7 @@ pub unsafe fn syrk_lower(n: usize, k: usize, alpha: f64, a: *const f64, lda: usi
     }
     let h = n / 2;
     syrk_lower(h, k, alpha, a, lda, beta, c, ldc);
-    super::gemm(false, true, n - h, h, k, alpha, a.add(h), lda, a, lda, beta, c.add(h), ldc);
+    gemm(false, true, n - h, h, k, alpha, a.add(h), lda, a, lda, beta, c.add(h), ldc);
     syrk_lower(n - h, k, alpha, a.add(h), lda, beta, c.add(h * (ldc + 1)), ldc);
 }
 

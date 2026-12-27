@@ -1,27 +1,22 @@
-# One method on one case in one process: worker.R <part> <family> <value> <method> <process> <out.csv>
-.libPaths(c(Sys.getenv("SELINV_RLIB"), ".Rlib", .libPaths()))
-a <- commandArgs(TRUE)
-if (a[4] == "selinv, pure Rust") .libPaths(c(".Rlib-portable", .libPaths())) # installed with SELINV_PORTABLE=1
+# One method on one case in one process:
+# worker.R <part> <family> <value> <method> <cores> <process> <out.csv>
+a <- commandArgs(TRUE); part <- a[1]; family <- a[2]; value <- as.numeric(a[3]); m <- a[4]; cores <- as.integer(a[5]); proc <- as.integer(a[6]); out <- a[7]
+.libPaths(c(".Rlib", .libPaths())); source("bench/scaling/methods.R"); spec <- methods[[m]]
+special <- c(spec$lib, if (cores > 1) spec$lib_multi)
+if (length(special)) .libPaths(c(special, .libPaths()))
 suppressMessages({library(Matrix); library(selinv)})
-stopifnot(startsWith(selinv_backend(), "portable") == (a[4] == "selinv, pure Rust" || Sys.info()[["sysname"]] != "Darwin"))
-part <- a[1]; family <- a[2]; value <- as.numeric(a[3]); m <- a[4]; proc <- as.integer(a[5]); out <- a[6]
-source("bench/scaling/problems.R"); source("bench/scaling/methods.R")
-pkg <- c(TMB = "TMB", INLA = "INLA", sparseinv = "sparseinv", LMMsolver = "LMMsolver", excursions = "excursions")[m]; if (!is.na(pkg)) requireNamespace(pkg, quietly = TRUE)
-Q0 <- get_case(part, family, value); f <- methods[[m]]$f
-fresh <- function() new("dsCMatrix", i = Q0@i + 0L, p = Q0@p + 0L, x = Q0@x + 0, Dim = Q0@Dim, uplo = "U")
-timed <- function(k) { Qs <- lapply(seq_len(k), function(i) fresh()); gc(FALSE); t0 <- Sys.time(); for (Q in Qs) Z <<- f(Q)
-  as.numeric(difftime(Sys.time(), t0, units = "secs")) / k }
+stopifnot(startsWith(selinv_backend(), "portable") == (m == "selinv, pure Rust" || Sys.info()[["sysname"]] != "Darwin"))
+source("bench/scaling/cases.R")
+pkg <- sub(",.*", "", m); if (pkg %in% c("TMB", "INLA", "sparseinv", "LMMsolver", "excursions", "mgcv")) requireNamespace(pkg, quietly = TRUE)
+saved <- readRDS(cache_file(part, family, value)); Q0 <- saved$Q # built once by run.R
+fresh <- function() new("dsCMatrix", i = Q0@i + 0L, p = Q0@p + 0L, x = Q0@x + 0, Dim = Q0@Dim, uplo = "U") # no cached factor
+timed <- function(k) { Qs <- lapply(seq_len(k), function(i) fresh()); gc(FALSE); c0 <- proc.time(); t0 <- Sys.time(); for (Q in Qs) Z <<- spec$f(Q, cores)
+  c(as.numeric(difftime(Sys.time(), t0, units = "secs")), sum((proc.time() - c0)[c(1, 2, 4, 5)])) / k }
 Z <- NULL; first <- timed(1)
 # Seconds-long calls are timed once; the warm-up only matters for short ones.
-t <- if (first > 2) first else { b <- max(1, min(200, ceiling(0.02 / first))); vapply(seq_len(if (first > 0.3) 2 else 5), function(k) timed(b), 0) }
+t <- if (first[1] > 2) cbind(first) else { b <- max(1, min(200, ceiling(0.02 / first[1]))); vapply(seq_len(if (first[1] > 0.3) 2 else 5), function(k) timed(b), c(0, 0)) }
 err <- NA
-if (proc == 1L) { # refined solves for a few columns: independent of every method compared
-  n <- nrow(Q0); set.seed(1); cols <- sort(sample(n, min(n, 3))); ch <- Cholesky(fresh(), super = TRUE)
-  x <- vapply(cols, function(j) { b <- numeric(n); b[j] <- 1; x <- as.vector(solve(ch, b)); x <- x + as.vector(solve(ch, b - as.vector(Q0 %*% x))); x[j] }, 0)
-  d <- diagonal(m, Z, fresh())
-  err <- max(abs(d[cols] - x) / abs(x))
-  if (startsWith(m, "Monte Carlo")) { e <- as.numeric(sparse_inv_diag(fresh())); err <- sqrt(mean((d / e - 1)^2)) } # RMS over all entries
-}
+if (proc == 1L) err <- max(abs(diagonal(m, Z, fresh())[saved$cols] - saved$x) / abs(saved$x))
 nnz <- 2 * length(Q0@x) - nrow(Q0)
-write.table(data.frame(part, family, value, n = nrow(Q0), nnz, density = nnz / nrow(Q0)^2, method = m, process = proc, seconds = median(t), error = err),
+write.table(data.frame(part, family, value, n = nrow(Q0), nnz, density = nnz / nrow(Q0)^2, method = m, cores, process = proc, seconds = median(t[1, ]), cpu = median(t[2, ]), error = err),
             out, sep = ",", append = file.exists(out), col.names = !file.exists(out), row.names = FALSE)

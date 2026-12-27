@@ -1,5 +1,5 @@
 # Families of SPD matrices indexed by n (part "size") or by density (part "density").
-source("bench/compare/problems.R")
+source("bench/compare/problems.R", local = TRUE)
 random_spd <- function(n, density) { # random pattern with the given share of nonzeros, diagonally dominant
   set.seed(1); m <- round((density * n^2 - n) / 2)
   if (density >= 1) { i <- rep(1:n, n); j <- rep(1:n, each = n); k <- i < j; i <- i[k]; j <- j[k] }

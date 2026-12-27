@@ -9,6 +9,13 @@ pub(crate) const NONE: u32 = u32::MAX;
 pub enum Ordering {
     /// Approximate minimum degree.
     Amd,
+    /// Approximate minimum degree, then nested dissection as well if the factor turns out
+    /// heavy; the one with fewer operations wins. (The rule is CHOLMOD's.)
+    Auto,
+    /// Multiple minimum degree (Liu 1985), as in the SelInv paper.
+    Mmd,
+    /// Nested dissection with minimum degree on small pieces.
+    NestedDissection,
     /// Keep the input order (up to an equivalent postordering).
     Natural,
     /// `perm[k]` is the (0-based) original index eliminated k-th.
@@ -84,8 +91,28 @@ pub struct Symbolic {
 
 impl Symbolic {
     pub fn analyze(a: &SymCsc, ordering: &Ordering, relax: Relax) -> Result<Self, Error> {
+        Self::analyze_threaded(a, ordering, relax, 1)
+    }
+
+    /// Like `analyze`; only nested dissection makes use of the threads. The result does not
+    /// depend on their number.
+    pub fn analyze_threaded(a: &SymCsc, ordering: &Ordering, relax: Relax, threads: usize) -> Result<Self, Error> {
         let n = a.n();
-        let base = initial_order(a, ordering)?;
+        let threads = threads.clamp(1, std::thread::available_parallelism().map_or(1, |p| p.get()));
+        if *ordering == Ordering::Auto {
+            let amd = Self::analyze(a, &Ordering::Amd, relax)?;
+            let (nnz_l, flops) = (amd.nnz_l() as f64, amd.factor_flops());
+            // Factorization and inversion take about three times `flops`, of which dissection
+            // may save a good third; computing it takes some microseconds per vertex.
+            let cost = 4e-6 * n as f64 + 2e-7 * a.nnz_lower() as f64;
+            let saving = flops * crate::blas::SECONDS_PER_FLOP;
+            if flops < 500.0 * nnz_l || nnz_l < 5.0 * a.nnz_lower() as f64 || saving < cost {
+                return Ok(amd);
+            }
+            let nd = Self::analyze_threaded(a, &Ordering::NestedDissection, relax, threads)?;
+            return Ok(if nd.factor_flops() < flops { nd } else { amd });
+        }
+        let base = initial_order(a, ordering, threads)?;
 
         // Postorder the elimination tree so that subtrees (and supernodes) are contiguous.
         let (ap, ai, _) = permute_lower(a, &invert(&base));
@@ -297,7 +324,7 @@ impl Symbolic {
     }
 }
 
-fn initial_order(a: &SymCsc, ordering: &Ordering) -> Result<Vec<u32>, Error> {
+fn initial_order(a: &SymCsc, ordering: &Ordering, threads: usize) -> Result<Vec<u32>, Error> {
     let n = a.n();
     match ordering {
         Ordering::Natural => Ok((0..n as u32).collect()),
@@ -308,14 +335,21 @@ fn initial_order(a: &SymCsc, ordering: &Ordering) -> Result<Vec<u32>, Error> {
             }
             Ok(p.clone())
         }
-        Ordering::Amd => {
-            let ptr: Vec<i64> = a.colptr().iter().map(|&p| p as i64).collect();
-            let idx: Vec<i64> = a.rowidx().iter().map(|&i| i as i64).collect();
-            let (p, _, _) = amd::order(n as i64, &ptr, &idx, &amd::Control::default())
-                .map_err(|s| Error::InvalidInput(format!("AMD ordering failed: {s:?}")))?;
-            Ok(p.into_iter().map(|k| k as u32).collect())
-        }
+        Ordering::Mmd => Ok(crate::mmd::mmd(n, a.colptr(), a.rowidx(), 0)),
+        Ordering::Amd => amd_order(n, a.colptr(), a.rowidx()),
+        Ordering::NestedDissection => Ok(crate::nd::nested_dissection(n, a.colptr(), a.rowidx(), threads, &|n, p, i| {
+            amd_order(n, p, i).unwrap_or_else(|_| (0..n as u32).collect())
+        })),
+        Ordering::Auto => unreachable!("resolved in analyze_threaded"),
     }
+}
+
+fn amd_order(n: usize, colptr: &[usize], rowidx: &[u32]) -> Result<Vec<u32>, Error> {
+    let ptr: Vec<i64> = colptr.iter().map(|&p| p as i64).collect();
+    let idx: Vec<i64> = rowidx.iter().map(|&i| i as i64).collect();
+    let (p, _, _) = amd::order(n as i64, &ptr, &idx, &amd::Control::default())
+        .map_err(|s| Error::InvalidInput(format!("AMD ordering failed: {s:?}")))?;
+    Ok(p.into_iter().map(|k| k as u32).collect())
 }
 
 fn invert(p: &[u32]) -> Vec<u32> {

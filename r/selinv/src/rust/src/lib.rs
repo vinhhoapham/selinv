@@ -84,15 +84,21 @@ unsafe fn parse(q: &Problem) -> Result<(SymCsc, Options), Error> {
     let p: Vec<usize> = indices(view(q.p, n + 1))?.into_iter().map(|v| v as usize).collect();
     let i = indices(view(q.i, p[n]))?;
     let a = SymCsc::from_csc(n, &p, &i, view(q.x, p[n]), if q.upper != 0 { Triangle::Upper } else { Triangle::Lower })?;
+    if q.method == 3 {
+        // The original SelInv throughout; only the ordering and the threads can be chosen.
+        let base = Options::selinv2011();
+        let ordering = if q.perm.is_null() { base.ordering.clone() } else { Ordering::Given(indices(view(q.perm, n))?) };
+        return Ok((a, Options { ordering, threads: q.threads.max(1) as usize, ..base }));
+    }
     let opts = Options {
         ordering: if q.perm.is_null() { Ordering::Amd } else { Ordering::Given(indices(view(q.perm, n))?) },
+        kernel: if q.method == 4 { Kernel::LeftLooking } else { Kernel::Auto },
         relax: if q.relax != 0 { Relax::default() } else { Relax::none() },
         method: match q.method {
             1 => Method::Cholesky,
             2 => Method::Ldlt,
             _ => Method::Auto,
         },
-        kernel: Kernel::Auto,
         threads: q.threads.max(1) as usize,
     };
     Ok((a, opts))

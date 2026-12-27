@@ -1,6 +1,6 @@
 # Documentation: man/sparse_inv.Rd (written by hand).
 
-sparse_inv <- function(A, pattern = c("L", "A"), method = c("auto", "cholesky", "ldlt"),
+sparse_inv <- function(A, pattern = c("L", "A"), method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"),
                        perm = NULL, threads = 1L, relax = TRUE) {
   pattern <- match.arg(pattern)
   r <- run_selinv(problem(A, match.arg(method), perm, threads, relax), if (pattern == "L") 2L else 1L)
@@ -20,13 +20,13 @@ sparse_inv <- function(A, pattern = c("L", "A"), method = c("auto", "cholesky", 
 
 empty_dsC <- new("dsCMatrix")
 
-sparse_inv_diag <- function(A, method = c("auto", "cholesky", "ldlt"), perm = NULL,
+sparse_inv_diag <- function(A, method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"), perm = NULL,
                             threads = 1L, relax = TRUE) {
   r <- run_selinv(problem(A, match.arg(method), perm, threads, relax), 0L)
   structure(r$diag, names = r$dimnames[[1L]], log_abs_det = r$stats[2L], residual = r$stats[3L])
 }
 
-sparse_inv_at <- function(A, i, j = NULL, method = c("auto", "cholesky", "ldlt"),
+sparse_inv_at <- function(A, i, j = NULL, method = c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking"),
                           perm = NULL, threads = 1L, relax = TRUE) {
   q <- problem(A, match.arg(method), perm, threads, relax)
   at <- positions(i, j, q$A$n)
@@ -102,7 +102,7 @@ problem <- function(A, method, perm, threads, relax) {
   if (class(A)[1L] != "dsCMatrix") A <- as_dsC(A)
   dn <- dimnames(A) # Matrix symmetrizes these consistently
   list(A = list(n = n, p = A@p, i = A@i, x = A@x, upper = A@uplo == "U", perm = perm,
-                method = match(method, c("auto", "cholesky", "ldlt")) - 1L, relax = relax,
+                method = match(method, c("auto", "cholesky", "ldlt", "selinv2011", "leftlooking")) - 1L, relax = relax,
                 threads = as.integer(min(threads, 1024))),
        dimnames = if (is.null(dn)) list(NULL, NULL) else dn)
 }

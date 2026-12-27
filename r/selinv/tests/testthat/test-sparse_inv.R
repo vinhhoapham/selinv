@@ -153,3 +153,13 @@ test_that("time limits stop a computation with their own message", {
     for (k in 1:50) sparse_inv_diag(A)
   }, "time limit")
 })
+
+test_that("the two published configurations give the same results", {
+  for (A in list(lap2d(12), lap2d(40), lap2d(9, shift = -1.3), Diagonal(5, 2))) for (th in c(1, 4)) for (how in c("selinv2011", "leftlooking")) {
+    Z <- sparse_inv(A, method = how, threads = th)
+    S <- solve(as.matrix(A)); k <- stored(Z)
+    expect_equal(as.matrix(Z)[k], S[k], tolerance = 1e-9, ignore_attr = TRUE)
+    expect_equal(as.numeric(sparse_inv_diag(A, method = how, threads = th)), diag(S), tolerance = 1e-9)
+    expect_equal(sparse_inv_at(A, 1, 1:4, method = how), S[1, 1:4], tolerance = 1e-9)
+  }
+})

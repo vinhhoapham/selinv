@@ -1,79 +1,89 @@
-# Tables and figures for PERFORMANCE.md: Rscript bench/scaling/report.R <scaling-r.csv> <out dir>
+# Tables and figures for docs/PERFORMANCE.md: Rscript bench/scaling/report.R <full.csv> <tables.md> <figure dir>
 suppressMessages(library(ggplot2))
-a <- commandArgs(TRUE); f <- a[1]; dir <- a[2]
-d <- read.csv(f, stringsAsFactors = FALSE); s <- read.csv(sub("csv$", "status.csv", f), stringsAsFactors = FALSE)
-mem <- read.csv(sub("csv$", "memory.csv", f), stringsAsFactors = FALSE)
-key <- function(x) paste(x$part, x$family, x$value)
-order_m <- c("selinv", "selinv, 4 threads", "selinv, pure Rust", "TMB", "INLA", "LMMsolver", "excursions", "sparseinv", "mgcv isa",
-             "Matrix solve (full inverse)", "dense chol2inv (full inverse)", "Monte Carlo, 100 samples")
-short <- c("selinv", "selinv, 4 threads", "selinv, pure Rust", "TMB", "INLA", "LMMsolver", "excursions", "sparseinv", "mgcv", "Matrix `solve`", "dense inverse", "Monte Carlo\\*")
-fmt <- function(x) ifelse(x >= 9950, paste(format(round(x / 1e3), trim = TRUE), "s"), ifelse(x >= 99.5, format(round(x), big.mark = ",", trim = TRUE),
-         formatC(signif(x, 2), format = "fg")))
-fmt <- Vectorize(fmt)
-m <- aggregate(seconds ~ part + family + value + n + nnz + density + method, d, median)
-cell <- function(part, family, value, method) {
-  x <- m$seconds[m$part == part & m$family == family & m$value == value & m$method == method]
-  if (length(x)) return(fmt(1e3 * x))
-  st <- s$status[s$part == part & s$family == family & s$value == value & s$method == method]
-  if (!length(st)) "" else if (st == "memory") "memory" else if (startsWith(st, "over")) "> 60 s" else if (startsWith(st, "not tried")) "–" else "failed"
-}
+a <- commandArgs(TRUE); d <- read.csv(a[1], stringsAsFactors = FALSE); s <- read.csv(sub("csv$", "status.csv", a[1]), stringsAsFactors = FALSE)
+main <- c("selinv", "selinv, pure Rust", "selinv2011", "leftlooking", "TMB", "INLA", "mgcv", "LMMsolver", "sparseinv", "Matrix solve", "dense inverse")
+diag3 <- c("selinv, diagonal", "TMB, diagonal", "excursions, diagonal")
+label <- function(m) sub("Matrix solve", "Matrix `solve`", sub(", diagonal", "", m))
+fmt <- Vectorize(function(ms) if (ms >= 9950) paste(format(round(ms / 1e3), trim = TRUE), "s") else if (ms >= 99.5) format(round(ms), big.mark = ",") else formatC(signif(ms, 2), format = "fg"))
+d$many <- d$cores > 1; s$many <- s$cores > 1
+d$wrong <- !is.na(d$error) & d$error > 1e-6
+m <- aggregate(seconds ~ part + family + value + n + nnz + density + method + many, d, median)
+pick <- function(x, part, family, value, method, many) x[x$part == part & x$family == family & x$value == value & x$method == method & x$many == many, ]
+secs <- function(...) { x <- pick(m, ...)$seconds; if (length(x)) x else NA }
+state <- function(...) { st <- pick(s, ...)$status; st <- st[st != "ok"]
+  if (!length(st)) "" else if (st[1] == "timeout") "> 60 s" else if (st[1] == "memory") "memory" else if (st[1] %in% c("skipped", "left out")) "–" else "failed" }
 pct <- function(x) paste0(formatC(100 * x, digits = 2, format = "fg", big.mark = ","), "%")
-table_for <- function(part, family) {
-  c0 <- unique(m[m$part == part & m$family == family, c("value", "n", "nnz", "density")]); c0 <- c0[order(c0$value), ]
-  cat("\n| n | Nonzeros | Share of all entries |", paste(short, collapse = " | "), "|\n|", strrep("---|", 3 + length(short)), "\n", sep = "")
-  for (i in seq_len(nrow(c0))) {
-    v <- vapply(order_m, function(q) cell(part, family, c0$value[i], q), "")
-    x <- vapply(order_m[-12], function(q) { y <- m$seconds[m$part == part & m$family == family & m$value == c0$value[i] & m$method == q]; if (length(y)) y else Inf }, 0)
-    best <- x <= 1.05 * min(x); v[-12][best] <- paste0("**", v[-12][best], "**") # differences below 5% are ties
-    wrong <- vapply(order_m[-12], function(q) any(d$error[d$part == part & d$family == family & d$value == c0$value[i] & d$method == q] > 1e-6, na.rm = TRUE), NA)
-    v[-12][wrong] <- "wrong†"
-    cat("|", format(c0$n[i], big.mark = ","), "|", format(c0$nnz[i], big.mark = ",", scientific = FALSE), "|", pct(c0$density[i]), "|", paste(v, collapse = " | "), "|\n")
+big <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+all_c <- unique(s[, c("part", "family", "value")]); size <- unique(m[, c("part", "family", "value", "n", "nnz", "density")]); all_c <- merge(all_c, size)
+table_for <- function(c0, methods, many, name = NULL) { # one row per case
+  if (many) methods <- methods[methods %in% s$method[s$many]]
+  cat("\n|", if (!is.null(name)) paste0(" ", name, " |"), " n | Nonzeros | Share |", paste0(" ", label(methods), " |"), "\n|", strrep("---|", 3 + (!is.null(name)) + length(methods)), "\n", sep = "")
+  for (i in seq_len(nrow(c0))) { k <- c0[i, ]
+    x <- vapply(methods, function(q) secs(k$part, k$family, k$value, q, many), 0)
+    bad <- vapply(methods, function(q) any(pick(d, k$part, k$family, k$value, q, many)$wrong), NA)
+    if (many && all(is.na(x))) next
+    v <- ifelse(is.na(x), vapply(methods, function(q) state(k$part, k$family, k$value, q, many), ""), fmt(1e3 * ifelse(is.na(x), 1, x)))
+    x[bad] <- NA; best <- !is.na(x) & x <= 1.05 * min(x, na.rm = TRUE); v[best] <- paste0("**", v[best], "**"); v[bad] <- "wrong"
+    cat("|", if (!is.null(name)) paste0(" ", k$family, " |"), " ", big(k$n), " | ", big(k$nnz), " | ", pct(k$density), " |", paste0(" ", v, " |"), "\n", sep = "")
   }
 }
-sink(file.path("bench/results", "scaling-r-tables.md"))
-fams <- unique(d$family[d$part == "size"])
-for (g in fams) { cat("\n#### ", g, "\n", sep = ""); table_for("size", g) }
-cat("\n#### Rising density, random pattern\n"); table_for("density", unique(d$family[d$part == "density"]))
-cat("\n#### Peak memory of the R process at the largest size, GB\n\n| Matrix | n |", paste(short, collapse = " | "), "|\n|", strrep("---|", 2 + length(short)), "\n", sep = "")
-pk <- aggregate(peak_gb ~ part + family + value + method, mem, min)
-for (g in fams) { v <- max(m$value[m$family == g & m$method == "selinv"])
-  x <- vapply(order_m, function(q) { y <- pk$peak_gb[pk$family == g & pk$value == v & pk$method == q]; if (length(y)) sprintf("%.1f%s", y, if (sum(mem$family == g & mem$value == v & mem$method == q) == 1) "‡" else "") else "–" }, "")
-  cat("|", g, "|", format(m$n[m$family == g & m$value == v][1], big.mark = ","), "|", paste(x, collapse = " | "), "|\n") }
-cat("\n#### Growth: time multiplies by this factor when n grows tenfold (last step measured)\n\n| Matrix |", paste(short, collapse = " | "), "|\n|", strrep("---|", 1 + length(short)), "\n", sep = "")
-for (g in fams) { x <- vapply(order_m, function(q) { y <- m[m$part == "size" & m$family == g & m$method == q, ]; y <- y[order(y$n), ]; k <- nrow(y)
-    if (k < 2 || y$n[k] < 5e3) "–" else sprintf("%.0f", (y$seconds[k] / y$seconds[k - 1])^(1 / log10(y$n[k] / y$n[k - 1]))) }, ""); cat("|", g, "|", paste(x, collapse = " | "), "|\n") }
-cat("\n#### Largest relative error of the diagonal\n\n")
-e <- aggregate(error ~ method, d[!is.na(d$error) & !(d$method == "excursions" & d$error > 1e-6), ], max); e <- e[match(order_m, e$method), ]
-cat(paste0("* ", short, ": ", formatC(e$error, format = "e", digits = 1), collapse = "\n"), "\n")
+both <- function(title, c0, name = NULL) {
+  cat("\n#### ", title, "\n\nOne core:\n", sep = ""); table_for(c0, main, FALSE, name)
+  cat("\nSeveral cores:\n"); table_for(c0, main, TRUE, name)
+  cat("\n#### ", title, " diagonal\n\nOne core:\n", sep = ""); table_for(c0, diag3, FALSE, name)
+  cat("\nSeveral cores:\n"); table_for(c0, diag3, TRUE, name)
+}
+fams <- unique(s$family[s$part == "size"]); scen <- unique(s$family[s$part == "scenario"]); lar <- unique(s$family[s$part == "large"])
+sink(a[2])
+for (g in fams) { c0 <- all_c[all_c$part == "size" & all_c$family == g, ]; both(g, c0[order(c0$value), ]) }
+c0 <- all_c[all_c$part == "density", ]; if (nrow(c0)) both("density", c0[order(c0$value), ])
+c0 <- all_c[all_c$part == "scenario", ]; if (nrow(c0)) both("scenarios", c0[match(scen, c0$family), ], "Scenario")
+c0 <- all_c[all_c$part == "large", ]; if (nrow(c0)) both("large", c0[match(lar, c0$family), ], "Matrix")
+# Gain from several cores, over cases where one core needs at least 50 ms.
+w <- merge(m[!m$many, ], m[m$many, ], by = c("part", "family", "value", "method")); w <- w[w$seconds.x > 0.05, ]; w$gain <- w$seconds.x / w$seconds.y
+used <- tapply(d$cores[d$many], d$method[d$many], max)
+cat("\n#### cores\n\n| Method | Cores used | Cases | Slowest | Median | Best | Best case |\n|---|---|---|---|---|---|---|\n")
+for (q in c(main, diag3)) if (any(w$method == q)) { x <- w[w$method == q, ]; b <- x[which.max(x$gain), ]
+  cat(sprintf("| %s | %d | %d | %.2fx | %.2fx | %.2fx | %s, n = %s |\n", sub("Matrix solve", "Matrix `solve`", q), used[[q]], nrow(x), min(x$gain), median(x$gain), b$gain, b$family, big(b$n.x))) }
+cat("\n#### memory\n\n| Matrix | n |", paste0(" ", label(main), " |"), "\n|", strrep("---|", 2 + length(main)), "\n", sep = "")
+for (g in fams) { x <- all_c[all_c$part == "size" & all_c$family == g, ]; x <- x[which.max(x$value), ]
+  v <- vapply(main, function(q) { y <- pick(s, "size", g, x$value, q, FALSE); y <- y$peak_gb[y$status == "ok"]; if (length(y)) sprintf("%.1f", min(y)) else "–" }, "")
+  cat("| ", g, " | ", big(x$n), " |", paste0(" ", v, " |"), "\n", sep = "") }
+e <- d[!is.na(d$error) & !d$wrong, ]; cat("\n#### accuracy\n\n"); for (q in c(main, diag3)) if (any(e$method == q)) cat(sprintf("* %s: %.1e\n", q, max(e$error[e$method == q])))
+spread <- aggregate(seconds ~ part + family + value + method + many, d, function(x) if (length(x) > 1) max(x) / min(x) - 1 else NA, na.action = na.pass)$seconds
+cat(sprintf("\n#### spread\n\nmedian %.1f%%, 90%% below %.0f%%\n", 100 * median(spread, na.rm = TRUE), 100 * quantile(spread, 0.9, na.rm = TRUE)))
 sink()
 
-# Figures. Colour marks the three methods the text is about; the rest is context.
+# Figures: every method at its faster setting (one core or several).
+d0 <- m[paste(m$part, m$family, m$value, m$method, m$many) %in% with(d[!d$wrong, ], paste(part, family, value, method, many)) , ]
+bad <- unique(with(d[d$wrong, ], paste(part, family, value, method))); d0 <- d0[!(paste(d0$part, d0$family, d0$value, d0$method) %in% bad), ]
+b <- aggregate(seconds ~ part + family + value + n + density + method, d0, min); b$ms <- 1e3 * b$seconds
 ink <- "#191919"; soft <- "#666666"; col <- c(selinv = "#257de0", TMB = "#f47230", INLA = "#00b894", other = "#b8b8b8")
-m <- m[m$method != "Monte Carlo, 100 samples" & !(m$method %in% c("selinv, 4 threads", "selinv, pure Rust")), ]
-m$who <- ifelse(m$method %in% names(col), m$method, "other"); m$ms <- 1e3 * m$seconds
+b$who <- factor(ifelse(b$method %in% names(col), b$method, "other"), names(col))
 look <- theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = "#e6e6e6", linewidth = 0.3),
   text = element_text(colour = ink), axis.text = element_text(colour = soft), axis.title = element_text(colour = soft), strip.text = element_text(face = "bold", hjust = 0),
   legend.position = "top", legend.justification = "left", legend.title = element_blank(), plot.title.position = "plot", plot.subtitle = element_text(colour = soft),
   plot.background = element_rect(fill = "white", colour = NA), panel.spacing = unit(1.4, "lines"))
-ms_lab <- function(x) ifelse(x >= 1000, paste0(format(x / 1000, trim = TRUE, drop0trailing = TRUE), " s"), paste0(format(x, trim = TRUE, drop0trailing = TRUE, scientific = FALSE), " ms"))
-ms_lab <- Vectorize(ms_lab); wrong <- unique(key(d[d$method == "excursions" & !is.na(d$error) & d$error > 1e-6, ]))
-m <- m[!(m$method == "excursions" & key(m) %in% wrong), ] 
-n_lab <- function(x) ifelse(x >= 1e6, "1M", ifelse(x >= 1e3, paste0(x / 1e3, "K"), x))
-draw <- function(x, xvar, xs, title, subtitle, file, w, h, facet = TRUE) {
-  x$X <- x[[xvar]]; x$who <- factor(x$who, names(col))
-  ends <- do.call(rbind, lapply(split(x[x$who != "other", ], paste(x$family, x$method)[x$who != "other"]), function(q) q[which.max(q$X), ]))
-  p <- ggplot(x, aes(X, ms, group = method, colour = who)) +
-    geom_line(data = x[x$who == "other", ], linewidth = 0.6) + geom_line(data = x[x$who != "other", ], linewidth = 1) +
+ms_lab <- Vectorize(function(x) if (is.na(x)) "" else if (x >= 1000) paste(x / 1000, "s") else paste(format(x, drop0trailing = TRUE, scientific = FALSE), "ms"))
+draw <- function(x, xvar, xs, title, subtitle, file, w, h, facet) {
+  x <- x[!(x$method %in% c("selinv, pure Rust", "selinv2011", "leftlooking", diag3)), ]; x$X <- x[[xvar]]
+  hi <- x[x$who != "other", ]; ends <- do.call(rbind, lapply(split(hi, paste(hi$family, hi$method)), function(q) q[which.max(q$X), ]))
+  p <- ggplot(x, aes(X, ms, group = method, colour = who)) + geom_line(data = x[x$who == "other", ], linewidth = 0.6) + geom_line(data = hi, linewidth = 1) +
     geom_point(data = ends, size = 4.2, colour = "white") + geom_point(data = ends, size = 2.9, show.legend = FALSE) +
-    scale_colour_manual(values = col, labels = c("selinv", "TMB", "INLA", "other packages and full inverses"), drop = FALSE) + xs +
+    scale_colour_manual(values = col, breaks = names(col), labels = c("selinv", "TMB", "INLA", "other packages and full inverses")) + xs +
     scale_y_log10(labels = ms_lab, breaks = 10^(-2:5)) + labs(title = title, subtitle = subtitle, y = NULL) + look
-  if (!facet) { q <- x[x$method == "dense chol2inv (full inverse)", ]; q <- q[which.min(q$X), ]
-    p <- p + annotate("text", x = q$X, y = q$ms * 1.35, label = "dense inverse", hjust = 0, size = 3.4, colour = soft) }
   if (facet) p <- p + facet_wrap(~ factor(family, fams), nrow = 2)
-  ggsave(file.path(dir, file), p, width = w, height = h, dpi = 160)
+  ggsave(file.path(a[3], file), p, width = w, height = h, dpi = 160)
 }
-draw(m[m$part == "size", ], "n", scale_x_log10(labels = n_lab, breaks = 10^(2:6), name = "n (rows of the matrix)"),
-     "Time to get the entries of the inverse as the matrix grows", "Few nonzeros per row at every size; both axes are logarithmic; one thread. Lines stop where a method became too slow or too big.\n3D was run only up to n = 97,336. Not shown: Monte Carlo, 4 threads, pure Rust.",
-     "scaling-n.png", 10, 6.4)
-draw(m[m$part == "density", ], "density", scale_x_log10(labels = function(x) paste0(100 * x, "%"), breaks = c(.001, .01, .1, 1), name = "share of nonzero entries"),
-     "Time as the matrix fills up (n = 2,000, random pattern)", "Both axes are logarithmic; one thread. Two wrong results of excursions are left out.", "scaling-density.png", 7, 4.4, facet = FALSE)
+if (any(b$part == "size")) draw(b[b$part == "size", ], "n", scale_x_log10(labels = function(x) ifelse(x >= 1e6, "1M", ifelse(x >= 1e3, paste0(x / 1e3, "K"), x)), breaks = 10^(2:6), name = "n (rows of the matrix)"),
+  "Time to get the entries of the inverse as the matrix grows", "Few nonzeros per row at every size; both axes are logarithmic; each method with one or several cores, whichever was faster.\nLines stop where a method became too slow, too big or was left out.", "scaling-n.png", 10, 6.4, TRUE)
+if (any(b$part == "density")) draw(b[b$part == "density", ], "density", scale_x_log10(labels = function(x) paste0(100 * x, "%"), breaks = c(.001, .01, .1, 1), name = "share of nonzero entries"),
+  "Time as the matrix fills up (n = 2,000, random pattern)", "Both axes are logarithmic; each method with one or several cores, whichever was faster.", "scaling-density.png", 7, 4.4, FALSE)
+x <- b[b$part == "scenario" & b$method %in% c("selinv", "TMB", "INLA", "mgcv", "LMMsolver"), ]
+if (nrow(x)) { base <- x[x$method == "selinv", c("family", "ms")]; x$ratio <- x$ms / base$ms[match(x$family, base$family)]; o <- x[x$method == "TMB", ]
+  x <- x[x$method != "selinv" & !is.na(x$ratio), ]; x$family <- factor(x$family, rev(scen))
+  p <- ggplot(x, aes(ratio, family, colour = who)) + geom_vline(xintercept = 1, colour = ink, linewidth = 0.4) +
+    geom_point(data = x[x$who == "other", ], size = 2.6) + geom_point(data = x[x$who != "other", ], size = 3.6) +
+    scale_colour_manual(values = col, breaks = names(col)[-1], labels = c("TMB", "INLA", "mgcv and LMMsolver")) + scale_x_log10(labels = function(v) paste0(v, "x"), breaks = c(0.5, 1, 2, 5, 10, 100, 1000)) +
+    labs(title = "Time compared with selinv, fourteen scenarios", subtitle = "Right of the line: selinv is faster. Each method with one or several cores, whichever was faster.", x = NULL, y = NULL) + look
+  ggsave(file.path(a[3], "scenarios.png"), p, width = 9, height = 5.6, dpi = 160) }

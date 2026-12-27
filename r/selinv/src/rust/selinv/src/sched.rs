@@ -2,7 +2,8 @@
 //!
 //! Factorization runs bottom-up (a supernode needs all its descendants) and
 //! selected inversion top-down (it needs all its ancestors). Small subtrees are
-//! processed sequentially as a single task to keep scheduling overhead low.
+//! processed sequentially as a single task to keep scheduling overhead low. Large
+//! operations inside one supernode are split as well, see `dense::split`.
 
 use crate::blas::BlasThreading;
 use crate::symbolic::{Symbolic, NONE};
@@ -10,7 +11,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::*};
 use crate::Error;
 use std::cell::RefCell;
 use std::sync::mpsc::RecvTimeoutError;
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 /// Value array shared between tasks.
@@ -45,8 +46,8 @@ pub fn set_interrupt_hook(hook: fn() -> bool) -> bool {
 enum Stop {
     /// On the caller's thread: ask the hook, at most once per `POLL`.
     Ask { last: Instant, stopped: bool },
-    /// On a worker: watch the flag of the traversal it belongs to.
-    Watch(*const AtomicBool),
+    /// On a worker: watch the flag of the traversal its pool was made for.
+    Watch(Arc<AtomicBool>),
 }
 
 thread_local! {
@@ -58,16 +59,20 @@ thread_local! {
 /// interruption instead of using the result.
 pub(crate) fn stopped() -> bool {
     let Some(hook) = INTERRUPT.get() else { return false };
-    STOP.with_borrow_mut(|s| match s.get_or_insert_with(|| Stop::Ask { last: Instant::now(), stopped: false }) {
-        // Safety: the flag outlives the `WatchGuard` that installed it.
-        Stop::Watch(flag) => unsafe { (**flag).load(Acquire) },
-        Stop::Ask { last, stopped } => {
-            if !*stopped && last.elapsed() > POLL {
-                *stopped = hook();
-                *last = Instant::now();
-            }
-            *stopped
+    let answer = STOP.with_borrow_mut(|s| match s.get_or_insert_with(|| Stop::Ask { last: Instant::now(), stopped: false }) {
+        Stop::Watch(flag) => Some(flag.load(Acquire)),
+        Stop::Ask { stopped: true, .. } => Some(true),
+        Stop::Ask { last, .. } if last.elapsed() <= POLL => Some(false),
+        Stop::Ask { last, .. } => {
+            *last = Instant::now();
+            None
         }
+    });
+    // Asked without a borrow: the host may run code that calls into this crate again.
+    answer.unwrap_or_else(|| {
+        let now = hook();
+        STOP.with_borrow_mut(|s| *s = Some(Stop::Ask { last: Instant::now(), stopped: now }));
+        now
     })
 }
 
@@ -88,17 +93,24 @@ fn reset_stop() {
     });
 }
 
-struct WatchGuard;
-impl WatchGuard {
-    fn new(flag: &AtomicBool) -> Self {
-        STOP.with_borrow_mut(|s| *s = Some(Stop::Watch(flag)));
-        WatchGuard
-    }
+/// Whether the current thread is a worker of one of our pools, so that dense kernels
+/// may split large operations with `rayon::join`.
+pub(crate) fn on_worker() -> bool {
+    STOP.with_borrow(|s| matches!(s, Some(Stop::Watch(_))))
 }
-impl Drop for WatchGuard {
-    fn drop(&mut self) {
-        STOP.with_borrow_mut(|s| *s = None);
-    }
+
+/// A pool whose workers stop when `flag` is raised and keep Accelerate single-threaded.
+fn start_pool(threads: usize, flag: &Arc<AtomicBool>) -> Option<rayon::ThreadPool> {
+    let flag = flag.clone();
+    rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .stack_size(16 << 20) // waiting workers may nest several tasks
+        .start_handler(move |_| {
+            STOP.with_borrow_mut(|s| *s = Some(Stop::Watch(flag.clone())));
+            std::mem::forget(BlasThreading::set(true)); // for the life of this thread
+        })
+        .build()
+        .ok()
 }
 
 const POLL: Duration = Duration::from_millis(50);
@@ -116,7 +128,7 @@ pub(crate) fn traverse<S: Send>(
     dir: Direction,
     threads: usize,
     work: impl Fn(usize) -> f64,
-    scratch: impl Fn() -> S,
+    scratch: impl Fn() -> S + Sync,
     body: impl Fn(&mut S, usize) -> Result<(), Error> + Sync,
 ) -> Result<(), Error> {
     let ns = sym.num_supernodes();
@@ -127,8 +139,11 @@ pub(crate) fn traverse<S: Send>(
     debug_assert!(weights.iter().all(|&w| w >= 0.0), "a parent must never look cheaper than its child");
     let all: f64 = weights.iter().sum();
     let threads = threads.min(std::thread::available_parallelism().map_or(1, |p| p.get()));
-    // Below about a millisecond of work, starting threads costs more than it saves.
-    let pool = if threads > 1 && all > 5e7 { rayon::ThreadPoolBuilder::new().num_threads(threads).build().ok() } else { None };
+    // Below about a millisecond of work, starting threads costs more than it saves. And
+    // with tiny supernodes (chains, random effects) the time goes into memory access, which
+    // more threads only slow down.
+    let failed = Arc::new(AtomicBool::new(false));
+    let pool = if threads > 1 && all > 5e7 && all > 2000.0 * ns as f64 { start_pool(threads, &failed) } else { None };
     let Some(pool) = pool else {
         let _guard = BlasThreading::set(true);
         let mut sc = scratch();
@@ -180,8 +195,9 @@ pub(crate) fn traverse<S: Send>(
     let ctx = Ctx {
         sym,
         body: &body,
-        scratch: (0..threads).map(|_| Mutex::new(scratch())).collect(),
-        failed: AtomicBool::new(false),
+        scratch: Mutex::new(Vec::new()),
+        new_scratch: &scratch,
+        failed,
         error: Mutex::new(None),
         pending,
         child_ptr,
@@ -210,9 +226,21 @@ pub(crate) fn traverse<S: Send>(
             }
         }
     });
+    supervise(parallel, || {
+        // Overrides an error found earlier: the host reports an interrupt only once, and
+        // the caller may react to other errors by trying another method.
+        *ctx.error.lock().unwrap() = Some(Error::Interrupted);
+        ctx.failed.store(true, Release);
+    });
+    let e = ctx.error.lock().unwrap().take();
+    e.map_or(Ok(()), Err)
+}
+
+/// Run `parallel`, which blocks until its pool is done, while this thread polls the
+/// interrupt hook (workers must not call it) and calls `cancel` if it fires.
+fn supervise(parallel: impl FnOnce() + Send, cancel: impl Fn()) {
     match INTERRUPT.get() {
         None => parallel(),
-        // Workers must not call the hook, so this thread polls while another one waits.
         Some(stop) => std::thread::scope(|t| {
             let (done, wait) = std::sync::mpsc::channel::<()>();
             t.spawn(move || {
@@ -221,20 +249,31 @@ pub(crate) fn traverse<S: Send>(
             });
             while wait.recv_timeout(POLL) == Err(RecvTimeoutError::Timeout) {
                 if stop() {
-                    ctx.fail(Error::Interrupted);
+                    cancel();
                 }
             }
         }),
     }
-    let e = ctx.error.lock().unwrap().take();
-    e.map_or(Ok(()), Err)
 }
 
-struct Ctx<'a, S, F> {
+/// Run tasks on a pool of their own, with interruption. `Ok(false)`: no pool available,
+/// nothing was run.
+pub(crate) fn parallel_region<'s>(threads: usize, body: impl FnOnce(&rayon::Scope<'s>) + Send) -> Result<bool, Error> {
+    let threads = threads.min(std::thread::available_parallelism().map_or(1, |p| p.get()));
+    let flag = Arc::new(AtomicBool::new(false));
+    let Some(pool) = (if threads > 1 { start_pool(threads, &flag) } else { None }) else { return Ok(false) };
+    supervise(|| pool.scope(body), || flag.store(true, Release));
+    if flag.load(Acquire) { Err(Error::Interrupted) } else { Ok(true) }
+}
+
+struct Ctx<'a, S, F, N> {
     sym: &'a Symbolic,
     body: &'a F,
-    scratch: Vec<Mutex<S>>,
-    failed: AtomicBool,
+    /// Idle scratch spaces. A worker waiting for the pieces of a large operation may run
+    /// another task meanwhile, so scratch belongs to the task, not to the thread.
+    scratch: Mutex<Vec<S>>,
+    new_scratch: &'a N,
+    failed: Arc<AtomicBool>,
     error: Mutex<Option<Error>>,
     /// Unfinished children per node.
     pending: Vec<AtomicUsize>,
@@ -248,7 +287,7 @@ struct Ctx<'a, S, F> {
 /// Range of positions in `Ctx::child`: one heavy node, or several small subtrees.
 type Batch = std::ops::Range<usize>;
 
-impl<S: Send, F: Fn(&mut S, usize) -> Result<(), Error> + Sync> Ctx<'_, S, F> {
+impl<S: Send, F: Fn(&mut S, usize) -> Result<(), Error> + Sync, N: Fn() -> S + Sync> Ctx<'_, S, F, N> {
     fn fail(&self, e: Error) {
         // The reason first: once the flag is up, kernels stop early and other workers
         // may report errors that are only a consequence of that.
@@ -279,19 +318,18 @@ impl<S: Send, F: Fn(&mut S, usize) -> Result<(), Error> + Sync> Ctx<'_, S, F> {
     }
 
     fn run(&self, nodes: impl Iterator<Item = usize>) {
-        // `body` never yields to rayon, so this thread's scratch is uncontended.
-        let t = rayon::current_thread_index().unwrap();
-        let mut sc = self.scratch[t].lock().unwrap();
-        let _guard = BlasThreading::set(true);
-        let _watch = WatchGuard::new(&self.failed);
+        let idle = self.scratch.lock().unwrap().pop();
+        let mut sc = idle.unwrap_or_else(self.new_scratch);
         for s in nodes {
             if self.failed.load(Relaxed) {
-                return;
+                break;
             }
             if let Err(e) = (self.body)(&mut sc, s) {
-                return self.fail(e);
+                self.fail(e);
+                break;
             }
         }
+        self.scratch.lock().unwrap().push(sc);
     }
 
     fn run_subtrees(&self, batch: Batch, down: bool) {

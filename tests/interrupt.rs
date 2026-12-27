@@ -32,7 +32,13 @@ fn interrupt_hook_stops_long_runs() {
         let t0 = std::time::Instant::now();
         assert!(matches!(selected_inverse(&dense, &o3), Err(Error::Interrupted)));
         println!("same block, LDL': stopped after {:.2?}", t0.elapsed());
+        // The left-looking variant has its own scheduler.
+        let o4 = Options { kernel: Kernel::LeftLooking, ..o.clone() };
+        assert!(matches!(selected_inverse(&a, &o4), Err(Error::Interrupted)));
         STOP.store(false, Relaxed);
+        for _ in 0..5 {
+            assert!(selected_inverse(&a, &o4).is_ok()); // large enough to split products
+        }
         assert!(selected_inverse(&small, &o).is_ok());
     }
 }

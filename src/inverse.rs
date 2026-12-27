@@ -15,7 +15,8 @@
 use crate::blas;
 use crate::matrix::{Csc, SymCsc};
 use crate::numeric::{grab, Factor, FactorKind};
-use crate::sched::{traverse, Direction, Shared};
+use crate::sched::{on_worker, traverse, Direction, Shared};
+use rayon::iter::{IndexedParallelIterator, IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use crate::symbolic::{Block, Symbolic};
 use crate::Error;
 use std::sync::Arc;
@@ -34,6 +35,9 @@ pub enum Kernel {
     Gather,
     /// Column-oriented loops, no BLAS calls for Y.
     Scalar,
+    /// A different algorithm: finished supernodes push updates to their descendants, as
+    /// parallel tasks (see `leftlooking.rs`). Twice the memory.
+    LeftLooking,
 }
 
 #[derive(Debug, Clone)]
@@ -55,6 +59,9 @@ struct Scratch {
 impl Factor {
     /// Overwrites the factor with the selected inverse. Fails only if interrupted.
     pub fn selected_inverse(self, kernel: Kernel, threads: usize) -> Result<SelectedInverse, Error> {
+        if kernel == Kernel::LeftLooking {
+            return self.selected_inverse_left_looking(threads);
+        }
         let log_abs_det = self.log_abs_det();
         let Factor { sym, kind, mut val, .. } = self;
         let vs = Shared::new(&mut val);
@@ -71,31 +78,42 @@ impl Factor {
     }
 }
 
+/// L L' -> block LDL': L[S,J] <- L[S,J] inv(L_JJ), and inv(D_JJ) = inv(L_JJ L_JJ') on the
+/// diagonal. Nothing to do for an LDL' factor, which already has this form.
+pub(crate) unsafe fn to_block_ldl(sym: &Symbolic, kind: FactorKind, vs: Shared, s: usize, buf: &mut Vec<f64>) {
+    if kind != FactorKind::Cholesky {
+        return;
+    }
+    let (w, m) = (sym.width(s), sym.height(s));
+    let ld = w + m;
+    let x = vs.at(sym.val_ptr[s]);
+    let l = x.add(w);
+    if w == 1 {
+        let r = 1.0 / *x;
+        for i in 0..m {
+            *l.add(i) *= r;
+        }
+        *x = r * r;
+    } else {
+        blas::trsm_right_lower(false, m, w, x, ld, l, ld);
+        blas::inverse_from_cholesky(w, x, ld, buf);
+    }
+}
+
 unsafe fn invert_supernode(sym: &Symbolic, kind: FactorKind, kernel: Kernel, vs: Shared, s: usize, sc: &mut Scratch) {
     let (w, m) = (sym.width(s), sym.height(s));
     let ld = w + m;
     let x = vs.at(sym.val_ptr[s]);
     let l = x.add(w); // L[S,J]
 
-    if kind == FactorKind::Cholesky {
-        // L L' -> block LDL': L[S,J] <- L[S,J] inv(L_JJ), and inv(D_JJ) = inv(L_JJ L_JJ').
-        if w == 1 {
-            let r = 1.0 / *x;
-            for i in 0..m {
-                *l.add(i) *= r;
-            }
-            *x = r * r;
-        } else {
-            blas::trsm_right_lower(false, m, w, x, ld, l, ld);
-            blas::inverse_from_cholesky(w, x, ld, &mut sc.y);
-        }
-    }
+    to_block_ldl(sym, kind, vs, s, &mut sc.y);
     if m == 0 {
         return;
     }
 
     let kernel = match kernel {
         Kernel::Auto if w <= 2 || m * w <= 48 => Kernel::Scalar,
+        Kernel::BlockInPlace if w == 1 => Kernel::Scalar, // as in the authors' code
         Kernel::Auto => Kernel::Gather,
         k => k,
     };
@@ -103,7 +121,7 @@ unsafe fn invert_supernode(sym: &Symbolic, kind: FactorKind, kernel: Kernel, vs:
     match kernel {
         Kernel::Scalar => scalar(sym, vs, s, l, ld, w, m, sc),
         Kernel::BlockInPlace => block_in_place(sym, vs, s, l, ld, w, m, sc),
-        Kernel::Gather | Kernel::Auto => gather(sym, vs, s, l, ld, w, m, sc),
+        Kernel::Gather | Kernel::Auto | Kernel::LeftLooking => gather(sym, vs, s, l, ld, w, m, sc),
     }
     let y = sc.y.as_mut_ptr();
 
@@ -142,7 +160,7 @@ unsafe fn invert_supernode(sym: &Symbolic, kind: FactorKind, kernel: Kernel, vs:
 /// Positions, inside ancestor K's storage, of rows `rows[b.start..]` (all of which
 /// are rows of K). Plays the role of the paper's `indmap`, but gallops through
 /// K's rows so that small supernodes do not pay for scanning a large ancestor.
-fn relative_rows(sym: &Symbolic, rows: &[u32], b: &Block, rel: &mut Vec<u32>) {
+pub(crate) fn relative_rows(sym: &Symbolic, rows: &[u32], b: &Block, rel: &mut Vec<u32>) {
     let k = b.snode as usize;
     let first = sym.super_ptr[k];
     let wk = sym.width(k);
@@ -166,26 +184,38 @@ fn relative_rows(sym: &Symbolic, rows: &[u32], b: &Block, rel: &mut Vec<u32>) {
 }
 
 /// Start of ancestor K's column holding global column `c`.
-unsafe fn ancestor_col(sym: &Symbolic, vs: Shared, k: usize, c: u32) -> *const f64 {
+pub(crate) unsafe fn ancestor_col(sym: &Symbolic, vs: Shared, k: usize, c: u32) -> *const f64 {
     vs.at(sym.val_ptr[k] + (c - sym.super_ptr[k]) as usize * (sym.width(k) + sym.height(k)))
 }
 
 unsafe fn gather(sym: &Symbolic, vs: Shared, s: usize, l: *const f64, ld: usize, w: usize, m: usize, sc: &mut Scratch) {
     let rows = sym.rows_of(s);
-    let z = grab(&mut sc.z, m * m).as_mut_ptr();
-    for b in sym.blocks_of(s) {
-        relative_rows(sym, rows, b, &mut sc.rel);
+    let z = Shared::new(grab(&mut sc.z, m * m));
+    // Column c of the lower triangle of Z[S,S], from the ancestor that owns it.
+    let copy = |b: &Block, rel: &[u32], c: usize| {
         let b0 = b.start as usize;
-        for c in b0..b.end as usize {
-            let src = ancestor_col(sym, vs, b.snode as usize, rows[c]);
-            let dst = z.add(c * m + b0);
-            for i in c - b0..m - b0 {
-                *dst.add(i) = *src.add(*sc.rel.get_unchecked(i) as usize);
+        let (src, dst) = (ancestor_col(sym, vs, b.snode as usize, rows[c]), z.at(c * m + b0));
+        for i in c - b0..m - b0 {
+            *dst.add(i) = *src.add(*rel.get_unchecked(i) as usize);
+        }
+    };
+    if m >= 512 && on_worker() {
+        // Tasks write different columns, and only read finished ancestors.
+        sym.blocks_of(s).par_iter().with_max_len(1).for_each(|b| {
+            let mut rel = Vec::new();
+            relative_rows(sym, rows, b, &mut rel);
+            (b.start as usize..b.end as usize).into_par_iter().with_min_len(16).for_each(|c| copy(b, &rel, c));
+        });
+    } else {
+        for b in sym.blocks_of(s) {
+            relative_rows(sym, rows, b, &mut sc.rel);
+            for c in b.start as usize..b.end as usize {
+                copy(b, &sc.rel, c);
             }
         }
     }
-    blas::mirror_lower(m, z, m);
-    blas::gemm(false, false, m, w, m, 1.0, z, m, l, ld, 0.0, sc.y.as_mut_ptr(), m);
+    blas::mirror_lower(m, z.at(0), m);
+    blas::gemm(false, false, m, w, m, 1.0, z.at(0), m, l, ld, 0.0, sc.y.as_mut_ptr(), m);
 }
 
 unsafe fn scalar(sym: &Symbolic, vs: Shared, s: usize, l: *const f64, ld: usize, w: usize, m: usize, sc: &mut Scratch) {
@@ -254,6 +284,9 @@ unsafe fn block_in_place(sym: &Symbolic, vs: Shared, s: usize, l: *const f64, ld
 }
 
 impl SelectedInverse {
+    pub(crate) fn from_parts(sym: Arc<Symbolic>, val: Vec<f64>, log_abs_det: f64) -> Self {
+        SelectedInverse { sym, val, log_abs_det }
+    }
     pub fn n(&self) -> usize {
         self.sym.n
     }
