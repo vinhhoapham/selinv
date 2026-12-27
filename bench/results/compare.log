@@ -1,24 +1,24 @@
-R version 4.6.0 (2026-04-24) | Apple M5 | macOS 27.3.1 | seed 20261226 | Now drawing from 'AC Power' | lowpower  lowpowermode         0 
+R version 4.6.0 (2026-04-24) | Apple M5 | macOS 27.3.1 | seed 20261226 | Now drawing from 'Battery Power' | lowpower  lowpowermode         0 
 selinv 0.1.0; Matrix 1.7-5; TMB 1.9.27; INLA 26.08.07; sparseinv 0.1.4; mgcv 1.9-4 
-21:22:42 load { 3.37 3.50 3.94 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 58  
-21:25:14 load { 1.88 2.80 3.58 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:27:25 load { 1.26 2.25 3.25 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:29:59 load { 1.13 1.81 2.90 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:32:12 load { 1.23 1.62 2.66 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:34:18 load { 1.11 1.44 2.45 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:36:52 load { 1.72 1.50 2.29 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 56  
-21:39:06 load { 3.05 1.97 2.36 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+05:27:58 load { 2.82 3.87 3.64 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
 canary ms 57  
-21:41:30 load { 2.63 2.23 2.40 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
-canary ms 57  
-21:43:35 load { 2.92 2.33 2.40 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+05:30:26 load { 2.04 3.17 3.40 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
 canary ms 58  
-21:46:03 load { 1.66 2.05 2.28 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+05:32:36 load { 2.89 3.09 3.32 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 58  
+05:35:10 load { 2.22 2.83 3.18 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 57  
+05:37:19 load { 2.11 2.60 3.04 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 57  
+05:39:23 load { 1.97 2.36 2.88 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 57  
+05:41:54 load { 2.24 2.27 2.75 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 57  
+05:44:08 load { 2.78 2.41 2.73 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 58  
+05:46:33 load { 2.96 2.52 2.71 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 58  
+05:48:37 load { 2.62 2.64 2.74 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
 canary ms 56  
+05:50:59 load { 2.12 2.50 2.67 } | Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+canary ms 57  

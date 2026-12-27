@@ -740,7 +740,7 @@ gap shrinks to at most 1.6x.
 ## How it was measured
 
 * **Machine:** Apple M5 (4 fast and 6 slow cores, 16 GB), macOS 27.3, R 4.6.0. TMB, Matrix and the dense inverse used Apple's Accelerate
-  BLAS. With the BLAS that CRAN's R uses by default, TMB is up to 13x slower, see the [README](../README.md#against-tmb-the-closest-competitor).
+  BLAS. With the BLAS that CRAN's R uses by default, TMB is up to 14x slower, see the [README](../README.md#against-tmb-the-closest-competitor).
 * **Processes:** every measurement ran in a fresh R process, one at a time, in random order within a case. Three processes, or one if
   a call takes over 2 s; a few doubtful slow results were measured three times as well. Each repeats short calls after a warm-up. Shown is the median. The slowest of the three processes was typically 1.2% slower than the
   fastest, and below 5% in nine out of ten. Still, do not take

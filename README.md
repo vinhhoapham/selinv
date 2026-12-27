@@ -40,7 +40,7 @@ let d = z.diag();
 | R tests | `R CMD build r/selinv`, then `R CMD check --no-manual` on the tarball |
 | Install the R package | `R CMD INSTALL r/selinv` (needs Rust 1.80 or later, no internet) |
 | Copy core changes into the R package | `tools/sync-r.sh` |
-| Benchmarks | `bench/run-all.sh` (30 minutes), `Rscript bench/scaling/run.R` (two hours) |
+| Benchmarks | `bench/run-all.sh` (25 minutes), `Rscript bench/scaling/run.R` (two hours) |
 
 ## Is it faster?
 
@@ -75,8 +75,7 @@ was measured. [docs/SCENARIOS.md](docs/SCENARIOS.md) gives the formula of every 
 
 ![Time against n for five kinds of sparse matrix](docs/figures/scaling-n.png)
 
-The rest of this section is a closer comparison with TMB and with other algorithms. **It was measured before
-the latest version of selinv**, which chooses a better order of the rows for 3D problems, and is being repeated.
+The rest of this section is a closer comparison with TMB and with other algorithms.
 
 Measured on an Apple M5 (macOS 27.3, R 4.6.0) following a protocol drawn from the
 benchmarking literature: [bench/METHODOLOGY.md](bench/METHODOLOGY.md). Each R problem ran in
@@ -91,31 +90,31 @@ data), one thread, the same Accelerate BLAS, the same output from both packages:
 
 | Task | selinv faster | TMB faster | Tie | Average time, selinv / TMB |
 |---|---|---|---|---|
-| All computed entries | **17** | 3 | 1 | 5.4 / 7.1 ms |
-| Diagonal only | **14** | 5 | 2 | 4.7 / 5.4 ms |
+| All computed entries | **17** | 3 | 1 | 5.3 / 6.9 ms |
+| Diagonal only | **14** | 5 | 2 | 4.7 / 5.3 ms |
 | New values, known pattern | **18** | 1 | 2 | 4.3 / 5.5 ms |
-| Numerical kernels alone | 6 | **9** | 6 | 4.2 / 4.2 ms |
+| Numerical kernels alone | 7 | **9** | 5 | 4.2 / 4.2 ms |
 
 (Average = shifted geometric mean, shift 1 ms.) Some of the problems, all computed entries:
 
 | Problem | n | selinv, ms | TMB, ms | TMB / selinv [95% interval] |
 |---|---|---|---|---|
-| 3D grid | 15,625 | 53 | 117 | 2.19 [2.17, 2.21] |
-| 2D grid | 90,000 | 72 | 140 | 1.95 [1.91, 2.04] |
-| Irregular mesh (SPDE) | 39,494 | 117 | 203 | 1.74 [1.67, 1.80] |
-| Mixed model | 5,040 | 10 | 14 | 1.35 [1.33, 1.37] |
-| US counties graph | 3,111 | 2.7 | 3.2 | 1.21 [1.21, 1.23] |
-| Crossed random effects | 5,250 | 20 | 18 | 0.92 [0.91, 0.94] |
-| Dense-ish | 1,000 | 14 | 10 | 0.69 [0.68, 0.70] |
+| 3D grid | 15,625 | 52 | 113 | 2.16 [2.15, 2.20] |
+| 2D grid | 90,000 | 72 | 137 | 1.89 [1.84, 1.98] |
+| Irregular mesh (SPDE) | 39,494 | 117 | 206 | 1.77 [1.70, 1.91] |
+| Mixed model | 5,040 | 9.7 | 13 | 1.36 [1.34, 1.37] |
+| US counties graph | 3,111 | 2.6 | 3.2 | 1.22 [1.21, 1.23] |
+| Crossed random effects | 5,250 | 19 | 18 | 0.95 [0.93, 0.97] |
+| Dense-ish | 1,000 | 14 | 9.7 | 0.70 [0.67, 0.71] |
 
 * **The kernels are about equal.** selinv's lead comes from the steps around them: ordering,
   building the result in the original order, and conversion.
 * **TMB is better** for dense-ish matrices (1.4-1.8x) and slightly for crossed random effects,
   unless the ordering is reused, where selinv leads.
-* **On the BLAS that CRAN R ships with,** selinv wins 19 of 21, by up to 13x. That is mostly
+* **On the BLAS that CRAN R ships with,** selinv wins 20 of 21, by up to 14x. That is mostly
   the BLAS: selinv always uses Accelerate, TMB uses whatever R uses.
 * **INLA** needs about 0.2 s per call to start its external program. Even on the largest
-  problems it took 11-13x as long as selinv. **sparseinv** and **mgcv** took 21-130x as long on
+  problems it took 10-13x as long as selinv. **sparseinv** and **mgcv** took 21-127x as long on
   the three largest problems.
 
 ### Requested entries
@@ -124,11 +123,11 @@ data), one thread, the same Accelerate BLAS, the same output from both packages:
 
 | Problem | Request | selinv | TMB | Plain column solves |
 |---|---|---|---|---|
-| 2D grid, n = 40,000 | 5,000 stored positions | **23** | 84 | |
-| 2D grid, n = 40,000 | 1,000 random pairs | **70** | 203 | |
-| 2D grid, n = 40,000 | one full column | 27 | 87 | **16** |
-| 3D grid, n = 8,000 | 1,000 random pairs | **49** | 103 | |
-| Crossed effects, n = 5,250 | 10 random pairs | 21 | 19 | **17** |
+| 2D grid, n = 40,000 | 5,000 stored positions | **23** | 83 | |
+| 2D grid, n = 40,000 | 1,000 random pairs | **69** | 197 | |
+| 2D grid, n = 40,000 | one full column | 27 | 86 | **16** |
+| 3D grid, n = 8,000 | 1,000 random pairs | **47** | 100 | |
+| Crossed effects, n = 5,250 | 10 random pairs | 19 | 19 | **16** |
 
 For one column or a handful of pairs, `Matrix::solve()` is the better tool. This table comes
 from a simpler script (`bench/entries.R`: one process, median of three calls).
@@ -141,23 +140,24 @@ triangular solve per column, extrapolated from a sample of columns.
 
 | Problem | n | selinv | Column by column | Speedup, total | Direct, inversion only |
 |---|---|---|---|---|---|
-| 2D grid | 90,000 | 15 + 23 | 116 + 357 | 13x | 11,000 |
-| 2D grid | 1,000,000 | 224 + 356 | 3,980 + 15,500 | 34x | 1,420,000 |
-| SPDE | 90,000 | 47 + 77 | 910 + 3,150 | 33x | 51,100 |
-| 3D grid | 32,768 | 46 + 93 | 1,800 + 4,780 | 47x | 34,100 |
-| 3D FEM-like | 12,288 | 35 + 69 | 1,300 + 3,600 | 47x | 11,200 |
-| Chain | 300,000 | 6.1 + 4.7 | 6.8 + 5 | 1.1x | 202,000 |
-| Tree | 300,000 | 6.1 + 5 | 5.4 + 3.1 | 0.8x | 36 |
-| Random graph | 20,000 | 43 + 84 | 1,500 + 2,390 | 31x | 25,400 |
+| 2D grid | 90,000 | 16 + 23 | 108 + 338 | 12x | 10,000 |
+| 2D grid | 1,000,000 | 239 + 353 | 3,730 + 15,000 | 32x | 1,280,000 |
+| SPDE | 90,000 | 51 + 79 | 867 + 2,990 | 30x | 48,000 |
+| 3D grid | 32,768 | 45 + 88 | 1,690 + 4,580 | 47x | 34,900 |
+| 3D FEM-like | 12,288 | 34 + 67 | 1,300 + 3,560 | 48x | 12,200 |
+| Chain | 300,000 | 6.9 + 4.5 | 6 + 3.6 | 0.8x | 195,000 |
+| Tree | 300,000 | 6.9 + 4.8 | 6.1 + 4.2 | 0.9x | 39 |
+| Random graph | 20,000 | 43 + 84 | 1,550 + 2,460 | 32x | 24,000 |
 
 * **Much of this is hardware.** An audit attributed about 4-5.5x to the supernodal layout and
   fewer operations, and the rest to dense products on Apple's matrix unit. Expect less on
   other CPUs.
 * **A departure from the paper.** Copying `inv(A)[S,S]` into one buffer and doing a single
-  product is 1.7-5.4x faster here than the paper's in-place Algorithm 4 on grid, FEM and
+  product is 1.8-5.1x faster here than the paper's in-place Algorithm 4 on grid, FEM and
   random problems, and equal on chains and trees.
-* **Threads:** 4 threads give 2.2-2.7x on larger 2D problems and 1.3-1.7x on 3D and FEM.
-  8 threads, which mixes fast and efficiency cores, add little.
+* **Threads:** 4 threads give 2.3-2.6x on larger 2D problems and 1.4-1.9x on 3D, FEM and random ones.
+  More threads, which mix fast and efficiency cores, usually add little. This is factorization and inversion alone; a
+  whole call from R gains less, because the ordering runs on one core.
 
 ### What this does not show
 
@@ -168,7 +168,7 @@ tables. The baselines in Rust were written for this project.
 
 * **Tests:** 80 Rust tests over about 10,000 matrices in 23 structural families, and about
   2,700 R checks: every matrix class, statistical models with known answers, real data, and
-  agreement with TMB, sparseinv, mgcv and nlme. In the benchmark every method agrees with
+  agreement with TMB, sparseinv, mgcv and nlme. In the comparison with TMB every method agrees with
   independent refined solves to 5e-12 or better, selinv to 7e-13.
 * **Positive definite matrices** showed no failure in millions of fuzz runs; errors stay within
   a small multiple of machine precision times the condition number.
